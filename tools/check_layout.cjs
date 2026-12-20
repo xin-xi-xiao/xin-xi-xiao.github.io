@@ -37,6 +37,11 @@ const { pathToFileURL } = require('node:url');
         };
       });
       const accessibility = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
+      for (const id of ['pub-silica', 'pub-cu3d', 'pub-domsim']) {
+        await page.locator(`.highlights a[href="#${id}"]`).click();
+        await page.locator(`#${id}:target`).waitFor({ timeout: 3000 });
+        await page.goBack();
+      }
       await page.locator('.nav-links a[href="#publications"]').click();
       await page.locator('.nav-links a[href="#publications"][aria-current="location"]').waitFor();
       await page.waitForTimeout(700);
@@ -45,6 +50,11 @@ const { pathToFileURL } = require('node:url');
       await page.screenshot({ path: path.join(output, `publications-${width}.png`) });
       await page.emulateMedia({ reducedMotion: 'reduce' });
       await page.locator('#research').screenshot({ path: path.join(output, `research-${width}.png`) });
+      const compact = page.locator('#compact-papers');
+      await compact.check();
+      if (await page.locator('.pub-card .desc:visible').count() ||
+          await page.locator('.pub-card .pub-links:visible').count() !== 24) failures.push('Incorrect compact view');
+      await page.screenshot({ path: path.join(output, `compact-${width}.png`) });
       for (const [topic, count] of [['3d', 4], ['test', 9], ['ai', 13]]) {
         const filter = page.locator(`.pub-filters button[data-topic="${topic}"]`);
         await filter.focus();
@@ -62,6 +72,9 @@ const { pathToFileURL } = require('node:url');
       await page.keyboard.press('Enter');
       await page.locator('#pub-domsim:target').waitFor({ timeout: 3000 });
       if (await page.locator('.pub-card:visible').count() !== 24) failures.push('Direct link did not restore papers');
+      if (!await page.locator('#pub-domsim .desc').isVisible()) failures.push('Targeted paper is collapsed');
+      await compact.uncheck();
+      if (await page.locator('.pub-card .desc:visible').count() !== 24) failures.push('Full view not restored');
       await page.locator('.pub-index a[href="#papers-2025"]').focus();
       await page.keyboard.press('Enter');
       await page.locator('#papers-2025:target').waitFor();

@@ -1,5 +1,5 @@
 # jemdoc: addtitle{Mingjun Wang}
-# jemdoc: addcss{assets/main.css?v=20261221}
+# jemdoc: addcss{assets/main.css?v=20261221b}
 
 ~~~html
 <a class="skip-link" href="#about">Skip to content</a>
@@ -24,12 +24,11 @@
   <section class="hero container">
     <div class="hero-main">
       <h1>Mingjun Wang</h1>
-      <p class="subtitle">Ph.D. Student · Department of Computer Science and Engineering<br />The Chinese University of Hong Kong</p>
-      <p class="tagline"><a href="#research-ai">LLM4EDA / AI4EDA</a><a href="#research-3d">3D IC</a><a href="#research-test">Design for Test</a></p>
-      <p class="hero-bio">I build AI tools for chip design and study how to verify their results. In <a href="#pub-silica">SILICA-Bench</a>, we check whether an LLM agent’s final design preserves circuit behavior and improves power, performance or area after routing.</p>
-      <p class="hero-bio">I am the principal investigator of an <a href="#nsfc">NSFC project</a> on timing closure in hybrid-bonded 3D ICs.</p>
+      <p class="subtitle">Ph.D. Student in Computer Science and Engineering<br />The Chinese University of Hong Kong <span class="advisor">Advisor: <a href="https://www.cse.cuhk.edu.hk/~byu/" target="_blank" rel="noopener">Prof. Bei Yu</a></span></p>
+      <p class="hero-bio">I study how LLM agents can improve chip designs. I test whether their changes preserve circuit behavior and reduce power, delay or area after routing.</p>
+      <p class="hero-bio">I lead an <a href="#nsfc">NSFC-funded project</a> on timing closure in hybrid-bonded 3D ICs. I also develop parallel fault simulators for chip testing.</p>
       <div class="link-row">
-        <a class="primary-button" href="assets/cv.pdf?v=20261221" target="_blank" rel="noopener">CV (PDF)</a>
+        <a class="primary-button" href="assets/cv.pdf?v=20261221b" target="_blank" rel="noopener">CV (PDF)</a>
         <a href="mailto:mjwang25@cse.cuhk.edu.hk">Email</a>
         <a href="https://scholar.google.com/citations?user=E9aUbvAAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>
         <a href="https://github.com/xin-xi-xiao" target="_blank" rel="noopener">GitHub</a>
@@ -44,14 +43,19 @@
       </div>
       <p class="quote">Careful research, practical systems, useful tools.</p>
     </aside>
+    <nav class="highlights" aria-label="Selected papers by research area">
+      <a href="#pub-silica"><span>LLM4EDA / AI4EDA</span><strong>SILICA-Bench</strong><small>ICLR 2027</small></a>
+      <a href="#pub-cu3d"><span>3D IC</span><strong>CU-3D</strong><small>ASP-DAC 2027 · Invited</small></a>
+      <a href="#pub-domsim"><span>Design for Test</span><strong>DomSim</strong><small>IEEE TCAD 2026</small></a>
+    </nav>
   </section>
 
   <section id="about" class="section container">
     <h2>About</h2>
     <div class="prose">
-      <p>I am a Ph.D. student at The Chinese University of Hong Kong, advised by <a href="https://www.cse.cuhk.edu.hk/~byu/" target="_blank" rel="noopener">Prof. Bei Yu</a>. My research asks which design decisions we can make early, when the most reliable evidence comes much later in the chip design process.</p>
-      <p>In <a href="#pub-rtldistil">RTLDistil</a>, we use layout information to predict timing from register-transfer level (RTL) code. I now study how agents learn from tool feedback and decide whether to spend a limited budget on another design change or a full verification run. In <a href="#pub-cu3d">CU-3D</a>, we study how routing, clock distribution and power delivery affect the timing gains from stacking two dies.</p>
-      <p>I earned my master’s degree at the University of Chinese Academy of Sciences and ICT, CAS, under Prof. Xiaowei Li and Prof. Huawei Li, and my bachelor’s degree in microelectronics at Peking University. At CASTEST, I worked on fault simulation for automotive functional safety.</p>
+      <p>In <a href="#pub-silica">SILICA-Bench</a>, we asked how to evaluate an AI agent that tries many versions of a circuit. We verify the design it chooses to submit. Scoring its best intermediate design instead can change which system ranks first.</p>
+      <p>My earlier work on <a href="#pub-rtldistil">RTLDistil</a> uses layout data to predict timing from register-transfer level (RTL) code. With <a href="#pub-cu3d">CU-3D</a>, I study how wiring, clock distribution and power delivery affect the timing gains from stacking two dies.</p>
+      <p>I studied microelectronics at Peking University and earned my master’s degree at UCAS and ICT, CAS, advised by Prof. Xiaowei Li and Prof. Huawei Li. At CASTEST, I developed fault simulation algorithms for automotive functional safety.</p>
     </div>
   </section>
 
@@ -74,7 +78,7 @@
     <div class="focus-grid">
       <article class="focus-card" id="research-ai">
         <h3>AI for Chip Design</h3>
-        <p>I train models to predict timing from RTL and evaluate how LLM agents use design tools to improve circuits under a fixed budget.</p>
+        <p>I study how agents learn from simulator feedback and decide when to try another design change or verify the current one.</p>
         <p class="focus-links"><a href="#pub-silica">SILICA-Bench</a><a href="#pub-circuitnet">CircuitNet 3.0</a><a href="#pub-rtldistil">RTLDistil</a></p>
       </article>
       <article class="focus-card" id="research-3d">
@@ -92,7 +96,8 @@
       <div class="grant-head"><h3>Research Funding</h3><span>Jan 2027 – Dec 2028</span></div>
       <p class="grant-title">Timing-Gain Boundaries and Timing-Closure Mechanisms of Vertical Folding in Fine-Grained Hybrid-Bonded 3D Integrated Circuits</p>
       <p>National Natural Science Foundation of China (NSFC) · Young Student Basic Research Program (PhD)</p>
-      <p class="grant-meta"><strong>Principal Investigator</strong><span>CUHK</span><span>Grant No. 626B2181</span><span>RMB 300,000</span></p>
+      <p class="grant-meta"><strong>Principal Investigator</strong><span>The Chinese University of Hong Kong</span></p>
+      <p class="grant-question">When does folding a circuit across two tiers still improve timing once both setup and hold constraints are met?</p>
     </article>
   </section>
 
@@ -126,7 +131,10 @@
   </section>
 
   <section id="publications" class="section container">
-    <h2>Publications</h2>
+    <div class="publication-header">
+      <h2>Publications</h2>
+      <label class="compact-option"><input type="checkbox" id="compact-papers" aria-controls="paper-list" /> Compact view</label>
+    </div>
     <div class="pub-filters" role="group" aria-label="Filter publications by research area" hidden>
       <button type="button" data-topic="all" aria-pressed="true">All</button>
       <button type="button" data-topic="ai" aria-pressed="false">AI for Chip Design</button>
@@ -137,7 +145,7 @@
       <nav aria-label="Publications by year"><a href="#papers-2027">2027</a><a href="#papers-2026">2026</a><a href="#papers-2025">2025</a><a href="#papers-2024">2024</a></nav>
       <p class="equal-note">† Equal contribution. ‡ Co-corresponding authors.</p>
     </div>
-    <div class="pub-list">
+    <div class="pub-list" id="paper-list">
       <div class="pub-year" id="papers-2027"><span>2027</span></div>
       <article class="pub-card" id="pub-silica" data-topics="ai">
         <div class="pub-body">
@@ -149,9 +157,9 @@
           </div>
           <h3>SILICA-Bench: Evaluating Long-Horizon LLM Agents Through Verified RTL-to-GDS Improvement</h3>
           <p class="authors"><strong>Mingjun Wang†</strong>, Xiaoyi Liu†, Xudong Guo, Jianhong Tu, Yanfang Liu, Wei Wu, Xinjie Shen, Wenyu Mao, Xueqing Li, Bei Yu, Dayiheng Liu.</p>
-          <p class="meta">International Conference on Learning Representations, 2027.</p>
-          <p class="desc">Evaluates the design each agent submits, not its best intermediate result. The study scheduled 1,944 runs across six systems and 36 designs in eight domains, checking functionality and measuring power, performance and area after routing.</p>
-          <div class="pub-links"><a href="https://openreview.net/forum?id=ali4PgRT0U" target="_blank" rel="noopener">OpenReview</a><a href="https://openreview.net/pdf?id=ali4PgRT0U" target="_blank" rel="noopener">Paper (PDF)</a></div>
+          <p class="meta">International Conference on Learning Representations · California, Apr. 26–30, 2027.</p>
+          <p class="desc">Checks that each submitted design preserves circuit behavior, then measures power, performance and area after routing. The study scheduled 1,944 runs across six systems and 36 designs in eight domains.</p>
+          <div class="pub-links"><a href="https://openreview.net/forum?id=ali4PgRT0U" target="_blank" rel="noopener">OpenReview</a><a href="https://www.cse.cuhk.edu.hk/~byu/publications.html" target="_blank" rel="noopener">CUHK listing [C437]</a></div>
         </div>
       </article>
 
@@ -292,7 +300,7 @@
           <p class="authors">Yanfang Liu†, <strong>Mingjun Wang†</strong>, Peng Xu, Rongliang Fu, Bei Yu, Tsung-Yi Ho.</p>
           <p class="meta">International Conference on Machine Learning, 2026.</p>
           <p class="desc">Generates analog testbenches from specifications and checks them by simulation. Functional pass rates ranged from 82.3% to 100% across five industrial circuits.</p>
-          <div class="pub-links"><a href="https://proceedings.mlr.press/v306/liu26en.html" target="_blank" rel="noopener">Proceedings</a><a href="https://www.cse.cuhk.edu.hk/~byu/papers/C356-ICML2026-AnalogVerifier.pdf" target="_blank" rel="noopener">Author PDF</a></div>
+          <div class="pub-links"><a href="https://proceedings.mlr.press/v306/liu26en.html" target="_blank" rel="noopener">Proceedings</a><a href="https://raw.githubusercontent.com/mlresearch/v306/main/assets/liu26en/liu26en.pdf" target="_blank" rel="noopener">Paper (PDF)</a></div>
         </div>
       </article>
 
@@ -380,7 +388,7 @@
           <p class="authors"><strong>Mingjun Wang†</strong>, Yihan Wen†, Bin Sun, Jianan Mu, Juan Li, Xiaoyi Wang, Jing Justin Ye, Bei Yu, Huawei Li.</p>
           <p class="meta">International Conference on Machine Learning, 2025.</p>
           <p class="desc">Distills layout timing into an RTL predictor. On the paper’s arrival-time benchmark, mean absolute percentage error was 16.87%, compared with 23.39% for RTL-Timer.</p>
-          <div class="pub-links"><a href="https://proceedings.mlr.press/v267/wang25dn.html" target="_blank" rel="noopener">Proceedings</a><a href="https://openreview.net/forum?id=pWs925fKyK" target="_blank" rel="noopener">OpenReview</a><a href="https://github.com/sklp-eda-lab/RTLDistil" target="_blank" rel="noopener">Code</a></div>
+          <div class="pub-links"><a href="https://proceedings.mlr.press/v267/wang25dn.html" target="_blank" rel="noopener">Proceedings</a><a href="https://raw.githubusercontent.com/mlresearch/v267/main/assets/wang25dn/wang25dn.pdf" target="_blank" rel="noopener">Paper (PDF)</a><a href="https://openreview.net/forum?id=pWs925fKyK" target="_blank" rel="noopener">OpenReview</a><a href="https://github.com/sklp-eda-lab/RTLDistil" target="_blank" rel="noopener">Code</a></div>
         </div>
       </article>
 
@@ -408,7 +416,7 @@
           <p class="authors"><strong>Mingjun Wang</strong>, Hui Wang, Jianan Mu, Xinyu Zhang, Bin Sun, Yihan Wen, Zizhen Liu, Feng Gu, Jun Gao, Shengwen Liang, Jing Ye, Xiaowei Li, Huawei Li.</p>
           <p class="meta">Design Automation Conference, 2025.</p>
           <p class="desc">Groups feedback loops to reduce redundant simulation events. On the reported benchmarks, EPICS ran 5.94× faster than the commercial baseline at the same fault coverage.</p>
-          <div class="pub-links"><a href="https://doi.org/10.1109/DAC63849.2025.11132928" target="_blank" rel="noopener">DOI</a><a href="https://dblp.org/rec/conf/dac/WangWMZSWLGGLYLL25" target="_blank" rel="noopener">DBLP</a></div>
+          <div class="pub-links"><a href="https://doi.org/10.1109/DAC63849.2025.11132928" target="_blank" rel="noopener">DOI</a><a href="https://62dac.conference-program.com/presentation/?id=RESEARCH023&amp;sess=sess147" target="_blank" rel="noopener">Program</a><a href="https://dblp.org/rec/conf/dac/WangWMZSWLGGLYLL25" target="_blank" rel="noopener">DBLP</a></div>
         </div>
       </article>
 
@@ -423,7 +431,7 @@
           <p class="authors"><strong>Mingjun Wang</strong>, Hui Wang, Zizhen Liu, Feng Gu, Jianan Mu, Jiaping Tang, Jun Gao, Huawei Li, Jing Ye, Xiaowei Li.</p>
           <p class="meta">Asia and South Pacific Design Automation Conference, 2025.</p>
           <p class="desc">Combines pattern parallelism with gate restructuring. Average speedups over TMAX were 2.85× for circuits below 100,000 gates and 4.43× for those above.</p>
-          <div class="pub-links"><a href="https://doi.org/10.1145/3658617.3697759" target="_blank" rel="noopener">DOI</a><a href="https://dblp.org/rec/conf/aspdac/WangWLGMTGL0025" target="_blank" rel="noopener">DBLP</a></div>
+          <div class="pub-links"><a href="https://doi.org/10.1145/3658617.3697759" target="_blank" rel="noopener">DOI</a><a href="https://www.aspdac.com/aspdac2025/archive/program/program_abst.html#9B-2" target="_blank" rel="noopener">Program</a><a href="https://dblp.org/rec/conf/aspdac/WangWLGMTGL0025" target="_blank" rel="noopener">DBLP</a></div>
         </div>
       </article>
 
@@ -509,7 +517,7 @@
         <div class="time">May 2024 — Present</div>
         <h3>LLM4EDA / AI4EDA and 3D IC Design Automation</h3>
         <ul>
-          <li><strong>LLM agents:</strong> co-developed <a href="#pub-silica">SILICA-Bench</a> to evaluate joint changes to RTL and commercial EDA flows. I am exploring how continued pretraining and post-training with tool feedback affect decisions on unseen circuits.</li>
+          <li><strong>LLM agents:</strong> co-developed <a href="#pub-silica">SILICA-Bench</a> to evaluate joint changes to RTL and commercial EDA flows. I study how continued pretraining and post-training with tool feedback affect decisions on unseen circuits.</li>
           <li><strong>Circuit learning:</strong> built multimodal datasets and models that transfer timing and power information across design stages, from CircuitNet 3.0 and RTLDistil to Distill3D.</li>
           <li><strong>3D implementation:</strong> developed an RTL-to-GDS flow integrating hybrid-bond planning, clock-tree synthesis, routing, parasitic extraction and timing analysis.</li>
           <li><strong>Verification:</strong> implemented functional coverage generation and tool-based validation in an industry collaboration. I also contributed to library tuning with LibPilot.</li>
@@ -582,7 +590,7 @@
     <blockquote>I welcome collaborations on AI for chip design, especially agents that learn from EDA tools, timing closure in 3D ICs, and design for test.</blockquote>
     <p>Email: <a href="mailto:wangmingjun000613@gmail.com">wangmingjun000613@gmail.com</a> · <a href="mailto:mjwang25@cse.cuhk.edu.hk">mjwang25@cse.cuhk.edu.hk</a></p>
     <p>CUHK · Department of Computer Science and Engineering · Advisor: <a href="https://www.cse.cuhk.edu.hk/~byu/" target="_blank" rel="noopener">Prof. Bei Yu</a></p>
-    <p><a href="https://scholar.google.com/citations?user=E9aUbvAAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a> · <a href="https://github.com/xin-xi-xiao" target="_blank" rel="noopener">GitHub</a> · <a href="assets/cv.pdf?v=20261221" target="_blank" rel="noopener">CV</a></p>
+    <p><a href="https://scholar.google.com/citations?user=E9aUbvAAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a> · <a href="https://github.com/xin-xi-xiao" target="_blank" rel="noopener">GitHub</a> · <a href="assets/cv.pdf?v=20261221b" target="_blank" rel="noopener">CV</a></p>
   </section>
 </main>
 
@@ -590,5 +598,5 @@
   <p class="motto-footer">"Unity of Knowledge and Action — Knowledge is the beginning of action; action is the completion of knowledge."<br><span>— Wang Yangming</span></p>
   <p>Last updated: December 2026 · © Mingjun Wang · Built with jemdoc + GitHub Pages</p>
 </footer>
-<script src="assets/section-nav.js?v=20261221" defer></script>
+<script src="assets/section-nav.js?v=20261221b" defer></script>
 ~~~

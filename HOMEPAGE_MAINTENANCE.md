@@ -8,7 +8,9 @@ The 21 December audit covers 24 distinct works (22 conference papers and two jou
 
 Set `data-topics` on each `.pub-card` to one or more space-separated keys: `ai`, `3d`, `test`. A cross-listed paper is still a single record. Counts and empty years are handled in `assets/section-nav.js`. Direct links to filtered-out papers restore the full list. Without JavaScript every paper remains readable. Update expected counts in all three test scripts after adding records.
 
-Research Funding (`#nsfc`) uses the approval number and the funded project plan, not an application number. Update the shared `cv_content.tex` separately when funding information changes. Do not upload grant documents or correspondence.
+Research Funding (`#nsfc`) lists the funded project title, research question, PI role, host institution, program and dates. Keep identifiers and amounts out of both the site and CVs. Update `cv_content.tex` in the separate CV project and compile both editions. Do not upload grant documents or correspondence.
+
+The three `.highlights` links point to the existing papers, not separate publication records. Keep their venues in sync with the cards. The optional compact view keeps bylines and source links visible, expands a paper reached by its fragment, and does not affect printed output.
 
 ### November 2026 history
 
@@ -99,15 +101,9 @@ After **Unpublish**, keep both Pages sources at `main` and `/ (root)` and create
 
 The owner confirmed the master's GPA as **3.77/4.0** on 2026-11-02; both CVs and the website use this value with Top 5%. Public and personal CVs distinguish accepted papers, published articles, and manuscripts. The public site does not claim awarded funding or production signoff from a research proposal.
 
-The owner also confirmed that **MigSizer remains accepted**. The 21-paper total includes it; 12 papers are first/co-first-author works. The LLM-assisted verification survey is an invited ASP-DAC 2026 paper according to the advisor's publication record. CircuitNet 3.0 now links to its official ICLR proceedings entry, and AnalogVerifier has a direct institutional paper link. Quantitative simulation results identify their respective published commercial baselines.
+The owner also confirmed that **MigSizer remains accepted**. The LLM-assisted verification survey is an invited ASP-DAC 2026 paper according to the advisor's publication record. CircuitNet 3.0 now links to its official ICLR proceedings entry, and AnalogVerifier has a direct proceedings PDF link. Quantitative simulation results identify their respective published commercial baselines.
 
-Scholarship-specific Chinese documents and source evidence are maintained **outside this public repository**. The local application input PDFs and DOCX are ignored; do not force-add them. The two general-purpose English CVs retain their existing audience and layout, without importing application strategy or confidential project material.
-
-The November 3 audit adds the team-track Third Prize and UCAS Merit Student honors,
-and aligns the MOE-Huawei Future Star and UCAS Academic Scholarship names with the
-provided Chinese research application. The comprehensive Chinese CV is maintained at
-`/data0/mingjun_tencent_scholarship_20261103/`; it is not a public site asset.
-Keep the earlier three-page application version separate from the new full version.
+Private application documents and source evidence are maintained outside the public repository. Do not force-add local input PDFs or DOCX files. Both English CVs exclude application strategy and confidential project material.
 
 The November 3 screenshot follow-up updates private manuscript records and their
 author contributions, without adding under-review papers to the public page or
@@ -165,7 +161,7 @@ The site is a pure static, single-page academic homepage. It is written in a jem
 
 Edit `index.jemdoc` for content:
 
-- Hero name, title, tagline, bio, links
+- Hero name, affiliation, bio, representative papers, links
 - About section
 - News entries
 - Research interest cards
@@ -350,7 +346,7 @@ Put the most useful verified destination first: it is also the title link in bot
 | [CircuitNet 3.0](https://proceedings.iclr.cc/paper_files/paper/2026/hash/2e0f5561c1553a97cee5fa64575358c9-Abstract-Conference.html) | ICLR 2026 | Co-first † | Poster is a format; final proceedings author order retained. |
 | [DomSim](https://doi.org/10.1109/TCAD.2025.3624173) | IEEE TCAD 2026 | Co-first † | Final issue 45(6); 2025 is the early-access year, not the issue year. |
 | [ATLAS](https://doi.org/10.1145/3770743.3812688) | DAC 2026 | Co-first † | Title and byline match the DAC publisher deposit. |
-| [AnalogVerifier](https://proceedings.mlr.press/v306/liu26en.html) | ICML 2026 | Co-first † | PMLR proceedings with open PDF; scope the pass-rate range to five circuits. |
+| [AnalogVerifier](https://proceedings.mlr.press/v306/liu26en.html) | ICML 2026 | Co-first † | PMLR proceedings and official PDF; scope the pass-rate range to five circuits. |
 | [LibPilot](https://yf0812.github.io/_pages/paper/ICCAD2026.pdf) | ICCAD 2026 | Co-author | Author PDF; official ICCAD program p. 43. No unverified publisher link. |
 | [ChatFCM](https://numbda.cs.tsinghua.edu.cn/papers/iccad263.pdf) | ICCAD 2026 | Co-author | Tsinghua full text and ICCAD program p. 51. |
 | [MigSizer](https://yf0812.github.io/_pages/paper/ICCD26_MigSizer_final.pdf) | ICCD 2026 | Co-author | Author manuscript matched by title/byline; no publisher DOI asserted. |
@@ -358,8 +354,8 @@ Put the most useful verified destination first: it is also the title link in bot
 | [LLM-Assisted Circuit Verification](https://doi.org/10.1109/ASP-DAC66049.2026.11420692) | ASP-DAC 2026 | Co-author | Invited paper, not a journal survey or an award. |
 | [RTLDistil](https://proceedings.mlr.press/v267/wang25dn.html) | ICML 2025 | Co-first † | ICML Spotlight; arrival-time MAPE from Table 2; code is separately linked. |
 | [MOSS](https://doi.org/10.1109/DAC63849.2025.11132437) | DAC 2025 | First author | DOI first; use the publisher's byline rather than transposing Jun Gao. |
-| [EPICS](https://doi.org/10.1109/DAC63849.2025.11132928) | DAC 2025 | First author | DOI first, DBLP second; no change to first authorship. |
-| [ETPG](https://doi.org/10.1145/3658617.3697759) | ASP-DAC 2025 | First author | Best Paper Nomination is a nomination, not a win. |
+| [EPICS](https://doi.org/10.1109/DAC63849.2025.11132928) | DAC 2025 | First author | DOI, DAC conference program and DBLP. |
+| [ETPG](https://doi.org/10.1145/3658617.3697759) | ASP-DAC 2025 | First author | [ASP-DAC program 9B-2](https://www.aspdac.com/aspdac2025/archive/program/program_abst.html#9B-2) confirms Best Paper candidacy, not a win. |
 | [VIRTUAL](https://doi.org/10.1109/ICCAD66269.2025.11240833) | ICCAD 2025 | Co-first † | Shared first authorship is a role, not a prize. |
 | [DFTS](https://doi.org/10.1109/ISEDA65950.2025.11101155) | ISEDA 2025 | Co-author | Second author; IEEE document number verified against the DOI deposit. |
 | [Functional Safety / ISO 26262](https://doi.org/10.1109/ITC-ASIA62534.2024.10661312) | ITC-Asia 2024 | First author | First author; retain the paper title's original ISO-26262 spelling. |

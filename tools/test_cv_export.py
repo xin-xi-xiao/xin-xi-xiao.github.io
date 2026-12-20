@@ -30,7 +30,7 @@ class ExportTests(unittest.TestCase):
         silica = next(line for line in result.splitlines() if "{SILICA-Bench:" in line)
         self.assertIn(r"\href{https://openreview.net/forum?id=ali4PgRT0U}", silica)
         self.assertIn(r"\textbf{Mingjun Wang}\textsuperscript{\dag}, Xiaoyi Liu\textsuperscript{\dag}", silica)
-        self.assertTrue(silica.endswith("(ICLR), 2027. Accepted.}{}"))
+        self.assertTrue(silica.endswith(r"(ICLR) \textperiodcentered{} California, Apr. 26--30, 2027. Accepted.}{}"))
         cu3d = next(line for line in result.splitlines() if "{CU-3D:" in line)
         self.assertIn(r"\href{https://arxiv.org/pdf/2611.11475v2}{CU-3D:", cu3d)
         self.assertIn(r"\textbf{Mingjun Wang}\textsuperscript{\dag}, Guanqi Li\textsuperscript{\dag}, Yihan Wen", cu3d)

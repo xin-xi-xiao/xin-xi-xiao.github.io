@@ -112,6 +112,8 @@ for p in publications.records:
     role = ("Co-first †" if "Mingjun Wang†" in authors else "Co-corresponding ‡" if "Mingjun Wang‡" in authors
             else "")
     check(p["role"] == role, f"Role tag differs from author line: {p['title']}")
+    check(p["status"] == ("Accepted" if p["venue"].endswith(" 2027") else ""),
+          f"Check acceptance status: {p['title']}")
     if role:
         check(authors.count(role[-1]) >= 2, f"Shared role has only one marked author: {p['title']}")
     check(re.fullmatch(r".+ 20\d{2}", p["venue"]), f"Expected venue and year only: {p['venue']}")
@@ -135,8 +137,13 @@ for word in ["DistillTune", "ADAPT:", "Graph World Models", "Patents", "18518983
 
 cv_text = subprocess.check_output(["pdftotext", str(ROOT / "assets/cv.pdf"), "-"], text=True)
 cv_text = unicodedata.normalize("NFKC", cv_text)
-for detail in ["Principal Investigator", "626B2181", "RMB 300,000", "SILICA-Bench", "1,944", "Asian Test Symposium"]:
+for detail in ["Principal Investigator", "Young Student Basic Research Program", "Timing-Gain Boundaries",
+               "SILICA-Bench", "1,944", "Asian Test Symposium"]:
     check(detail in html and detail in cv_text, f"Missing shared detail: {detail}")
+for label, content in [("homepage", html), ("public CV", cv_text)]:
+    funding = content.partition("Research Funding")[2].partition("Education")[0]
+    check(funding and not re.search(r"\b(?:grant\s+(?:no\.?|number)|\d{3}[A-Z]\d{4,}|RMB|CNY)\b|[¥￥]|\b\d{3},?\d{3}\b", funding, re.I),
+          f"Check grant identifiers and amounts in {label}")
 check(not re.search(r"\bBRID\b|Tencent|Project Up Scholarship", html + cv_text, re.I), "Non-public application details")
 check("3.77/4.0" in cv_text and "3.78/4.0" not in cv_text, "Public CV GPA differs from the owner's confirmed value")
 for name in ["SPECTRA-3D", "CU-3D:", "HOIST:", "Distill3D:", "MigSizer:", "LLM4EDA / AI4EDA", "Co-corresponding"]:
