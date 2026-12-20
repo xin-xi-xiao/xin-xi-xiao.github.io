@@ -1,6 +1,6 @@
 (() => {
   const links = new Map(Array.from(document.querySelectorAll('.nav-links a'), a => [a.hash.slice(1), a]));
-  const sections = Array.from(document.querySelectorAll('main section[id]'));
+  const sections = Array.from(links.keys(), id => document.getElementById(id));
   let current;
   let pending = false;
 
@@ -26,4 +26,48 @@
   window.addEventListener('resize', schedule);
   window.addEventListener('pageshow', schedule);
   update();
+
+  // Leave every paper visible without JavaScript, including deep links.
+  const filters = document.querySelector('.pub-filters');
+  const buttons = [...filters.querySelectorAll('button')];
+  const papers = [...document.querySelectorAll('.pub-card')];
+  const years = [...document.querySelectorAll('.pub-year')].map(heading => ({
+    heading,
+    link: document.querySelector(`.pub-index a[href="#${heading.id}"]`),
+    papers: papers.filter(p => p.querySelector('.venue').textContent.endsWith(heading.textContent))
+  }));
+
+  function matches(paper, topic) {
+    return topic === 'all' || paper.dataset.topics.split(' ').includes(topic);
+  }
+
+  function select(topic) {
+    for (const button of buttons) button.setAttribute('aria-pressed', button.dataset.topic === topic);
+    for (const paper of papers) paper.hidden = !matches(paper, topic);
+    for (const year of years) {
+      year.heading.hidden = year.link.hidden = year.papers.every(paper => paper.hidden);
+    }
+    schedule();
+  }
+
+  for (const button of buttons) {
+    const count = document.createElement('span');
+    count.textContent = papers.filter(p => matches(p, button.dataset.topic)).length;
+    button.append(' ', count);
+    button.addEventListener('click', () => select(button.dataset.topic));
+  }
+
+  function revealTarget(hash) {
+    const target = document.getElementById(hash.slice(1));
+    if (!target?.hidden || !target.matches('.pub-card, .pub-year')) return;
+    select('all');
+    target.scrollIntoView();
+  }
+
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a[href^="#pub-"], a[href^="#papers-"]');
+    if (link && !event.ctrlKey && !event.metaKey && !event.shiftKey) revealTarget(link.hash);
+  });
+  window.addEventListener('hashchange', () => revealTarget(location.hash));
+  filters.hidden = false;
 })();

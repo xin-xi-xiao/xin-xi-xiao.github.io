@@ -43,6 +43,25 @@ const { pathToFileURL } = require('node:url');
       const anchorTop = await page.locator('#publications').evaluate(el => el.getBoundingClientRect().top);
       const navBottom = await page.locator('.topbar').evaluate(el => el.getBoundingClientRect().bottom);
       await page.screenshot({ path: path.join(output, `publications-${width}.png`) });
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await page.locator('#research').screenshot({ path: path.join(output, `research-${width}.png`) });
+      for (const [topic, count] of [['3d', 4], ['test', 9], ['ai', 13]]) {
+        const filter = page.locator(`.pub-filters button[data-topic="${topic}"]`);
+        await filter.focus();
+        await page.keyboard.press('Enter');
+        const shown = page.locator('.pub-card:visible');
+        if (await filter.getAttribute('aria-pressed') !== 'true' || await shown.count() !== count ||
+            await shown.evaluateAll((cards, key) => cards.some(c => !c.dataset.topics.split(' ').includes(key)), topic)) {
+          failures.push(`Incorrect filter results: ${topic}`);
+        }
+        if (topic === '3d' && await page.locator('#papers-2024:visible, .pub-index a[href="#papers-2024"]:visible').count()) {
+          failures.push('Empty year visible');
+        }
+      }
+      await page.locator('#research a[href="#pub-domsim"]').focus();
+      await page.keyboard.press('Enter');
+      await page.locator('#pub-domsim:target').waitFor({ timeout: 3000 });
+      if (await page.locator('.pub-card:visible').count() !== 24) failures.push('Direct link did not restore papers');
       await page.locator('.pub-index a[href="#papers-2025"]').focus();
       await page.keyboard.press('Enter');
       await page.locator('#papers-2025:target').waitFor();

@@ -1,5 +1,5 @@
 # jemdoc: addtitle{Mingjun Wang}
-# jemdoc: addcss{assets/main.css?v=20261125b}
+# jemdoc: addcss{assets/main.css?v=20261221}
 
 ~~~html
 <a class="skip-link" href="#about">Skip to content</a>
@@ -25,16 +25,15 @@
     <div class="hero-main">
       <h1>Mingjun Wang</h1>
       <p class="subtitle">Ph.D. Student · Department of Computer Science and Engineering<br />The Chinese University of Hong Kong</p>
-      <p class="tagline">LLM4EDA / AI4EDA <span aria-hidden="true">·</span> 3D IC</p>
-      <p class="hero-bio">
-        I develop learning methods and design flows for integrated circuits, connecting circuit representation learning and LLM-based automation with 3D physical implementation. My work spans early-stage timing prediction, RTL-to-GDS flows, and efficient fault simulation.
-      </p>
+      <p class="tagline"><a href="#research-ai">LLM4EDA / AI4EDA</a><a href="#research-3d">3D IC</a><a href="#research-test">Design for Test</a></p>
+      <p class="hero-bio">I build AI tools for chip design and study how to verify their results. In <a href="#pub-silica">SILICA-Bench</a>, we check whether an LLM agent’s final design preserves circuit behavior and improves power, performance or area after routing.</p>
+      <p class="hero-bio">I am the principal investigator of an <a href="#nsfc">NSFC project</a> on timing closure in hybrid-bonded 3D ICs.</p>
       <div class="link-row">
-        <a href="mailto:wangmingjun000613@gmail.com">Email</a>
+        <a class="primary-button" href="assets/cv.pdf?v=20261221" target="_blank" rel="noopener">CV (PDF)</a>
+        <a href="mailto:mjwang25@cse.cuhk.edu.hk">Email</a>
         <a href="https://scholar.google.com/citations?user=E9aUbvAAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>
         <a href="https://github.com/xin-xi-xiao" target="_blank" rel="noopener">GitHub</a>
       </div>
-      <a class="primary-button" href="assets/cv.pdf?v=20261125b" target="_blank" rel="noopener">CV (PDF)</a>
     </div>
     <aside class="hero-side" aria-label="Profile portrait and affiliations">
       <img class="portrait-card" src="assets/photo.jpg?v=20260713a" alt="Portrait of Mingjun Wang" width="132" height="185" />
@@ -50,44 +49,51 @@
   <section id="about" class="section container">
     <h2>About</h2>
     <div class="prose">
-      <p>I am a Ph.D. student in Computer Science and Engineering at The Chinese University of Hong Kong, advised by <a href="https://www.cse.cuhk.edu.hk/~byu/" target="_blank" rel="noopener">Prof. Bei Yu</a>. My research has two closely connected directions: <strong>LLM4EDA / AI4EDA</strong> and <strong>3D IC design automation</strong>.</p>
-      <p>On the AI side, I study multi-modal circuit representations, cross-stage knowledge distillation, and LLM-based verification and optimization. On the 3D IC side, I develop legality-aware RTL-to-GDS flows and early-stage timing models for hybrid-bonded designs. My current interests include tool-using agents for chip implementation and the interaction of data paths, bonding parasitics, and clock networks in setup/hold timing closure.</p>
-      <p>Before joining CUHK, I received my master's degree in Electronic Information from the University of Chinese Academy of Sciences and the Institute of Computing Technology, Chinese Academy of Sciences, advised by Prof. Xiaowei Li and Prof. Huawei Li at the State Key Laboratory of Processors. I received my bachelor's degree in Microelectronics Science and Technology from Peking University, and have industrial EDA experience with CASTEST on fault simulation and ISO 26262-oriented functional safety analysis.</p>
+      <p>I am a Ph.D. student at The Chinese University of Hong Kong, advised by <a href="https://www.cse.cuhk.edu.hk/~byu/" target="_blank" rel="noopener">Prof. Bei Yu</a>. My research asks which design decisions we can make early, when the most reliable evidence comes much later in the chip design process.</p>
+      <p>In <a href="#pub-rtldistil">RTLDistil</a>, we use layout information to predict timing from register-transfer level (RTL) code. I now study how agents learn from tool feedback and decide whether to spend a limited budget on another design change or a full verification run. In <a href="#pub-cu3d">CU-3D</a>, we study how routing, clock distribution and power delivery affect the timing gains from stacking two dies.</p>
+      <p>I earned my master’s degree at the University of Chinese Academy of Sciences and ICT, CAS, under Prof. Xiaowei Li and Prof. Huawei Li, and my bachelor’s degree in microelectronics at Peking University. At CASTEST, I worked on fault simulation for automotive functional safety.</p>
     </div>
   </section>
 
   <section id="news" class="section container">
     <h2>News</h2>
     <div class="news-box">
-      <p><time datetime="2026-11">2026/11</time><span><a href="#pub-spectra3d">SPECTRA-3D</a>, our work on timing-aware tier partitioning, was accepted at DATE 2027.</span></p>
-      <p><time datetime="2026-11">2026/11</time><span>ASP-DAC 2027: CU-3D is an invited paper; HOIST and Logic Resynthesis for Cross-Die Dependencies are accepted. I am a co-corresponding author of HOIST.</span></p>
-      <p><time datetime="2026-11">2026/11</time><span><a href="#pub-migsizer">MigSizer</a> was accepted at ICCD 2026.</span></p>
-      <p><time datetime="2026-07">2026/07</time><span>ICCAD 2026: <a href="#pub-distill3d">Distill3D</a>, <a href="#pub-libpilot">LibPilot</a>, and <a href="#pub-chatfcm">ChatFCM</a> accepted.</span></p>
-      <p><time datetime="2026-05">2026/05</time><span>IEEE TCAD Early Access: "Bit-Compressed Concurrent Fault Simulation with Efficient Fault List" is online.</span></p>
-      <p><time datetime="2026-05">2026/05</time><span>ICML 2026: <a href="#pub-analogverifier">AnalogVerifier</a> accepted.</span></p>
-      <p><time datetime="2026-04">2026/04</time><span>ICLR 2026: CircuitNet 3.0 accepted as a poster paper.</span></p>
-      <p><time datetime="2026-04">2026/04</time><span>DAC 2026: ATLAS accepted for FIT prediction with asynchronous topological learning.</span></p>
+      <p><time datetime="2026-12">Dec 2026</time><span><a href="#pub-silica">SILICA-Bench</a>, our benchmark for long-horizon chip design agents, was accepted at <strong>ICLR 2027</strong>.</span></p>
+      <p><time datetime="2026-11">Nov 2026</time><span><a href="#pub-spectra3d">SPECTRA-3D</a> was accepted at DATE 2027 for timing-aware tier partitioning.</span></p>
+      <p><time datetime="2026-11">Nov 2026</time><span>ASP-DAC 2027 accepted <a href="#pub-cu3d">CU-3D</a> (invited), <a href="#pub-hoist">HOIST</a> and our work on <a href="#pub-resynthesis">cross-die logic resynthesis</a>.</span></p>
+      <p><time datetime="2026-11">Nov 2026</time><span><a href="#pub-migsizer">MigSizer</a> appeared at ICCD 2026 in Hong Kong.</span></p>
+      <p><time datetime="2026-07">Jul 2026</time><span>ICCAD 2026 accepted <a href="#pub-distill3d">Distill3D</a>, <a href="#pub-libpilot">LibPilot</a> and <a href="#pub-chatfcm">ChatFCM</a>.</span></p>
+      <p><time datetime="2026-05">May 2026</time><span>Our paper on <a href="#pub-bit-compressed">bit-compressed fault simulation</a> appeared in IEEE TCAD Early Access.</span></p>
+      <p><time datetime="2026-05">May 2026</time><span><a href="#pub-analogverifier">AnalogVerifier</a> was accepted at ICML 2026.</span></p>
+      <p><time datetime="2026-04">Apr 2026</time><span><a href="#pub-circuitnet">CircuitNet 3.0</a> appeared as a poster at ICLR 2026.</span></p>
     </div>
   </section>
 
   <section id="research" class="section container">
     <h2>Research Interests</h2>
     <div class="focus-grid">
-      <article class="focus-card">
-        <h3>LLM4EDA / AI4EDA</h3>
-        <p>Circuit representation learning, knowledge distillation, and LLM-based design. My current interests include domain-adaptive continued pretraining, SFT, and tool-feedback reinforcement learning, grounded in functional and physical verification.</p>
-        <p class="focus-links"><a href="#pub-circuitnet">CircuitNet 3.0</a> · <a href="#pub-rtldistil">RTLDistil</a> · <a href="#pub-chatfcm">ChatFCM</a></p>
+      <article class="focus-card" id="research-ai">
+        <h3>AI for Chip Design</h3>
+        <p>I train models to predict timing from RTL and evaluate how LLM agents use design tools to improve circuits under a fixed budget.</p>
+        <p class="focus-links"><a href="#pub-silica">SILICA-Bench</a><a href="#pub-circuitnet">CircuitNet 3.0</a><a href="#pub-rtldistil">RTLDistil</a></p>
       </article>
-      <article class="focus-card">
+      <article class="focus-card" id="research-3d">
         <h3>3D IC Design Automation</h3>
-        <p>Legality-aware RTL-to-GDS flows, hybrid-bonding integration, and cross-stage timing prediction. I connect physical implementation with post-route analysis and setup/hold timing closure.</p>
-        <p class="focus-links"><a href="#pub-cu3d">CU-3D</a> · <a href="#pub-distill3d">Distill3D</a> · <a href="#pub-spectra3d">SPECTRA-3D</a></p>
+        <p>I study when shorter vertical connections improve timing, and how to allocate limited hybrid bonds across data, clock and power networks.</p>
+        <p class="focus-links"><a href="#pub-cu3d">CU-3D</a><a href="#pub-spectra3d">SPECTRA-3D</a><a href="#pub-distill3d">Distill3D</a></p>
       </article>
-      <article class="focus-card focus-support">
-        <h3>Fault Simulation and Functional Safety</h3>
-        <p>A complementary foundation in hardware-aware simulation, parallel algorithms, and ISO 26262-oriented analysis, developed through <a href="#pub-domsim">DomSim</a>, EPICS, ETPG, and industrial EDA work.</p>
+      <article class="focus-card" id="research-test">
+        <h3>Design for Test</h3>
+        <p>I develop parallel fault simulators for sequential circuits and use them to assess fault coverage and functional safety in automotive chips.</p>
+        <p class="focus-links"><a href="#pub-domsim">DomSim</a><a href="#pub-epics">EPICS</a><a href="#pub-etpg">ETPG</a></p>
       </article>
     </div>
+    <article class="grant" id="nsfc">
+      <div class="grant-head"><h3>Research Funding</h3><span>Jan 2027 – Dec 2028</span></div>
+      <p class="grant-title">Timing-Gain Boundaries and Timing-Closure Mechanisms of Vertical Folding in Fine-Grained Hybrid-Bonded 3D Integrated Circuits</p>
+      <p>National Natural Science Foundation of China (NSFC) · Young Student Basic Research Program (PhD)</p>
+      <p class="grant-meta"><strong>Principal Investigator</strong><span>CUHK</span><span>Grant No. 626B2181</span><span>RMB 300,000</span></p>
+    </article>
   </section>
 
   <section id="education" class="section container">
@@ -99,7 +105,6 @@
           <div class="edu-head"><strong>The Chinese University of Hong Kong</strong><span>2025 — Present</span></div>
           <p>Ph.D. in Computer Science and Engineering</p>
           <p>Advisor: Prof. Bei Yu</p>
-          <p>Research focus: LLM4EDA / AI4EDA and 3D IC design automation</p>
         </div>
       </article>
       <article class="edu-item">
@@ -121,15 +126,36 @@
   </section>
 
   <section id="publications" class="section container">
-    <h2>Selected Publications</h2>
+    <h2>Publications</h2>
+    <div class="pub-filters" role="group" aria-label="Filter publications by research area" hidden>
+      <button type="button" data-topic="all" aria-pressed="true">All</button>
+      <button type="button" data-topic="ai" aria-pressed="false">AI for Chip Design</button>
+      <button type="button" data-topic="3d" aria-pressed="false">3D IC</button>
+      <button type="button" data-topic="test" aria-pressed="false">Design for Test</button>
+    </div>
     <div class="pub-index">
       <nav aria-label="Publications by year"><a href="#papers-2027">2027</a><a href="#papers-2026">2026</a><a href="#papers-2025">2025</a><a href="#papers-2024">2024</a></nav>
       <p class="equal-note">† Equal contribution. ‡ Co-corresponding authors.</p>
     </div>
     <div class="pub-list">
       <div class="pub-year" id="papers-2027"><span>2027</span></div>
-      <article class="pub-card" id="pub-cu3d">
-        <div class="venue-block badge-aspdac" aria-hidden="true">ASP-DAC</div>
+      <article class="pub-card" id="pub-silica" data-topics="ai">
+        <div class="pub-body">
+          <div class="pub-tags">
+            <span class="venue badge-iclr">ICLR 2027</span>
+            <span class="type-badge conference">Conference</span>
+            <span class="role-badge">Co-first †</span>
+            <span class="status-badge">Accepted</span>
+          </div>
+          <h3>SILICA-Bench: Evaluating Long-Horizon LLM Agents Through Verified RTL-to-GDS Improvement</h3>
+          <p class="authors"><strong>Mingjun Wang†</strong>, Xiaoyi Liu†, Xudong Guo, Jianhong Tu, Yanfang Liu, Wei Wu, Xinjie Shen, Wenyu Mao, Xueqing Li, Bei Yu, Dayiheng Liu.</p>
+          <p class="meta">International Conference on Learning Representations, 2027.</p>
+          <p class="desc">Evaluates the design each agent submits, not its best intermediate result. The study scheduled 1,944 runs across six systems and 36 designs in eight domains, checking functionality and measuring power, performance and area after routing.</p>
+          <div class="pub-links"><a href="https://openreview.net/forum?id=ali4PgRT0U" target="_blank" rel="noopener">OpenReview</a><a href="https://openreview.net/pdf?id=ali4PgRT0U" target="_blank" rel="noopener">Paper (PDF)</a></div>
+        </div>
+      </article>
+
+      <article class="pub-card" id="pub-cu3d" data-topics="3d">
         <div class="pub-body">
           <div class="pub-tags">
             <span class="venue badge-aspdac">ASP-DAC 2027</span>
@@ -146,8 +172,7 @@
         </div>
       </article>
 
-      <article class="pub-card" id="pub-spectra3d">
-        <div class="venue-block badge-date" aria-hidden="true">DATE</div>
+      <article class="pub-card" id="pub-spectra3d" data-topics="3d">
         <div class="pub-body">
           <div class="pub-tags">
             <span class="venue badge-date">DATE 2027</span>
@@ -155,16 +180,15 @@
             <span class="role-badge">Co-first †</span>
             <span class="status-badge">Accepted</span>
           </div>
-          <h3>SPECTRA-3D HBT-Constrained Timing-Aware Tier Partitioning via Adaptive Spectral Optimization</h3>
+          <h3>SPECTRA-3D: HBT-Constrained Timing-Aware Tier Partitioning via Adaptive Spectral Optimization</h3>
           <p class="authors">Guanqi Li†, <strong>Mingjun Wang†</strong>, Siqi Hong, Jiaxi Zhang, Bei Yu, Jing Ye, Jianan Mu, Huawei Li.</p>
           <p class="meta">IEEE/ACM Design, Automation and Test in Europe Conference (DATE) · Dresden, Mar. 22–24, 2027.</p>
-          <p class="desc">Uses adaptive spectral optimization to partition a 3D IC across tiers under timing and HBT constraints.</p>
-          <div class="pub-links"><a href="https://www.cse.cuhk.edu.hk/~byu/publications.html" target="_blank" rel="noopener">CUHK listing [C414]</a></div>
+          <p class="desc">Allocates hybrid-bond terminals to connections that benefit most from crossing tiers. Across five designs and three terminal budgets, wirelength fell by 17.7% on average versus the best baseline in each configuration.</p>
+          <div class="pub-links"><a href="https://sklp.ict.ac.cn/xwzx/202612/t20261209_868770.html" target="_blank" rel="noopener">ICT research brief (Chinese)</a><a href="https://www.cse.cuhk.edu.hk/~byu/publications.html" target="_blank" rel="noopener">CUHK listing [C414]</a></div>
         </div>
       </article>
 
-      <article class="pub-card" id="pub-hoist">
-        <div class="venue-block badge-aspdac" aria-hidden="true">ASP-DAC</div>
+      <article class="pub-card" id="pub-hoist" data-topics="ai">
         <div class="pub-body">
           <div class="pub-tags">
             <span class="venue badge-aspdac">ASP-DAC 2027</span>
@@ -180,8 +204,7 @@
         </div>
       </article>
 
-      <article class="pub-card" id="pub-resynthesis">
-        <div class="venue-block badge-aspdac" aria-hidden="true">ASP-DAC</div>
+      <article class="pub-card" id="pub-resynthesis" data-topics="3d">
         <div class="pub-body">
           <div class="pub-tags">
             <span class="venue badge-aspdac">ASP-DAC 2027</span>
@@ -191,14 +214,13 @@
           <h3>Logic Resynthesis for Cross-Die Dependencies in Hybrid Bonded 3D ICs</h3>
           <p class="authors">Fangzhou Liu, Yuhao Ji, Lancheng Zou, Jiawei Liu, <strong>Mingjun Wang</strong>, Gengjie Chen, Guannan Guo, Bei Yu.</p>
           <p class="meta">IEEE/ACM Asia and South Pacific Design Automation Conference · Tokyo, Jan. 25–28, 2027.</p>
-          <p class="desc">Logic resynthesis addressing dependencies across dies in hybrid-bonded 3D ICs.</p>
+          <p class="desc">Restructures logic to account for dependencies between circuits on different dies in a hybrid-bonded 3D IC.</p>
           <div class="pub-links"><a href="https://easychair.org/smart-program/ASP-DAC2027/2027-01-28.html#talk:329661" target="_blank" rel="noopener">Program</a></div>
         </div>
       </article>
 
       <div class="pub-year" id="papers-2026"><span>2026</span></div>
-      <article class="pub-card" id="pub-distill3d">
-        <div class="venue-block badge-iccad" aria-hidden="true">ICCAD</div>
+      <article class="pub-card" id="pub-distill3d" data-topics="ai 3d">
         <div class="pub-body">
           <div class="pub-tags">
             <span class="venue badge-iccad">ICCAD 2026</span>
@@ -213,8 +235,7 @@
         </div>
       </article>
 
-      <article class="pub-card" id="pub-circuitnet">
-        <div class="venue-block badge-iclr" aria-hidden="true">ICLR</div>
+      <article class="pub-card" id="pub-circuitnet" data-topics="ai">
         <div class="pub-body">
           <div class="pub-tags">
             <span class="venue badge-iclr">ICLR 2026</span>
@@ -230,8 +251,7 @@
         </div>
       </article>
 
-      <article class="pub-card" id="pub-domsim">
-        <div class="venue-block badge-tcad" aria-hidden="true">TCAD</div>
+      <article class="pub-card" id="pub-domsim" data-topics="test">
         <div class="pub-body">
           <div class="pub-tags">
             <span class="venue badge-tcad">IEEE TCAD 2026</span>
@@ -241,13 +261,12 @@
           <h3>DomSim: Hardware-Aware Hybrid Fault Simulation With Dominator Tree-Guided Partitioning</h3>
           <p class="authors"><strong>Mingjun Wang†</strong>, Hui Wang†, Feng Gu, Zizhen Liu, Jianan Mu, Shengwen Liang, Zhongkai Yu, Zheng Liang, Jun Gao, Jiaping Tang, Jing Ye, Xiaowei Li, Bei Yu, Huawei Li.</p>
           <p class="meta">IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems, 45(6): 2725–2738, 2026. Early Access: 2025.</p>
-          <p class="desc">Hardware-aware hybrid fault simulation with dominator-tree partitioning; 10.29× average speedup over the commercial baseline in the paper's experiments.</p>
+          <p class="desc">Partitions circuits using dominator trees to reduce redundant simulation work. DomSim achieved a 10.29× average speedup over the commercial simulator used for comparison.</p>
           <div class="pub-links"><a href="https://doi.org/10.1109/TCAD.2025.3624173" target="_blank" rel="noopener">DOI</a><a href="https://www.cse.cuhk.edu.hk/~byu/papers/J179-TCAD2026-DomSim.pdf" target="_blank" rel="noopener">Author PDF</a></div>
         </div>
       </article>
 
-      <article class="pub-card" id="pub-atlas">
-        <div class="venue-block badge-dac" aria-hidden="true">DAC</div>
+      <article class="pub-card" id="pub-atlas" data-topics="ai test">
         <div class="pub-body">
           <div class="pub-tags">
             <span class="venue badge-dac">DAC 2026</span>
@@ -257,13 +276,12 @@
           <h3>ATLAS: Asynchronous Topological Learning for Accurate FIT Prediction via Decoupled Graph Neural Networks</h3>
           <p class="authors">Yicheng Liu†, <strong>Mingjun Wang†</strong>, Songwei Pei, Yuntao Lu, Zizhen Liu, Boyu Han, Huawei Li, Shangguang Wang.</p>
           <p class="meta">Design Automation Conference, 2026.</p>
-          <p class="desc">A decoupled graph learning approach for accurate FIT prediction.</p>
+          <p class="desc">Uses graph neural networks to predict failure rates in failures per billion device-hours (FIT) for safety-critical circuits.</p>
           <div class="pub-links"><a href="https://doi.org/10.1145/3770743.3812688" target="_blank" rel="noopener">DOI</a></div>
         </div>
       </article>
 
-      <article class="pub-card" id="pub-analogverifier">
-        <div class="venue-block badge-icml" aria-hidden="true">ICML</div>
+      <article class="pub-card" id="pub-analogverifier" data-topics="ai">
         <div class="pub-body">
           <div class="pub-tags">
             <span class="venue badge-icml">ICML 2026</span>
@@ -278,8 +296,7 @@
         </div>
       </article>
 
-      <article class="pub-card" id="pub-libpilot">
-        <div class="venue-block badge-iccad" aria-hidden="true">ICCAD</div>
+      <article class="pub-card" id="pub-libpilot" data-topics="ai">
         <div class="pub-body">
           <div class="pub-tags">
             <span class="venue badge-iccad">ICCAD 2026</span>
@@ -293,8 +310,7 @@
         </div>
       </article>
 
-      <article class="pub-card" id="pub-chatfcm">
-        <div class="venue-block badge-iccad" aria-hidden="true">ICCAD</div>
+      <article class="pub-card" id="pub-chatfcm" data-topics="ai">
         <div class="pub-body">
           <div class="pub-tags">
             <span class="venue badge-iccad">ICCAD 2026</span>
@@ -303,13 +319,12 @@
           <h3>ChatFCM: Comprehension-Synthesis Decoupling for LLM-Based Functional Coverage Model Generation</h3>
           <p class="authors">Yuan Pu, Yudong He, Zhenghao Chen, <strong>Mingjun Wang</strong>, Bingkun Yao, Zhaotan Lin, Qin Chen, Bing Li, Song Chen, Zhuolun He, Wenjian Yu, Yanfeng Li, Bei Yu.</p>
           <p class="meta">International Conference on Computer-Aided Design, 2026.</p>
-          <p class="desc">Separates interpreting a verification specification from generating its functional coverage model.</p>
-          <div class="pub-links"><a href="https://confcats-event-sessions.s3.us-east-1.amazonaws.com/iccad26/uploads/ICCAD_2026_Program_v18.pdf#page=51" target="_blank" rel="noopener">Program (p. 51)</a></div>
+          <p class="desc">Checks dependencies in a structured representation of a protocol before generating coverage code. Functional correctness reached 88.6% on DDR5 and 82.7% on LPDDR5 constraints.</p>
+          <div class="pub-links"><a href="https://numbda.cs.tsinghua.edu.cn/papers/iccad263.pdf" target="_blank" rel="noopener">Author PDF</a><a href="https://confcats-event-sessions.s3.us-east-1.amazonaws.com/iccad26/uploads/ICCAD_2026_Program_v18.pdf#page=51" target="_blank" rel="noopener">Program (p. 51)</a></div>
         </div>
       </article>
 
-      <article class="pub-card" id="pub-migsizer">
-        <div class="venue-block badge-iccd" aria-hidden="true">ICCD</div>
+      <article class="pub-card" id="pub-migsizer" data-topics="ai">
         <div class="pub-body">
           <div class="pub-tags">
             <span class="venue badge-iccd">ICCD 2026</span>
@@ -323,8 +338,7 @@
         </div>
       </article>
 
-      <article class="pub-card" id="pub-bit-compressed">
-        <div class="venue-block badge-tcad" aria-hidden="true">TCAD</div>
+      <article class="pub-card" id="pub-bit-compressed" data-topics="test">
         <div class="pub-body">
           <div class="pub-tags">
             <span class="venue badge-tcad">IEEE TCAD 2026</span>
@@ -333,13 +347,12 @@
           <h3>Bit-Compressed Concurrent Fault Simulation With Efficient Fault List</h3>
           <p class="authors">Feng Gu, Zhiteng Chao, Hui Wang, Jianan Mu, <strong>Mingjun Wang</strong>, Jun Gao, Yonghao Wang, Jing Ye, Xiaowei Li, Huawei Li.</p>
           <p class="meta">IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems, 45(11): 5615–5628, 2026.</p>
-          <p class="desc">A bit-compressed concurrent fault simulation method with efficient fault-list organization for design-for-test workflows.</p>
+          <p class="desc">Compresses the fault lists tracked during concurrent simulation to represent faulty circuit states more efficiently.</p>
           <div class="pub-links"><a href="https://doi.org/10.1109/TCAD.2026.3694337" target="_blank" rel="noopener">DOI</a><a href="https://ieeexplore.ieee.org/document/11523085" target="_blank" rel="noopener">IEEE Xplore</a></div>
         </div>
       </article>
 
-      <article class="pub-card" id="pub-survey">
-        <div class="venue-block badge-aspdac" aria-hidden="true">ASP-DAC</div>
+      <article class="pub-card" id="pub-survey" data-topics="ai">
         <div class="pub-body">
           <div class="pub-tags">
             <span class="venue badge-aspdac">ASP-DAC 2026</span>
@@ -349,14 +362,13 @@
           <h3>LLM-Assisted Circuit Verification: A Comprehensive Survey</h3>
           <p class="authors">Hongduo Liu, Yuntao Lu, <strong>Mingjun Wang</strong>, Xufeng Yao, Bei Yu.</p>
           <p class="meta">Asia and South Pacific Design Automation Conference, 2026.</p>
-          <p class="desc">A survey of LLM-assisted methods for circuit verification.</p>
+          <p class="desc">Reviews how language models translate specifications into verification tasks and where generated checks can fail.</p>
           <div class="pub-links"><a href="https://doi.org/10.1109/ASP-DAC66049.2026.11420692" target="_blank" rel="noopener">DOI</a><a href="https://www.cse.cuhk.edu.hk/~byu/papers/C312-ASPDAC2026-Verif.pdf" target="_blank" rel="noopener">Author PDF</a></div>
         </div>
       </article>
 
       <div class="pub-year" id="papers-2025"><span>2025</span></div>
-      <article class="pub-card" id="pub-rtldistil">
-        <div class="venue-block badge-icml" aria-hidden="true">ICML</div>
+      <article class="pub-card" id="pub-rtldistil" data-topics="ai">
         <div class="pub-body">
           <div class="pub-tags">
             <span class="venue badge-icml">ICML 2025</span>
@@ -372,8 +384,7 @@
         </div>
       </article>
 
-      <article class="pub-card" id="pub-moss">
-        <div class="venue-block badge-dac" aria-hidden="true">DAC</div>
+      <article class="pub-card" id="pub-moss" data-topics="ai">
         <div class="pub-body">
           <div class="pub-tags">
             <span class="venue badge-dac">DAC 2025</span>
@@ -387,8 +398,7 @@
         </div>
       </article>
 
-      <article class="pub-card" id="pub-epics">
-        <div class="venue-block badge-dac" aria-hidden="true">DAC</div>
+      <article class="pub-card" id="pub-epics" data-topics="test">
         <div class="pub-body">
           <div class="pub-tags">
             <span class="venue badge-dac">DAC 2025</span>
@@ -402,8 +412,7 @@
         </div>
       </article>
 
-      <article class="pub-card" id="pub-etpg">
-        <div class="venue-block badge-aspdac" aria-hidden="true">ASP-DAC</div>
+      <article class="pub-card" id="pub-etpg" data-topics="test">
         <div class="pub-body">
           <div class="pub-tags">
             <span class="venue badge-aspdac">ASP-DAC 2025</span>
@@ -413,13 +422,12 @@
           <h3>ETPG: Efficient Transition Fault Simulation via Dual-Strategy Pattern Parallelism and Gate Restructuring</h3>
           <p class="authors"><strong>Mingjun Wang</strong>, Hui Wang, Zizhen Liu, Feng Gu, Jianan Mu, Jiaping Tang, Jun Gao, Huawei Li, Jing Ye, Xiaowei Li.</p>
           <p class="meta">Asia and South Pacific Design Automation Conference, 2025.</p>
-          <p class="desc">Dual-strategy pattern parallelism and gate restructuring for efficient transition fault simulation.</p>
+          <p class="desc">Combines pattern parallelism with gate restructuring. Average speedups over TMAX were 2.85× for circuits below 100,000 gates and 4.43× for those above.</p>
           <div class="pub-links"><a href="https://doi.org/10.1145/3658617.3697759" target="_blank" rel="noopener">DOI</a><a href="https://dblp.org/rec/conf/aspdac/WangWLGMTGL0025" target="_blank" rel="noopener">DBLP</a></div>
         </div>
       </article>
 
-      <article class="pub-card" id="pub-virtual">
-        <div class="venue-block badge-iccad" aria-hidden="true">ICCAD</div>
+      <article class="pub-card" id="pub-virtual" data-topics="ai">
         <div class="pub-body">
           <div class="pub-tags">
             <span class="venue badge-iccad">ICCAD 2025</span>
@@ -434,8 +442,7 @@
         </div>
       </article>
 
-      <article class="pub-card" id="pub-dfts">
-        <div class="venue-block badge-iseda" aria-hidden="true">ISEDA</div>
+      <article class="pub-card" id="pub-dfts" data-topics="test">
         <div class="pub-body">
           <div class="pub-tags">
             <span class="venue badge-iseda">ISEDA 2025</span>
@@ -443,15 +450,14 @@
           </div>
           <h3>DFTS: An Efficient Design-for-Test Flow for Scan Design</h3>
           <p class="authors">Jun Gao, <strong>Mingjun Wang</strong>, Jiangwang Liu, Wenjie Li, Zizhen Liu, Jing Ye, Huawei Li.</p>
-          <p class="meta">International Symposium of EDA, 2025.</p>
-          <p class="desc">An efficient design-for-test flow for scan design.</p>
-          <div class="pub-links"><a href="https://ieeexplore.ieee.org/document/11101155" target="_blank" rel="noopener">IEEE Xplore</a></div>
+          <p class="meta">International Symposium of Electronics Design Automation, 2025.</p>
+          <p class="desc">Repairs scan design-rule violations with selective multiplexer insertion, then builds balanced scan chains for test generation and fault simulation.</p>
+          <div class="pub-links"><a href="https://doi.org/10.1109/ISEDA65950.2025.11101155" target="_blank" rel="noopener">DOI</a><a href="https://ieeexplore.ieee.org/document/11101155" target="_blank" rel="noopener">IEEE Xplore</a></div>
         </div>
       </article>
 
       <div class="pub-year" id="papers-2024"><span>2024</span></div>
-      <article class="pub-card" id="pub-functional-safety">
-        <div class="venue-block badge-itc" aria-hidden="true">ITC-Asia</div>
+      <article class="pub-card" id="pub-functional-safety" data-topics="test">
         <div class="pub-body">
           <div class="pub-tags">
             <span class="venue badge-itc">ITC-Asia 2024</span>
@@ -465,8 +471,21 @@
         </div>
       </article>
 
-      <article class="pub-card" id="pub-ddp-fsim">
-        <div class="venue-block badge-iccad" aria-hidden="true">ICCAD</div>
+      <article class="pub-card" id="pub-ats" data-topics="test">
+        <div class="pub-body">
+          <div class="pub-tags">
+            <span class="venue badge-ats">ATS 2024</span>
+            <span class="type-badge conference">Conference</span>
+          </div>
+          <h3>Accelerating Sequential Circuit Simulation with Spatial Locality Enhancement and Redundant Event Reduction</h3>
+          <p class="authors">Jiaping Tang, Zizhen Liu, Jianan Mu, Feng Gu, <strong>Mingjun Wang</strong>, Wenxing Li, Jing Ye, Xiaowei Li, Huawei Li.</p>
+          <p class="meta">IEEE Asian Test Symposium, 2024.</p>
+          <p class="desc">Improves memory locality and removes redundant flip-flop events. The reported average speedups are 1.9× for logic simulation and 1.4× for fault simulation.</p>
+          <div class="pub-links"><a href="https://doi.org/10.1109/ATS64447.2024.10915319" target="_blank" rel="noopener">DOI</a><a href="https://ieeexplore.ieee.org/document/10915319" target="_blank" rel="noopener">IEEE Xplore</a></div>
+        </div>
+      </article>
+
+      <article class="pub-card" id="pub-ddp-fsim" data-topics="test">
         <div class="pub-body">
           <div class="pub-tags">
             <span class="venue badge-iccad">ICCAD 2024</span>
@@ -476,8 +495,8 @@
           <h3>DDP-Fsim: Efficient and Scalable Fault Simulation for Deterministic Patterns with Two-Dimensional Parallelism</h3>
           <p class="authors">Feng Gu, <strong>Mingjun Wang</strong>, Jianan Mu, Zizhen Liu, Jiaping Tang, Hui Wang, Yonghao Wang, Jing Ye, Huawei Li, Xiaowei Li.</p>
           <p class="meta">International Conference on Computer-Aided Design, 2024.</p>
-          <p class="desc">Efficient and scalable deterministic-pattern fault simulation with two-dimensional parallelism.</p>
-          <div class="pub-links"><a href="https://doi.org/10.1145/3676536.3676701" target="_blank" rel="noopener">DOI</a><a href="https://dblp.org/rec/conf/iccad/GuWMLTWW0LL24" target="_blank" rel="noopener">DBLP</a></div>
+          <p class="desc">Parallelizes deterministic fault simulation in two dimensions. DDP-Fsim ran 16× as fast on 24 cores as on a single core.</p>
+          <div class="pub-links"><a href="https://doi.org/10.1145/3676536.3676701" target="_blank" rel="noopener">DOI</a><a href="https://english.ict.cas.cn/events/an/202506/t20250606_1045186.html" target="_blank" rel="noopener">ICT research brief</a><a href="https://dblp.org/rec/conf/iccad/GuWMLTWW0LL24" target="_blank" rel="noopener">DBLP</a></div>
         </div>
       </article>
     </div>
@@ -489,7 +508,12 @@
       <article>
         <div class="time">May 2024 — Present</div>
         <h3>LLM4EDA / AI4EDA and 3D IC Design Automation</h3>
-        <ul><li><strong>Circuit learning:</strong> developed multi-modal representations and cross-stage timing/power models through MOSS, RTLDistil, CircuitNet 3.0, and Distill3D.</li><li><strong>LLM-based EDA:</strong> designed and implemented functional coverage generation methods and tool-based validation in an industry-academic project; contributed to ChatFCM and knowledge-constrained library tuning with LibPilot.</li><li><strong>3D implementation:</strong> developed a research RTL-to-GDS flow integrating hybrid-bonding structures, clock-tree synthesis, routing, parasitic extraction, and timing analysis.</li><li><strong>Current focus:</strong> tool-using agents that improve chip designs under functional and physical constraints, evaluated through post-route results and tool-use costs.</li></ul>
+        <ul>
+          <li><strong>LLM agents:</strong> co-developed <a href="#pub-silica">SILICA-Bench</a> to evaluate joint changes to RTL and commercial EDA flows. I am exploring how continued pretraining and post-training with tool feedback affect decisions on unseen circuits.</li>
+          <li><strong>Circuit learning:</strong> built multimodal datasets and models that transfer timing and power information across design stages, from CircuitNet 3.0 and RTLDistil to Distill3D.</li>
+          <li><strong>3D implementation:</strong> developed an RTL-to-GDS flow integrating hybrid-bond planning, clock-tree synthesis, routing, parasitic extraction and timing analysis.</li>
+          <li><strong>Verification:</strong> implemented functional coverage generation and tool-based validation in an industry collaboration. I also contributed to library tuning with LibPilot.</li>
+        </ul>
       </article>
       <article>
         <div class="time">Jul. 2023 — Mar. 2025</div>
@@ -555,16 +579,16 @@
 
   <section id="contact" class="section container contact">
     <h2>Collaboration &amp; Contact</h2>
-    <blockquote>I welcome collaborations on LLM4EDA / AI4EDA and 3D IC design automation, especially tool-using agents, circuit learning, RTL-to-GDS flows, and timing closure. I also work on fault simulation and hardware verification.</blockquote>
+    <blockquote>I welcome collaborations on AI for chip design, especially agents that learn from EDA tools, timing closure in 3D ICs, and design for test.</blockquote>
     <p>Email: <a href="mailto:wangmingjun000613@gmail.com">wangmingjun000613@gmail.com</a> · <a href="mailto:mjwang25@cse.cuhk.edu.hk">mjwang25@cse.cuhk.edu.hk</a></p>
     <p>CUHK · Department of Computer Science and Engineering · Advisor: <a href="https://www.cse.cuhk.edu.hk/~byu/" target="_blank" rel="noopener">Prof. Bei Yu</a></p>
-    <p><a href="https://scholar.google.com/citations?user=E9aUbvAAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a> · <a href="https://github.com/xin-xi-xiao" target="_blank" rel="noopener">GitHub</a> · <a href="assets/cv.pdf?v=20261125b" target="_blank" rel="noopener">CV</a></p>
+    <p><a href="https://scholar.google.com/citations?user=E9aUbvAAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a> · <a href="https://github.com/xin-xi-xiao" target="_blank" rel="noopener">GitHub</a> · <a href="assets/cv.pdf?v=20261221" target="_blank" rel="noopener">CV</a></p>
   </section>
 </main>
 
 <footer class="footer">
   <p class="motto-footer">"Unity of Knowledge and Action — Knowledge is the beginning of action; action is the completion of knowledge."<br><span>— Wang Yangming</span></p>
-  <p>Last updated: November 2026 · © Mingjun Wang · Built with jemdoc + GitHub Pages</p>
+  <p>Last updated: December 2026 · © Mingjun Wang · Built with jemdoc + GitHub Pages</p>
 </footer>
-<script src="assets/section-nav.js" defer></script>
+<script src="assets/section-nav.js?v=20261221" defer></script>
 ~~~

@@ -26,7 +26,11 @@ class ExportTests(unittest.TestCase):
             path = Path(directory) / "papers.tex"
             export(ROOT / "index.jemdoc", path)
             result = path.read_text()
-        self.assertEqual(result.count(r"\publication{"), 22)
+        self.assertEqual(result.count(r"\publication{"), 24)
+        silica = next(line for line in result.splitlines() if "{SILICA-Bench:" in line)
+        self.assertIn(r"\href{https://openreview.net/forum?id=ali4PgRT0U}", silica)
+        self.assertIn(r"\textbf{Mingjun Wang}\textsuperscript{\dag}, Xiaoyi Liu\textsuperscript{\dag}", silica)
+        self.assertTrue(silica.endswith("(ICLR), 2027. Accepted.}{}"))
         cu3d = next(line for line in result.splitlines() if "{CU-3D:" in line)
         self.assertIn(r"\href{https://arxiv.org/pdf/2611.11475v2}{CU-3D:", cu3d)
         self.assertIn(r"\textbf{Mingjun Wang}\textsuperscript{\dag}, Guanqi Li\textsuperscript{\dag}, Yihan Wen", cu3d)
@@ -38,7 +42,8 @@ class ExportTests(unittest.TestCase):
         self.assertTrue(poster.endswith("{Poster}"))
         self.assertTrue(spectra.endswith("Accepted.}{}"))
         self.assertNotIn("{Co-first", result)
-        self.assertIn(r"\href{https://www.cse.cuhk.edu.hk/~byu/", result)
+        self.assertIn(r"\href{https://sklp.ict.ac.cn/", spectra)
+        self.assertIn(r"\href{https://doi.org/10.1109/ATS64447.2024.10915319}", result)
         self.assertNotIn(r"\href{https://www.cse.cuhk.edu.hk/\textasciitilde", result)
 
 

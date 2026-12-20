@@ -2,13 +2,21 @@
 
 This document explains how the homepage is organized, how each file is used, and how to update, preview, debug, and deploy the site.
 
-## November 2026 Workflow Update
+## December 2026 publication and funding update
+
+The 21 December audit covers 24 distinct works (22 conference papers and two journal articles, 14 first/co-first). It includes all 16 bylines in the CUHK group list and all 14 titles visible on the [Scholar profile](https://scholar.google.com/citations?user=E9aUbvAAAAAJ&hl=en) at the time of review. The lists overlap. Check affiliations and coauthors before attributing a same-name record. See the per-paper table below.
+
+Set `data-topics` on each `.pub-card` to one or more space-separated keys: `ai`, `3d`, `test`. A cross-listed paper is still a single record. Counts and empty years are handled in `assets/section-nav.js`. Direct links to filtered-out papers restore the full list. Without JavaScript every paper remains readable. Update expected counts in all three test scripts after adding records.
+
+Research Funding (`#nsfc`) uses the approval number and the funded project plan, not an application number. Update the shared `cv_content.tex` separately when funding information changes. Do not upload grant documents or correspondence.
+
+### November 2026 history
 
 **24 November publication and logo audit.** The 15 conference/journal entries naming
 Mingjun Wang on [Bei Yu's publication list](https://www.cse.cuhk.edu.hk/~byu/publications.html)
 are represented here. The one addition is C414, SPECTRA-3D (DATE 2027);
 the equal-contribution marks for Guanqi Li and Mingjun Wang are author-confirmed.
-The public list now has 22 distinct works (20 conferences, two journals; 13 first/co-first).
+The November list had 22 distinct works (20 conferences, two journals; 13 first/co-first).
 [arXiv:2611.11475](https://arxiv.org/abs/2611.11475) links to the existing CU-3D
 record, not another paper. Graph World Models is a preprint, listed only in the private CV.
 Publisher records take precedence where author order differs from the group list.
@@ -41,7 +49,7 @@ The editable source remains this repository. The preferred website is `https://w
 
 The Google file downloaded with ` (1)` is byte-identical to the existing standard-named file. Keep the standard filename in the published root. Original CVs, research proposals, and duplicate downloads remain local reference inputs.
 
-Both original CV files are backed up from Overleaf commit `60d0431eb36d54a5730f524cf8366b1abaaddec9`; the active entry points remain at the project root. The CV maintenance document explains the layout changes from the original Charter/11pt design. All 21 public papers now have a publisher, proceedings, or institutional publication-record link; a listing link is not labeled as a downloadable paper.
+Both original CV files are backed up from Overleaf commit `60d0431eb36d54a5730f524cf8366b1abaaddec9`; the active entry points remain at the project root. The CV maintenance document explains the layout changes from the original Charter/11pt design. All public papers have a publisher, proceedings, or institutional publication-record link; a listing link is not labeled as a downloadable paper.
 
 ### Rebuild after content changes
 
@@ -325,16 +333,17 @@ Recommended publication ordering:
 3. Journal papers remain clearly visible, especially IEEE TCAD
 4. Fault simulation and functional-safety papers remain included as the foundation thread
 
-### Per-paper audit (2026-11-25)
+### Per-paper audit (2026-12-21)
 
 Keep one `.pub-tags` group per record: venue/year, conference or journal, special authorship (only when applicable), format or distinction, then status when needed. Bold Mingjun in every byline. Only display a role badge for shared first (†) or shared corresponding (‡) authorship; mark the relevant names, using the paper's footnote or author confirmation rather than inferring contribution from order. Ordinary first authors and co-authors need no badge. Format (`Poster`, `Invited Paper`) is separate from recognition (`Spotlight`, `Best Paper Nomination`). Use `Accepted` for forthcoming entries; the absence of that badge does not assert that a publisher DOI is live.
 
-Put the most useful verified destination first: it is also the title link in both CVs. Distinguish a conference program, a group listing, an author PDF and the published article. Report experimental results with their measured quantity, benchmark and comparator where applicable, rather than an undated citation count. Cross-checks against [Bei Yu's publication list](https://www.cse.cuhk.edu.hk/~byu/publications.html) matched all 15 entries listing Mingjun on that page; it is not a complete list of his work without Bei Yu.
+Put the most useful verified destination first: it is also the title link in both CVs. Distinguish a conference program, a group listing, an author PDF and the published article. Report experimental results with their measured quantity, benchmark and comparator where applicable, rather than an undated citation count. Cross-checks against [Bei Yu's publication list](https://www.cse.cuhk.edu.hk/~byu/publications.html) matched all 16 entries listing Mingjun on that page; it is not a complete list of his work without Bei Yu.
 
 | Work / primary record | Venue | Mingjun's role | Audit note |
 |---|---|---|---|
+| [SILICA-Bench](https://openreview.net/forum?id=ali4PgRT0U) | ICLR 2027 | Co-first † | Accepted 17 Dec 2026, CUHK C437. Mingjun Wang and Xiaoyi Liu share first authorship. Revised abstract: 36 designs in eight domains, six systems, 1,944 scheduled runs. |
 | [CU-3D](https://arxiv.org/pdf/2611.11475v2) | ASP-DAC 2027 | Co-first † | Invited. The v2 PDF, p. 1, credits Mingjun Wang and Guanqi Li equally. Section 8.2: 10 post-route designs checked; Table 2: five paired 2D/3D comparisons, 1–28 ps improvement in worst setup slack. Use the versioned paper rather than the abstract landing page for these figures. |
-| [SPECTRA-3D](https://www.cse.cuhk.edu.hk/~byu/publications.html) | DATE 2027 | Co-first † | Accepted; CUHK C414. No paper-specific public full text verified. |
+| [SPECTRA-3D](https://sklp.ict.ac.cn/xwzx/202612/t20261209_868770.html) | DATE 2027 | Co-first † | Accepted; CUHK C414. ICT confirms shared first authorship and the five-design, three-budget comparison. |
 | [HOIST](https://yf0812.github.io/_pages/paper/ASPDAC27_HOIST_zhongru.pdf) | ASP-DAC 2027 | Co-corresponding ‡ | Invited status is not claimed; corresponding authors confirmed on the author PDF. |
 | [Logic Resynthesis](https://easychair.org/smart-program/ASP-DAC2027/2027-01-28.html#talk:329661) | ASP-DAC 2027 | Co-author | Official ASP-DAC program entry, not presented as proceedings. |
 | [Distill3D](https://confcats-event-sessions.s3.us-east-1.amazonaws.com/iccad26/uploads/ICCAD_2026_Program_v18.pdf#page=107) | ICCAD 2026 | Co-first † | Previously listed DOI returned HTTP 404. Official program p. 107 until a publisher record resolves. |
@@ -343,7 +352,7 @@ Put the most useful verified destination first: it is also the title link in bot
 | [ATLAS](https://doi.org/10.1145/3770743.3812688) | DAC 2026 | Co-first † | Title and byline match the DAC publisher deposit. |
 | [AnalogVerifier](https://proceedings.mlr.press/v306/liu26en.html) | ICML 2026 | Co-first † | PMLR proceedings with open PDF; scope the pass-rate range to five circuits. |
 | [LibPilot](https://yf0812.github.io/_pages/paper/ICCAD2026.pdf) | ICCAD 2026 | Co-author | Author PDF; official ICCAD program p. 43. No unverified publisher link. |
-| [ChatFCM](https://confcats-event-sessions.s3.us-east-1.amazonaws.com/iccad26/uploads/ICCAD_2026_Program_v18.pdf#page=51) | ICCAD 2026 | Co-author | Official ICCAD program p. 51; retain the author-confirmed byline. |
+| [ChatFCM](https://numbda.cs.tsinghua.edu.cn/papers/iccad263.pdf) | ICCAD 2026 | Co-author | Tsinghua full text and ICCAD program p. 51. |
 | [MigSizer](https://yf0812.github.io/_pages/paper/ICCD26_MigSizer_final.pdf) | ICCD 2026 | Co-author | Author manuscript matched by title/byline; no publisher DOI asserted. |
 | [Bit-Compressed](https://doi.org/10.1109/TCAD.2026.3694337) | IEEE TCAD 2026 | Co-author | Final issue 45(11), pp. 5615–5628; not still Early Access. |
 | [LLM-Assisted Circuit Verification](https://doi.org/10.1109/ASP-DAC66049.2026.11420692) | ASP-DAC 2026 | Co-author | Invited paper, not a journal survey or an award. |
@@ -352,8 +361,9 @@ Put the most useful verified destination first: it is also the title link in bot
 | [EPICS](https://doi.org/10.1109/DAC63849.2025.11132928) | DAC 2025 | First author | DOI first, DBLP second; no change to first authorship. |
 | [ETPG](https://doi.org/10.1145/3658617.3697759) | ASP-DAC 2025 | First author | Best Paper Nomination is a nomination, not a win. |
 | [VIRTUAL](https://doi.org/10.1109/ICCAD66269.2025.11240833) | ICCAD 2025 | Co-first † | Shared first authorship is a role, not a prize. |
-| [DFTS](https://ieeexplore.ieee.org/document/11101155) | ISEDA 2025 | Co-author | Second author; IEEE document number verified against the DOI deposit. |
+| [DFTS](https://doi.org/10.1109/ISEDA65950.2025.11101155) | ISEDA 2025 | Co-author | Second author; IEEE document number verified against the DOI deposit. |
 | [Functional Safety / ISO 26262](https://doi.org/10.1109/ITC-ASIA62534.2024.10661312) | ITC-Asia 2024 | First author | First author; retain the paper title's original ISO-26262 spelling. |
+| [Sequential Circuit Simulation](https://doi.org/10.1109/ATS64447.2024.10915319) | ATS 2024 | Co-author | Fifth author; matched IEEE, Crossref and the author's Scholar profile. |
 | [DDP-Fsim](https://doi.org/10.1145/3676536.3676701) | ICCAD 2024 | Co-author | Second author; keep Best Paper Nomination separate from authorship. |
 
 ## 9. Award Updates
