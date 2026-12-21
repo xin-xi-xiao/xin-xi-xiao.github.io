@@ -31,6 +31,16 @@
   const filters = document.querySelector('.pub-filters');
   const buttons = [...filters.querySelectorAll('button')];
   const papers = [...document.querySelectorAll('.pub-card')];
+  // Keep the CV's primary citation intact when the title opens a reading copy.
+  for (const paper of papers) {
+    const heading = paper.querySelector('h3');
+    const source = paper.querySelector('.pub-links a[data-reading]') || paper.querySelector('.pub-links a');
+    if (!source || !heading || heading.querySelector('a')) continue;
+    const link = source.cloneNode(false);
+    link.removeAttribute('data-reading');
+    link.append(...heading.childNodes);
+    heading.append(link);
+  }
   const years = [...document.querySelectorAll('.pub-year')].map(heading => ({
     heading,
     link: document.querySelector(`.pub-index a[href="#${heading.id}"]`),

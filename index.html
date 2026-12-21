@@ -19,7 +19,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=20260716" />
   <link rel="canonical" href="https://wang-mingjun.github.io/" />
   <title>Mingjun Wang</title>
-  <link rel="stylesheet" href="assets/main.css?v=20261221c" type="text/css" />
+  <link rel="stylesheet" href="assets/main.css?v=20261221d" type="text/css" />
 </head>
 <body>
 <a class="skip-link" href="#about">Skip to content</a>
@@ -44,9 +44,10 @@
   <section class="hero container">
     <div class="hero-main">
       <h1>Mingjun Wang</h1>
-      <p class="subtitle">Ph.D. Student in Computer Science and Engineering<br />The Chinese University of Hong Kong <span class="advisor">Advisor: <a href="https://www.cse.cuhk.edu.hk/~byu/" target="_blank" rel="noopener">Prof. Bei Yu</a></span></p>
-      <p class="hero-bio">I develop AI tools for chip design. My goal is to build language model agents that can predict which circuit changes are worth trying and verify the gains after routing.</p>
-      <p class="hero-bio">I lead an <a href="#nsfc">NSFC-funded project</a> on timing closure in hybrid-bonded 3D ICs. I also develop parallel fault simulators to make chip testing more efficient.</p>
+      <p class="subtitle">Ph.D. Student in Computer Science and Engineering<br />The Chinese University of Hong Kong</p>
+      <p class="tagline"><a href="#research-ai">LLM4EDA / AI4EDA</a><span aria-hidden="true">·</span><a href="#research-3d">3D IC Design Automation</a></p>
+      <p class="hero-bio">I develop machine learning models and LLM agents for chip design. My goal is to predict which circuit changes will improve performance and verify the gains after routing.</p>
+      <p class="hero-bio">I lead an <a href="#nsfc">NSFC-funded project</a> on timing closure in hybrid-bonded 3D ICs. My work on design for test focuses on parallel fault simulation.</p>
       <div class="link-row">
         <a class="primary-button" href="assets/cv.pdf?v=20261221c" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" class="lucide lucide-file-text" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /><path d="M14 2v4a2 2 0 0 0 2 2h4" /><path d="M10 9H8" /><path d="M16 13H8" /><path d="M16 17H8" /></svg>CV (PDF)</a>
         <a href="mailto:mjwang25@cse.cuhk.edu.hk"><svg xmlns="http://www.w3.org/2000/svg" class="lucide lucide-mail" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="16" x="2" y="4" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></svg>Email</a>
@@ -64,8 +65,8 @@
       <p class="quote">Careful research, practical systems, useful tools.</p>
     </aside>
     <nav class="highlights" aria-label="Selected papers by research area">
-      <a href="#pub-silica"><svg xmlns="http://www.w3.org/2000/svg" class="lucide lucide-brain-circuit" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z" /><path d="M9 13a4.5 4.5 0 0 0 3-4" /><path d="M6.003 5.125A3 3 0 0 0 6.401 6.5" /><path d="M3.477 10.896a4 4 0 0 1 .585-.396" /><path d="M6 18a4 4 0 0 1-1.967-.516" /><path d="M12 13h4" /><path d="M12 18h6a2 2 0 0 1 2 2v1" /><path d="M12 8h8" /><path d="M16 8V5a2 2 0 0 1 2-2" /><circle cx="16" cy="13" r=".5" /><circle cx="18" cy="3" r=".5" /><circle cx="20" cy="21" r=".5" /><circle cx="20" cy="8" r=".5" /></svg><span>LLM4EDA / AI4EDA</span><strong>SILICA-Bench</strong><small>ICLR 2027</small></a>
-      <a href="#pub-cu3d"><svg xmlns="http://www.w3.org/2000/svg" class="lucide lucide-layers" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" /><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" /><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" /></svg><span>3D IC</span><strong>CU-3D</strong><small>ASP-DAC 2027 · Invited</small></a>
+      <a href="#pub-silica"><svg xmlns="http://www.w3.org/2000/svg" class="lucide lucide-brain-circuit" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z" /><path d="M9 13a4.5 4.5 0 0 0 3-4" /><path d="M6.003 5.125A3 3 0 0 0 6.401 6.5" /><path d="M3.477 10.896a4 4 0 0 1 .585-.396" /><path d="M6 18a4 4 0 0 1-1.967-.516" /><path d="M12 13h4" /><path d="M12 18h6a2 2 0 0 1 2 2v1" /><path d="M12 8h8" /><path d="M16 8V5a2 2 0 0 1 2-2" /><circle cx="16" cy="13" r=".5" /><circle cx="18" cy="3" r=".5" /><circle cx="20" cy="21" r=".5" /><circle cx="20" cy="8" r=".5" /></svg><span>LLM Agents</span><strong>SILICA-Bench</strong><small>ICLR 2027</small></a>
+      <a href="#pub-cu3d"><svg xmlns="http://www.w3.org/2000/svg" class="lucide lucide-layers" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" /><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" /><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" /></svg><span>3D IC Design</span><strong>CU-3D</strong><small>ASP-DAC 2027 · Invited</small></a>
       <a href="#pub-domsim"><svg xmlns="http://www.w3.org/2000/svg" class="lucide lucide-activity" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" /></svg><span>Design for Test</span><strong>DomSim</strong><small>IEEE TCAD 2026</small></a>
     </nav>
   </section>
@@ -73,21 +74,21 @@
   <section id="about" class="section container">
     <h2>About</h2>
     <div class="prose">
-      <p>I studied microelectronics at Peking University and earned my master’s at UCAS and ICT, CAS, advised by Prof. Xiaowei Li and Prof. Huawei Li. My work at CASTEST and ICT focused on <strong>testing complex chips efficiently</strong>. In <a href="#pub-domsim">DomSim</a>, I used circuit structure to eliminate redundant fault simulations.</p>
-      <p>That work led me to ask what we can <strong>predict before a chip is laid out</strong>. I built <a href="#pub-circuitnet">CircuitNet 3.0</a> to connect data across design stages and developed <a href="#pub-rtldistil">RTLDistil</a> to predict timing from register-transfer level (RTL) code. For 3D ICs, I use <a href="#pub-cu3d">CU-3D</a> to study when shorter connections between dies improve timing after routing.</p>
-      <p>I now study <strong>how AI agents choose which design to deliver</strong>. In <a href="#pub-silica">SILICA-Bench</a>, Xiaoyi Liu and I found that ranking agents by their best intermediate designs can give a different result from ranking them by the circuits they submit. I want agents to learn from electronic design automation (EDA) tools when to explore another change and when to spend their remaining budget on verification.</p>
+      <p>At CUHK, I study how <strong>AI agents for chip design</strong> can learn from electronic design automation (EDA) tools. With a limited budget, when should an agent try another change, and when should it verify its design? I developed <a href="#pub-silica">SILICA-Bench</a> to study this decision. Ranking agents by the circuits they submit can give a different result from ranking them by their best intermediate designs.</p>
+      <p>I connect <strong>circuit learning and 3D physical design</strong> by using layout data to guide earlier decisions. I built <a href="#pub-circuitnet">CircuitNet 3.0</a> to link data across design stages and developed <a href="#pub-rtldistil">RTLDistil</a> to predict timing from register-transfer level (RTL) code. With <a href="#pub-cu3d">CU-3D</a>, I study when shorter wires in a folded 3D circuit offset the delay of crossing between dies.</p>
+      <p>My earlier work in <strong>design for test</strong> focused on parallel fault simulation at ICT, CAS and automotive functional safety at CASTEST. In <a href="#pub-domsim">DomSim</a>, I used circuit structure to avoid redundant simulations. Before joining CUHK, I earned a master’s in Electronic Information at UCAS and ICT, CAS, following a bachelor’s in microelectronics at Peking University.</p>
     </div>
   </section>
 
   <section id="news" class="section container">
     <h2>News</h2>
     <div class="news-box">
-      <p><time datetime="2026-12">Dec 2026</time><span><a href="#pub-silica">SILICA-Bench</a> was accepted at <strong>ICLR 2027</strong>. Xiaoyi Liu and I share first authorship.</span></p>
+      <p><time datetime="2026-12">Dec 2026</time><span><strong>ICLR 2027</strong> accepted <a href="#pub-silica">SILICA-Bench</a>, a benchmark for LLM agents that optimize chip designs.</span></p>
       <p><time datetime="2026-11">Nov 2026</time><span><a href="#pub-spectra3d">SPECTRA-3D</a> was accepted at DATE 2027 for timing-aware tier partitioning.</span></p>
-      <p><time datetime="2026-11">Nov 2026</time><span>ASP-DAC 2027 accepted <a href="#pub-cu3d">CU-3D</a> (invited), <a href="#pub-hoist">HOIST</a> and our work on <a href="#pub-resynthesis">cross-die logic resynthesis</a>.</span></p>
+      <p><time datetime="2026-11">Nov 2026</time><span>ASP-DAC 2027 accepted <a href="#pub-cu3d">CU-3D</a> (invited), <a href="#pub-hoist">HOIST</a> and a paper on <a href="#pub-resynthesis">cross-die logic resynthesis</a>.</span></p>
       <p><time datetime="2026-11">Nov 2026</time><span><a href="#pub-migsizer">MigSizer</a> appeared at ICCD 2026 in Hong Kong.</span></p>
       <p><time datetime="2026-07">Jul 2026</time><span>ICCAD 2026 accepted <a href="#pub-distill3d">Distill3D</a>, <a href="#pub-libpilot">LibPilot</a> and <a href="#pub-chatfcm">ChatFCM</a>.</span></p>
-      <p><time datetime="2026-05">May 2026</time><span>Our paper on <a href="#pub-bit-compressed">bit-compressed fault simulation</a> appeared in IEEE TCAD Early Access.</span></p>
+      <p><time datetime="2026-05">May 2026</time><span>IEEE TCAD published the paper on <a href="#pub-bit-compressed">bit-compressed fault simulation</a> in Early Access.</span></p>
       <p><time datetime="2026-05">May 2026</time><span><a href="#pub-analogverifier">AnalogVerifier</a> was accepted at ICML 2026.</span></p>
       <p><time datetime="2026-04">Apr 2026</time><span><a href="#pub-circuitnet">CircuitNet 3.0</a> appeared as a poster at ICLR 2026.</span></p>
     </div>
@@ -98,7 +99,7 @@
     <div class="focus-grid">
       <article class="focus-card" id="research-ai">
         <h3>AI for Chip Design</h3>
-        <p>I train models on circuit graphs, RTL and layout data, and study how language model agents use these predictions to guide design changes.</p>
+        <p>I study circuit representation learning, continued pretraining on chip design data and post-training with feedback from EDA tools.</p>
         <p class="focus-links"><a href="#pub-silica">SILICA-Bench</a><a href="#pub-circuitnet">CircuitNet 3.0</a><a href="#pub-rtldistil">RTLDistil</a></p>
       </article>
       <article class="focus-card" id="research-3d">
@@ -129,7 +130,7 @@
         <div>
           <div class="edu-head"><strong>The Chinese University of Hong Kong</strong><span>2025 — Present</span></div>
           <p>Ph.D. in Computer Science and Engineering</p>
-          <p>Advisor: Prof. Bei Yu</p>
+          <p>Advisor: <a href="https://www.cse.cuhk.edu.hk/~byu/" target="_blank" rel="noopener">Prof. Bei Yu</a></p>
         </div>
       </article>
       <article class="edu-item">
@@ -211,7 +212,7 @@
           <h3>SPECTRA-3D: HBT-Constrained Timing-Aware Tier Partitioning via Adaptive Spectral Optimization</h3>
           <p class="authors">Guanqi Li†, <strong>Mingjun Wang†</strong>, Siqi Hong, Jiaxi Zhang, Bei Yu, Jing Ye, Jianan Mu, Huawei Li.</p>
           <p class="meta">IEEE/ACM Design, Automation and Test in Europe Conference (DATE) · Dresden, Mar. 22–24, 2027.</p>
-          <p class="desc">Allocates hybrid-bond terminals to connections that benefit most from crossing tiers. Across five designs and three terminal budgets, wirelength fell by 17.7% on average versus the best baseline in each configuration.</p>
+          <p class="desc">Allocates hybrid-bond terminals to timing-critical connections. Across five designs and three terminal budgets, SPECTRA-3D reduced the magnitude of worst negative slack by 19.0% and wirelength by 17.7% on average versus the best baseline in each configuration.</p>
           <div class="pub-links"><a href="https://sklp.ict.ac.cn/xwzx/202612/t20261209_868770.html" target="_blank" rel="noopener">ICT research brief (Chinese)</a><a href="https://www.cse.cuhk.edu.hk/~byu/publications.html" target="_blank" rel="noopener">CUHK listing [C414]</a></div>
         </div>
       </article>
@@ -290,7 +291,7 @@
           <p class="authors"><strong>Mingjun Wang†</strong>, Hui Wang†, Feng Gu, Zizhen Liu, Jianan Mu, Shengwen Liang, Zhongkai Yu, Zheng Liang, Jun Gao, Jiaping Tang, Jing Ye, Xiaowei Li, Bei Yu, Huawei Li.</p>
           <p class="meta">IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems, 45(6): 2725–2738, 2026. Early Access: 2025.</p>
           <p class="desc">Partitions circuits using dominator trees to reduce redundant simulation work. DomSim achieved a 10.29× average speedup over the commercial simulator used for comparison.</p>
-          <div class="pub-links"><a href="https://doi.org/10.1109/TCAD.2025.3624173" target="_blank" rel="noopener">DOI</a><a href="https://www.cse.cuhk.edu.hk/~byu/papers/J179-TCAD2026-DomSim.pdf" target="_blank" rel="noopener">Author PDF</a></div>
+          <div class="pub-links"><a href="https://doi.org/10.1109/TCAD.2025.3624173" target="_blank" rel="noopener">DOI</a><a data-reading href="https://www.cse.cuhk.edu.hk/~byu/papers/J179-TCAD2026-DomSim.pdf" target="_blank" rel="noopener">Author PDF</a></div>
         </div>
       </article>
 
@@ -391,7 +392,7 @@
           <p class="authors">Hongduo Liu, Yuntao Lu, <strong>Mingjun Wang</strong>, Xufeng Yao, Bei Yu.</p>
           <p class="meta">Asia and South Pacific Design Automation Conference, 2026.</p>
           <p class="desc">Reviews how language models translate specifications into verification tasks and where generated checks can fail.</p>
-          <div class="pub-links"><a href="https://doi.org/10.1109/ASP-DAC66049.2026.11420692" target="_blank" rel="noopener">DOI</a><a href="https://www.cse.cuhk.edu.hk/~byu/papers/C312-ASPDAC2026-Verif.pdf" target="_blank" rel="noopener">Author PDF</a></div>
+          <div class="pub-links"><a href="https://doi.org/10.1109/ASP-DAC66049.2026.11420692" target="_blank" rel="noopener">DOI</a><a data-reading href="https://www.cse.cuhk.edu.hk/~byu/papers/C312-ASPDAC2026-Verif.pdf" target="_blank" rel="noopener">Author PDF</a></div>
         </div>
       </article>
 
@@ -422,7 +423,7 @@
           <p class="authors"><strong>Mingjun Wang</strong>, Bin Sun, Jianan Mu, Feng Gu, Boyu Han, Tianmeng Yang, Xinyu Zhang, Silin Liu, Yihan Wen, Hui Wang, Jun Gao, Zhiteng Chao, Husheng Han, Zizhen Liu, Shengwen Liang, Jing Ye, Bei Yu, Xiaowei Li, Huawei Li.</p>
           <p class="meta">Design Automation Conference, 2025.</p>
           <p class="desc">Combines a language model for RTL with a graph network for netlists to predict the behavior and timing of sequential circuits.</p>
-          <div class="pub-links"><a href="https://doi.org/10.1109/DAC63849.2025.11132437" target="_blank" rel="noopener">DOI</a><a href="https://www.cse.cuhk.edu.hk/~byu/papers/C264-DAC2025-MOSS.pdf" target="_blank" rel="noopener">Author PDF</a><a href="https://dblp.org/rec/conf/dac/WangSMGHYZLWWGCHLLYYLL25" target="_blank" rel="noopener">DBLP</a></div>
+          <div class="pub-links"><a href="https://doi.org/10.1109/DAC63849.2025.11132437" target="_blank" rel="noopener">DOI</a><a data-reading href="https://www.cse.cuhk.edu.hk/~byu/papers/C264-DAC2025-MOSS.pdf" target="_blank" rel="noopener">Author PDF</a><a href="https://dblp.org/rec/conf/dac/WangSMGHYZLWWGCHLLYYLL25" target="_blank" rel="noopener">DBLP</a></div>
         </div>
       </article>
 
@@ -466,7 +467,7 @@
           <p class="authors">Yuntao Lu†, <strong>Mingjun Wang†</strong>, Yihan Wen, Boyu Han, Jianan Mu, Huawei Li, Bei Yu.</p>
           <p class="meta">International Conference on Computer-Aided Design, 2025.</p>
           <p class="desc">Estimates dynamic power from RTL and input waveforms. The paper reports a 14.27× speedup over gate-level power analysis, with a mean absolute percentage error of 23.43%.</p>
-          <div class="pub-links"><a href="https://doi.org/10.1109/ICCAD66269.2025.11240833" target="_blank" rel="noopener">DOI</a><a href="https://www.cse.cuhk.edu.hk/~byu/papers/C294-ICCAD2025-RTLPower.pdf" target="_blank" rel="noopener">Author PDF</a></div>
+          <div class="pub-links"><a href="https://doi.org/10.1109/ICCAD66269.2025.11240833" target="_blank" rel="noopener">DOI</a><a data-reading href="https://www.cse.cuhk.edu.hk/~byu/papers/C294-ICCAD2025-RTLPower.pdf" target="_blank" rel="noopener">Author PDF</a></div>
         </div>
       </article>
 
@@ -609,7 +610,7 @@
     <h2>Collaboration &amp; Contact</h2>
     <blockquote>I welcome collaborations on AI for chip design, especially agents that learn from EDA tools, timing closure in 3D ICs, and design for test.</blockquote>
     <p>Email: <a href="mailto:wangmingjun000613@gmail.com">wangmingjun000613@gmail.com</a> · <a href="mailto:mjwang25@cse.cuhk.edu.hk">mjwang25@cse.cuhk.edu.hk</a></p>
-    <p>CUHK · Department of Computer Science and Engineering · Advisor: <a href="https://www.cse.cuhk.edu.hk/~byu/" target="_blank" rel="noopener">Prof. Bei Yu</a></p>
+    <p>Department of Computer Science and Engineering · The Chinese University of Hong Kong</p>
     <p><a href="https://scholar.google.com/citations?user=E9aUbvAAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a> · <a href="https://github.com/xin-xi-xiao" target="_blank" rel="noopener">GitHub</a> · <a href="assets/cv.pdf?v=20261221c" target="_blank" rel="noopener">CV</a></p>
   </section>
 </main>
@@ -618,6 +619,6 @@
   <p class="motto-footer">"Unity of Knowledge and Action — Knowledge is the beginning of action; action is the completion of knowledge."<br><span>— Wang Yangming</span></p>
   <p>Last updated: December 2026 · © Mingjun Wang · Built with jemdoc + GitHub Pages</p>
 </footer>
-<script src="assets/section-nav.js?v=20261221c" defer></script>
+<script src="assets/section-nav.js?v=20261221d" defer></script>
 </body>
 </html>

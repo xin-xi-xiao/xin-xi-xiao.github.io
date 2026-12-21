@@ -107,6 +107,8 @@ silica = next(p for p in publications.records if p["title"].startswith("SILICA-B
 check(silica["authors"].startswith("Mingjun Wang†, Xiaoyi Liu†, Xudong Guo,") and silica["authors"].count("†") == 2
       and silica["venue"] == "ICLR 2027" and silica["status"] == "Accepted"
       and silica["link"] == "https://openreview.net/forum?id=ali4PgRT0U", "Incorrect SILICA-Bench record")
+check(html.count("Xiaoyi Liu") == sum(p["authors"].count("Xiaoyi Liu") for p in publications.records),
+      "Keep the collaborator's name in the paper byline only")
 check(any(p["venue"] == "ATS 2024" and p["authors"].split(", ")[4] == "Mingjun Wang" for p in publications.records), "Missing ATS record")
 check(any(p["title"].startswith("MigSizer:") for p in publications.records), "Confirmed accepted MigSizer paper is missing")
 survey = next(p for p in publications.records if p["title"].startswith("LLM-Assisted Circuit Verification:"))

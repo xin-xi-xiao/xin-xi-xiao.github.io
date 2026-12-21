@@ -12,7 +12,7 @@ const { pathToFileURL } = require('node:url');
   const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
   const reports = [];
   try {
-    for (const width of [320, 375, 768, 1440]) {
+    for (const width of [320, 375, 768, 896, 1440]) {
       const context = await browser.newContext({ viewport: { width, height: 960 } });
       const page = await context.newPage();
       const failures = [];
@@ -32,11 +32,24 @@ const { pathToFileURL } = require('node:url');
             const style = getComputedStyle(card);
             return style.borderLeftWidth === style.borderRightWidth && style.borderLeftColor === style.borderRightColor;
           }),
-          textOverflow: [...document.querySelectorAll('h1, h2, h3, p, .pub-tags, .pub-tags span, .pub-links, .skill-items, td, th')]
+          textOverflow: [...document.querySelectorAll('h1, h2, h3, p, .highlights a, .pub-tags, .pub-tags span, .pub-links, .skill-items, td, th')]
             .filter(el => el.scrollWidth > el.clientWidth + 1).map(el => el.textContent.slice(0, 100)),
         };
       });
       const accessibility = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
+      const wrongLinks = await page.locator('.pub-card').evaluateAll(cards => cards.filter(card => {
+        const heading = card.querySelector('h3 a');
+        const sources = card.querySelectorAll('.pub-links a[data-reading]');
+        const target = sources[0] || card.querySelector('.pub-links a');
+        return sources.length > 1 || !heading?.textContent.trim() || heading.href !== target?.href ||
+          heading.target !== '_blank' || !heading.relList.contains('noopener');
+      }).map(card => card.id));
+      if (wrongLinks.length) failures.push('Incorrect paper title links: ' + wrongLinks.join(', '));
+      for (const id of ['research-ai', 'research-3d', 'nsfc']) {
+        await page.locator(`.hero-main a[href="#${id}"]`).click();
+        await page.locator(`#${id}:target`).waitFor({ timeout: 3000 });
+        await page.goBack();
+      }
       for (const id of ['pub-silica', 'pub-cu3d', 'pub-domsim']) {
         await page.locator(`.highlights a[href="#${id}"]`).click();
         await page.locator(`#${id}:target`).waitFor({ timeout: 3000 });

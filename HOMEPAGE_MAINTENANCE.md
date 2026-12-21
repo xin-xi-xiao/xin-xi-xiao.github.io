@@ -12,6 +12,8 @@ Research Funding (`#nsfc`) lists the funded project title, research question, PI
 
 The three `.highlights` links point to the existing papers, not separate publication records. Keep their venues in sync with the cards. The contact row and highlights use decorative inline Lucide SVGs (see [license](assets/lucide-LICENSE.txt)); their text labels remain visible without icons. The optional compact view keeps bylines and source links visible, expands a paper reached by its fragment, and does not affect printed output.
 
+Lead the introduction with the current research questions and place earlier experience last. Keep names in publication bylines and advisor fields, not in the introduction or news. The two headline research links target `#research-ai` and `#research-3d`. In each paper's `.pub-links`, the first link is the CV citation. Mark at most one alternative link with `data-reading` to open an accessible author copy from the title instead. The title otherwise opens the first link. With JavaScript disabled the full list of source links remains available.
+
 ### November 2026 history
 
 **24 November publication and logo audit.** The 15 conference/journal entries naming
