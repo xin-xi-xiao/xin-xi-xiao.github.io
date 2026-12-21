@@ -43,7 +43,7 @@ Do not change the canonical URL or add a `CNAME` file until the target GitHub ac
 
 ## Content Policy Used Here
 
-The homepage includes accepted or publicly verifiable research outputs only. Intellectual-property records and non-accepted manuscripts were intentionally omitted. Awards, education, service, projects, and skills were reorganized from the local CV files supplied in this directory.
+The homepage includes accepted or publicly verifiable research outputs only. Public preprints are listed separately; private submissions and intellectual-property records are omitted. Awards, education, service, projects, and skills were reorganized from the local CV files supplied in this directory.
 
 The public CV is stored at `assets/cv.pdf`. Its editable Overleaf checkout is `/data0/mingjun_cv_overleaf`: compile `main_forweb.tex` for the public download and `main_forself.tex` for the full personal version. Both share `cv_content.tex`, `cv_style.tex`, and `cv_publications.tex`; the full version also includes `cv_private.tex`. The original supplied PDFs are reference inputs and are not overwritten.
 
@@ -55,7 +55,7 @@ python3 tools/export_cv_publications.py /data0/mingjun_cv_overleaf/cv_publicatio
 
 Compile the public CV, replace `assets/cv.pdf`, update its cache version in `index.jemdoc`, render, test, and push. Do not upload the full personal CV or source proposals to the public site. Stage newly added public assets explicitly rather than using `git add -A`.
 
-The homepage covers **LLM4EDA / AI4EDA for chip design**, **3D IC physical design** and **Design for Test**. Research links to representative papers and the awarded NSFC project. Publications are grouped by year with first/co-first papers first. Topic filters overlap; the December 2026 list has 24 distinct works (22 conference papers and 2 journal articles, 14 first/co-first). Only shared roles receive badges: `†` for equal contribution and `‡` for co-corresponding authors. Forthcoming papers are marked as accepted.
+The homepage covers **LLM4EDA / AI4EDA for chip design**, **3D IC physical design** and **Design for Test**. Research links to representative papers and the awarded NSFC project. Publications are grouped by year with first/co-first papers first. Topic filters overlap; the December 2026 list has 26 formal papers (23 conference papers and 3 journal articles, 14 first/co-first) and one separate public preprint. Keep arXiv versions of accepted work on the corresponding conference or journal record. Only shared roles receive badges: `†` for equal contribution and `‡` for co-corresponding authors. Forthcoming papers are marked as accepted.
 
 Google's verification endpoint is `googleeb48c6bcf48b80a4.html`. The downloaded `googleeb48c6bcf48b80a4 (1).html` has identical content and is retained locally, not published as a second endpoint. Canonical and sitemap URLs remain `https://wang-mingjun.github.io/`.
 

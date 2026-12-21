@@ -733,6 +733,9 @@ h3 {
 .badge-iccd { background: var(--badge-iccd); }
 .badge-date { background: #35626C; }
 .badge-ats { background: #855323; }
+.badge-vts { background: #765027; }
+.badge-scis { background: #236354; }
+.badge-arxiv { background: #943D40; }
 
 .authors,
 .meta,

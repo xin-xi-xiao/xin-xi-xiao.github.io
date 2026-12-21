@@ -4,9 +4,9 @@ This document explains how the homepage is organized, how each file is used, and
 
 ## December 2026 publication and funding update
 
-The 21 December audit covers 24 distinct works (22 conference papers and two journal articles, 14 first/co-first). It includes all 16 bylines in the CUHK group list and all 14 titles visible on the [Scholar profile](https://scholar.google.com/citations?user=E9aUbvAAAAAJ&hl=en) at the time of review. The lists overlap. Check affiliations and coauthors before attributing a same-name record. See the per-paper table below.
+The 21 December audit covers 26 accepted or published papers (23 conference papers and three journal articles, 14 first/co-first), plus one public preprint. It includes all 16 bylines in the CUHK group list and all 14 titles visible on the [Scholar profile](https://scholar.google.com/citations?user=E9aUbvAAAAAJ&hl=en) at the time of review. The lists overlap. Check affiliations and coauthors before attributing a same-name record. See the per-paper table below.
 
-Set `data-topics` on each `.pub-card` to one or more space-separated keys: `ai`, `3d`, `test`. A cross-listed paper is still a single record. Counts and empty years are handled in `assets/section-nav.js`. Direct links to filtered-out papers restore the full list. Without JavaScript every paper remains readable. Update expected counts in all three test scripts after adding records.
+Set `data-topics` on each `.pub-card` in `#paper-list` to one or more space-separated keys: `ai`, `3d`, `test`. A cross-listed paper is still a single record. Counts and empty years are handled in `assets/section-nav.js`. Direct links to filtered-out papers restore the full list. Without JavaScript every paper remains readable. Update expected counts in all three test scripts after adding records.
 
 Research Funding (`#nsfc`) lists the funded project title, research question, PI role, host institution, program and dates. Keep identifiers and amounts out of both the site and CVs. Update `cv_content.tex` in the separate CV project and compile both editions. Do not upload grant documents or correspondence.
 
@@ -22,7 +22,7 @@ are represented here. The one addition is C414, SPECTRA-3D (DATE 2027);
 the equal-contribution marks for Guanqi Li and Mingjun Wang are author-confirmed.
 The November list had 22 distinct works (20 conferences, two journals; 13 first/co-first).
 [arXiv:2611.11475](https://arxiv.org/abs/2611.11475) links to the existing CU-3D
-record, not another paper. Graph World Models is a preprint, listed only in the private CV.
+record, not another paper. At the time, Graph World Models was listed only in the private CV. It now appears separately under Preprints.
 Publisher records take precedence where author order differs from the group list.
 
 `assets/ict.svg` contains the five original colored emblem shapes from
@@ -197,13 +197,13 @@ Keep:
 - Accepted conference papers
 - Accepted journal papers
 - Publicly visible Early Access journal papers
+- Author-approved public preprints in `#preprints`, outside `#paper-list` and its counts. Once accepted, move the record to its publication year, with the DOI or publisher first and the arXiv link on the same card.
 - Confirmed awards, education, service, skills, and project experience
 
 Exclude:
 
 - Patents
-- Under-review papers
-- Manuscripts not yet accepted
+- Non-public manuscripts and review outcomes without confirmation
 - Duplicate awards
 - Overly promotional claims not supported by the CV or public sources
 
@@ -333,7 +333,9 @@ Recommended publication ordering:
 
 ### Per-paper audit (2026-12-21)
 
-Keep one `.pub-tags` group per record: venue/year, conference or journal, special authorship (only when applicable), format or distinction, then status when needed. Bold Mingjun in every byline. Only display a role badge for shared first (†) or shared corresponding (‡) authorship; mark the relevant names, using the paper's footnote or author confirmation rather than inferring contribution from order. Ordinary first authors and co-authors need no badge. Format (`Poster`, `Invited Paper`) is separate from recognition (`Spotlight`, `Best Paper Nomination`). Use `Accepted` for forthcoming entries; the absence of that badge does not assert that a publisher DOI is live.
+Keep one `.pub-tags` group per record: venue/year, conference or journal, special authorship (only when applicable), format or distinction, then status when needed. Bold Mingjun in every byline. Only display a role badge for shared first (†) or shared corresponding (‡) authorship; mark the relevant names, using the paper's footnote or author confirmation rather than inferring contribution from order. Ordinary first authors and co-authors need no badge. Format (`Poster`, `Invited Paper`, `Position Paper`) is separate from recognition (`Spotlight`, `Best Paper Nomination`). Use `Accepted` for forthcoming entries; the absence of that badge does not assert that a publisher DOI is live.
+
+Search `Mingjun Wang`, `Minjun Wang` and `王铭珺`. Never import a whole same-name profile. Check institution, coauthors and title; verify exceptions with the author. Preserve the publication's spelling in `<strong>` even for HighTPI. The exporter uses that name for bold text in the PDFs.
 
 Put the most useful verified destination first: it is also the title link in both CVs. Distinguish a conference program, a group listing, an author PDF and the published article. Report experimental results with their measured quantity, benchmark and comparator where applicable, rather than an undated citation count. Cross-checks against [Bei Yu's publication list](https://www.cse.cuhk.edu.hk/~byu/publications.html) matched all 16 entries listing Mingjun on that page; it is not a complete list of his work without Bei Yu.
 
@@ -353,6 +355,7 @@ Put the most useful verified destination first: it is also the title link in bot
 | [ChatFCM](https://numbda.cs.tsinghua.edu.cn/papers/iccad263.pdf) | ICCAD 2026 | Co-author | Tsinghua full text and ICCAD program p. 51. |
 | [MigSizer](https://yf0812.github.io/_pages/paper/ICCD26_MigSizer_final.pdf) | ICCD 2026 | Co-author | Author manuscript matched by title/byline; no publisher DOI asserted. |
 | [Bit-Compressed](https://doi.org/10.1109/TCAD.2026.3694337) | IEEE TCAD 2026 | Co-author | Final issue 45(11), pp. 5615–5628; not still Early Access. |
+| [Large processor chip model](https://doi.org/10.1007/s11432-025-4739-1) | SCIS 2026 | Co-author | 29th of 43. Position paper, 69(5), 153401. [arXiv:2506.02929](https://arxiv.org/abs/2506.02929) is the same work. |
 | [LLM-Assisted Circuit Verification](https://doi.org/10.1109/ASP-DAC66049.2026.11420692) | ASP-DAC 2026 | Co-author | Invited paper, not a journal survey or an award. |
 | [RTLDistil](https://proceedings.mlr.press/v267/wang25dn.html) | ICML 2025 | Co-first † | ICML Spotlight; arrival-time MAPE from Table 2; code is separately linked. |
 | [MOSS](https://doi.org/10.1109/DAC63849.2025.11132437) | DAC 2025 | First author | DOI first; use the publisher's byline rather than transposing Jun Gao. |
@@ -360,9 +363,12 @@ Put the most useful verified destination first: it is also the title link in bot
 | [ETPG](https://doi.org/10.1145/3658617.3697759) | ASP-DAC 2025 | First author | [ASP-DAC program 9B-2](https://www.aspdac.com/aspdac2025/archive/program/program_abst.html#9B-2) confirms Best Paper candidacy, not a win. |
 | [VIRTUAL](https://doi.org/10.1109/ICCAD66269.2025.11240833) | ICCAD 2025 | Co-first † | Shared first authorship is a role, not a prize. |
 | [DFTS](https://doi.org/10.1109/ISEDA65950.2025.11101155) | ISEDA 2025 | Co-author | Second author; IEEE document number verified against the DOI deposit. |
+| [HighTPI](https://doi.org/10.1109/VTS65138.2025.11022820) | VTS 2025 | Co-author | Fifth of 12. The [proceedings](https://www.proceedings.com/content/080/080652webtoc.pdf#page=6) and [DBLP](https://dblp.org/rec/conf/vts/ChaoSLYWLLML0LL25.html) spell the author-confirmed name Minjun Wang. |
 | [Functional Safety / ISO 26262](https://doi.org/10.1109/ITC-ASIA62534.2024.10661312) | ITC-Asia 2024 | First author | Retain the title's original ISO-26262 spelling; see [proceedings contents, p. 4](https://www.proceedings.com/content/076/076119webtoc.pdf#page=4). |
 | [Sequential Circuit Simulation](https://doi.org/10.1109/ATS64447.2024.10915319) | ATS 2024 | Co-author | Fifth author; matched IEEE, Crossref and the author's Scholar profile. |
 | [DDP-Fsim](https://doi.org/10.1145/3676536.3676701) | ICCAD 2024 | Co-author | Second author; [ICCAD program](https://confcats-event-sessions.s3.amazonaws.com/iccad24/uploads/ICCAD_2024_Program_Final.pdf#page=56) lists the paper on p. 56 and the Best Paper candidates on p. 10. |
+
+[Graph World Models](https://arxiv.org/abs/2604.27895) is a standalone public preprint, third author of five. Export once for both CVs; do not repeat it in the private appendix.
 
 ## 9. Award Updates
 

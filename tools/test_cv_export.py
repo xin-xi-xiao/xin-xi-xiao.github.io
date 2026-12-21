@@ -26,17 +26,26 @@ class ExportTests(unittest.TestCase):
             path = Path(directory) / "papers.tex"
             export(ROOT / "index.jemdoc", path)
             result = path.read_text()
-        self.assertEqual(result.count(r"\publication{"), 24)
+        papers, preprints = result.split(r"\subsection*{Preprints}")
+        self.assertEqual(papers.count(r"\publication{"), 26)
+        self.assertEqual(preprints.count(r"\publication{"), 1)
+        self.assertIn(r"\href{https://arxiv.org/abs/2604.27895}{Graph World Models:", preprints)
+        self.assertIn(r"\href{https://doi.org/10.1007/s11432-025-4739-1}{Large processor chip model}", papers)
+        self.assertIn(r"\href{https://arxiv.org/abs/2506.02929}{arXiv}", papers)
+        self.assertNotIn("2506.02929", preprints)
+        hightpi = next(line for line in papers.splitlines() if "{HighTPI:" in line)
+        self.assertIn(r"Ge Yu, \textbf{Minjun~Wang}, Wenxing Li", hightpi)
+        self.assertIn("VLSI Test Symposium (VTS)", hightpi)
         silica = next(line for line in result.splitlines() if "{SILICA-Bench:" in line)
         self.assertIn(r"\href{https://openreview.net/forum?id=ali4PgRT0U}", silica)
-        self.assertIn(r"\textbf{Mingjun Wang}\textsuperscript{\dag}, Xiaoyi Liu\textsuperscript{\dag}", silica)
+        self.assertIn(r"\textbf{Mingjun~Wang}\textsuperscript{\dag}, Xiaoyi Liu\textsuperscript{\dag}", silica)
         self.assertTrue(silica.endswith(r"(ICLR) \textperiodcentered{} California, Apr. 26--30, 2027. Accepted.}{}"))
         cu3d = next(line for line in result.splitlines() if "{CU-3D:" in line)
         self.assertIn(r"\href{https://arxiv.org/pdf/2611.11475v2}{CU-3D:", cu3d)
-        self.assertIn(r"\textbf{Mingjun Wang}\textsuperscript{\dag}, Guanqi Li\textsuperscript{\dag}, Yihan Wen", cu3d)
+        self.assertIn(r"\textbf{Mingjun~Wang}\textsuperscript{\dag}, Guanqi Li\textsuperscript{\dag}, Yihan Wen", cu3d)
         self.assertEqual(cu3d.count(r"\textsuperscript{\dag}"), 2)
         spectra = next(line for line in result.splitlines() if "SPECTRA-3D" in line)
-        self.assertIn(r"Guanqi Li\textsuperscript{\dag}, \textbf{Mingjun Wang}\textsuperscript{\dag}, Siqi Hong", spectra)
+        self.assertIn(r"Guanqi Li\textsuperscript{\dag}, \textbf{Mingjun~Wang}\textsuperscript{\dag}, Siqi Hong", spectra)
         self.assertIn("Dresden", spectra)
         poster = next(line for line in result.splitlines() if "CircuitNet 3.0:" in line)
         self.assertTrue(poster.endswith("{Poster}"))
@@ -57,6 +66,12 @@ def check_pdf(path):
     missing = expected - actual
     if missing:
         raise AssertionError(f"PDF has missing or altered publication targets: {sorted(missing)}")
+    if "https://arxiv.org/abs/2506.02929" not in actual:
+        raise AssertionError("Missing arXiv version of the LPCM journal article")
+    contents = subprocess.check_output(["pdftotext", "-layout", str(path), "-"], text=True)
+    for title in ["HighTPI:", "Graph World Models:", "Large processor chip model"]:
+        if contents.count(title) != 1:
+            raise AssertionError(f"Missing or repeated paper: {title}")
     if any("{" in url or "}" in url or "textasciitilde" in url for url in actual):
         raise AssertionError("PDF contains LaTeX artifacts in URL annotations")
     print(f"PASS: {path.name}: all {len(expected)} unique publication URLs preserved")

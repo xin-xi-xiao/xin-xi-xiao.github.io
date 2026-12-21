@@ -65,18 +65,21 @@ const { pathToFileURL } = require('node:url');
       await page.locator('#research').screenshot({ path: path.join(output, `research-${width}.png`) });
       const compact = page.locator('#compact-papers');
       await compact.check();
-      if (await page.locator('.pub-card .desc:visible').count() ||
-          await page.locator('.pub-card .pub-links:visible').count() !== 24) failures.push('Incorrect compact view');
+      if (await page.locator('#paper-list .pub-card .desc:visible').count() ||
+          await page.locator('#paper-list .pub-card .pub-links:visible').count() !== 26) failures.push('Incorrect compact view');
       await page.screenshot({ path: path.join(output, `compact-${width}.png`) });
-      for (const [topic, count] of [['3d', 4], ['test', 9], ['ai', 13]]) {
+      for (const [topic, count] of [['3d', 4], ['test', 10], ['ai', 15]]) {
         const filter = page.locator(`.pub-filters button[data-topic="${topic}"]`);
         await filter.focus();
         await page.keyboard.press('Enter');
-        const shown = page.locator('.pub-card:visible');
+        const shown = page.locator('#paper-list .pub-card:visible');
         if (await filter.getAttribute('aria-pressed') !== 'true' || await shown.count() !== count ||
             await shown.evaluateAll((cards, key) => cards.some(c => !c.dataset.topics.split(' ').includes(key)), topic)) {
           failures.push(`Incorrect filter results: ${topic}`);
         }
+        if (!await page.locator('#preprints #pub-graph-world-models').isVisible()) failures.push('Preprint filtered out');
+        if (await page.locator('#pub-hightpi').isVisible() !== (topic !== '3d')) failures.push('HighTPI topic mismatch');
+        if (await page.locator('#pub-lpcm').isVisible() !== (topic === 'ai')) failures.push('LPCM topic mismatch');
         if (topic === '3d' && await page.locator('#papers-2024:visible, .pub-index a[href="#papers-2024"]:visible').count()) {
           failures.push('Empty year visible');
         }
@@ -84,10 +87,10 @@ const { pathToFileURL } = require('node:url');
       await page.locator('#research a[href="#pub-domsim"]').focus();
       await page.keyboard.press('Enter');
       await page.locator('#pub-domsim:target').waitFor({ timeout: 3000 });
-      if (await page.locator('.pub-card:visible').count() !== 24) failures.push('Direct link did not restore papers');
+      if (await page.locator('#paper-list .pub-card:visible').count() !== 26) failures.push('Direct link did not restore papers');
       if (!await page.locator('#pub-domsim .desc').isVisible()) failures.push('Targeted paper is collapsed');
       await compact.uncheck();
-      if (await page.locator('.pub-card .desc:visible').count() !== 24) failures.push('Full view not restored');
+      if (await page.locator('#paper-list .pub-card .desc:visible').count() !== 26) failures.push('Full view not restored');
       await page.locator('.pub-index a[href="#papers-2025"]').focus();
       await page.keyboard.press('Enter');
       await page.locator('#papers-2025:target').waitFor();
@@ -98,6 +101,12 @@ const { pathToFileURL } = require('node:url');
       await page.locator('#research a[href="#pub-spectra3d"]').focus();
       await page.keyboard.press('Enter');
       await page.locator('#pub-spectra3d:target').waitFor();
+      await page.locator('.pub-index a[href="#preprints"]').click();
+      await page.locator('#preprints:target').waitFor();
+      await page.locator('#preprints').screenshot({ path: path.join(output, `preprints-${width}.png`) });
+      for (const id of ['pub-lpcm', 'pub-hightpi']) {
+        await page.locator(`#${id}`).screenshot({ path: path.join(output, `${id}-${width}.png`) });
+      }
       await page.locator('#skills').scrollIntoViewIfNeeded();
       await page.screenshot({ path: path.join(output, `skills-${width}.png`) });
       const report = { width, layout, failures, anchorClear: anchorTop >= navBottom - 1,

@@ -40,7 +40,7 @@ class Page(HTMLParser):
             self.ids.append(attrs["id"])
         if tag == "section" and "id" in attrs:
             self.sections.append(attrs["id"])
-        if tag == "article" and "pub-card" in attrs.get("class", "").split():
+        if tag == "article" and "pub-card" in attrs.get("class", "").split() and self.sections[-1] == "publications":
             topics = attrs.get("data-topics", "").split()
             check(bool(topics) and set(topics) <= {"ai", "3d", "test"} and len(topics) == len(set(topics)),
                   f"Missing, unknown or repeated publication topic: {attrs.get('id')}")
@@ -76,7 +76,7 @@ page.feed(html)
 check(not page.stack, "Unclosed HTML tags")
 check(len(page.ids) == len(set(page.ids)), "Duplicate element IDs")
 check(all(anchor in page.ids for anchor in page.anchors), "Broken internal anchor")
-check(page.sections == ["about", "news", "research", "education", "publications", "experience", "awards", "service", "skills", "contact"], "Unexpected section order")
+check(page.sections == ["about", "news", "research", "education", "publications", "preprints", "experience", "awards", "service", "skills", "contact"], "Unexpected section order")
 check(html == render(ROOT / "index.jemdoc"), "index.html is stale; render index.jemdoc first")
 check('<link rel="canonical" href="https://wang-mingjun.github.io/"' in html, "Incorrect canonical URL")
 check(not re.search(r"noindex|nofollow", html, re.I), "Unexpected indexing block")
@@ -97,10 +97,9 @@ check(tree.findtext("{*}url/{*}loc") == "https://wang-mingjun.github.io/", "Inco
 
 publications = Publications()
 publications.feed(html)
-check(collections.Counter(p["type"] for p in publications.records) == {"Conference": 22, "Journal": 2}, "Incorrect Conference/Journal counts")
+check(collections.Counter(p["type"] for p in publications.records) == {"Conference": 23, "Journal": 3, "Preprint": 1}, "Incorrect Conference/Journal/Preprint counts")
 check(len({p["title"] for p in publications.records}) == len(publications.records), "Duplicate publication")
-check(collections.Counter(p["role"] for p in publications.records) == {"Co-first †": 10, "Co-corresponding ‡": 1, "": 13}, "Incorrect shared author counts")
-check(all("Mingjun Wang" in p["authors"] for p in publications.records), "Missing author on a paper")
+check(collections.Counter(p["role"] for p in publications.records) == {"Co-first †": 10, "Co-corresponding ‡": 1, "": 16}, "Incorrect shared author counts")
 check(all(p["link"].startswith("https://") for p in publications.records), "Publication lacks a public record link")
 check(sum(p["authors"].startswith("Mingjun Wang") or "Mingjun Wang†" in p["authors"] for p in publications.records) == 14, "Expected 14 first/co-first-author papers")
 silica = next(p for p in publications.records if p["title"].startswith("SILICA-Bench:"))
@@ -110,11 +109,24 @@ check(silica["authors"].startswith("Mingjun Wang†, Xiaoyi Liu†, Xudong Guo,"
 check(html.count("Xiaoyi Liu") == sum(p["authors"].count("Xiaoyi Liu") for p in publications.records),
       "Keep the collaborator's name in the paper byline only")
 check(any(p["venue"] == "ATS 2024" and p["authors"].split(", ")[4] == "Mingjun Wang" for p in publications.records), "Missing ATS record")
+hightpi = next(p for p in publications.records if p["title"].startswith("HighTPI:"))
+check(hightpi["link"] == "https://doi.org/10.1109/VTS65138.2025.11022820"
+      and hightpi["venue"] == "VTS 2025" and hightpi["authors"].split(", ")[4] == "Minjun Wang"
+      and len(hightpi["authors"].split(", ")) == 12, "Check HighTPI's published spelling and author order")
+lpcm = next(p for p in publications.records if p["title"] == "Large processor chip model")
+check(lpcm["link"] == "https://doi.org/10.1007/s11432-025-4739-1"
+      and len(lpcm["authors"].split(", ")) == 43 and lpcm["authors"].split(", ")[28] == "Mingjun Wang"
+      and lpcm["format"] == "Position Paper" and "69(5): 153401" in lpcm["meta"]
+      and "https://arxiv.org/abs/2506.02929" in html, "Incorrect LPCM journal or preprint record")
+check([p["link"] for p in publications.records if p["type"] == "Preprint"] ==
+      ["https://arxiv.org/abs/2604.27895"], "Check the separate preprint list")
 check(any(p["title"].startswith("MigSizer:") for p in publications.records), "Confirmed accepted MigSizer paper is missing")
 survey = next(p for p in publications.records if p["title"].startswith("LLM-Assisted Circuit Verification:"))
 check(survey["format"] == "Invited Paper", "ASP-DAC 2026 survey invitation is missing")
 for p in publications.records:
     authors = p["authors"]
+    expected = "Minjun Wang" if p is hightpi else "Mingjun Wang"
+    check(p["owner"].rstrip("†‡") == expected, f"Incorrect bold author: {p['title']}")
     role = ("Co-first †" if "Mingjun Wang†" in authors else "Co-corresponding ‡" if "Mingjun Wang‡" in authors
             else "")
     check(p["role"] == role, f"Role tag differs from author line: {p['title']}")
@@ -123,11 +135,11 @@ for p in publications.records:
     if role:
         check(authors.count(role[-1]) >= 2, f"Shared role has only one marked author: {p['title']}")
     check(re.fullmatch(r".+ 20\d{2}", p["venue"]), f"Expected venue and year only: {p['venue']}")
-    check(p["type"] == ("Journal" if p["meta"].startswith("IEEE Transactions") else "Conference"),
-          f"Venue/type mismatch: {p['title']}")
-    check(p["format"] in {"", "Poster", "Invited Paper"} and p["honors"] in {"", "Spotlight", "Best Paper Nomination"},
+    kind = ("Journal" if p["meta"].startswith(("IEEE Transactions", "Science China Information Sciences"))
+            else "Preprint" if p["meta"].startswith("arXiv:") else "Conference")
+    check(p["type"] == kind, f"Venue/type mismatch: {p['title']}")
+    check(p["format"] in {"", "Poster", "Invited Paper", "Position Paper"} and p["honors"] in {"", "Spotlight", "Best Paper Nomination"},
           f"Misclassified distinction: {p['title']}")
-check(len(re.findall(r'<p class="authors">.*?<strong>Mingjun Wang[†‡]?</strong>', html)) == len(publications.records), "Owner not bold in every paper")
 hoist = next(p for p in publications.records if p["title"].startswith("HOIST:"))
 check("Mingjun Wang‡" in hoist["authors"] and "Binwu Zhu‡" in hoist["authors"] and "Mingjun Wang†" not in hoist["authors"], "Incorrect HOIST corresponding-author marks")
 domsim = next(p for p in publications.records if p["title"].startswith("DomSim:"))
@@ -138,13 +150,14 @@ for award in ["3rd Prize (Team Competition)", "Merit Student", "Future Star"]:
     check(award in html, f"Website missing audited award: {award}")
 check("Huawei Intelligent Base Scholarship" not in html, "Outdated Huawei award name")
 check("3.77/4.0" in html and "3.78/4.0" not in html, "Website GPA differs from the owner's confirmed value")
-for word in ["DistillTune", "ADAPT:", "Graph World Models", "Patents", "18518983880", "SILICA-Bench_Technical"]:
+for word in ["DistillTune", "ADAPT:", "Patents", "18518983880", "SILICA-Bench_Technical"]:
     check(word not in html, f"Private/non-accepted material in public HTML: {word}")
 
 cv_text = subprocess.check_output(["pdftotext", str(ROOT / "assets/cv.pdf"), "-"], text=True)
 cv_text = unicodedata.normalize("NFKC", cv_text)
 for detail in ["Principal Investigator", "Young Student Basic Research Program", "Timing-Gain Boundaries",
-               "SILICA-Bench", "1,944", "Asian Test Symposium"]:
+               "SILICA-Bench", "1,944", "Asian Test Symposium", "HighTPI:", "Minjun Wang",
+               "Large processor chip model", "Graph World Models", "Preprints"]:
     check(detail in html and detail in cv_text, f"Missing shared detail: {detail}")
 for label, content in [("homepage", html), ("public CV", cv_text)]:
     check(not re.search(r"\bco[- ]?(?:develop(?:s|ed|ing)?|built|build(?:s|ing)?)\b", content, re.I),
@@ -163,4 +176,4 @@ for word in ["18518983880", "DistillTune", "ADAPT:", "CN119272672A"]:
 
 if errors:
     raise SystemExit("FAILED:\n" + "\n".join("- " + error for error in errors))
-print(f"PASS: render, HTML, assets, anchors, metadata, Google/Bing verification, {len(publications.records)} publications, funding, public CV and content boundaries")
+print("PASS: render, HTML, assets, anchors, metadata, Google/Bing verification, publications and preprints, funding, public CV and content boundaries")
