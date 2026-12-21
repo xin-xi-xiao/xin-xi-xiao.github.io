@@ -10,7 +10,7 @@ Set `data-topics` on each `.pub-card` to one or more space-separated keys: `ai`,
 
 Research Funding (`#nsfc`) lists the funded project title, research question, PI role, host institution, program and dates. Keep identifiers and amounts out of both the site and CVs. Update `cv_content.tex` in the separate CV project and compile both editions. Do not upload grant documents or correspondence.
 
-The three `.highlights` links point to the existing papers, not separate publication records. Keep their venues in sync with the cards. The optional compact view keeps bylines and source links visible, expands a paper reached by its fragment, and does not affect printed output.
+The three `.highlights` links point to the existing papers, not separate publication records. Keep their venues in sync with the cards. The contact row and highlights use decorative inline Lucide SVGs (see [license](assets/lucide-LICENSE.txt)); their text labels remain visible without icons. The optional compact view keeps bylines and source links visible, expands a paper reached by its fragment, and does not affect printed output.
 
 ### November 2026 history
 
@@ -345,7 +345,7 @@ Put the most useful verified destination first: it is also the title link in bot
 | [Distill3D](https://confcats-event-sessions.s3.us-east-1.amazonaws.com/iccad26/uploads/ICCAD_2026_Program_v18.pdf#page=107) | ICCAD 2026 | Co-first † | Previously listed DOI returned HTTP 404. Official program p. 107 until a publisher record resolves. |
 | [CircuitNet 3.0](https://proceedings.iclr.cc/paper_files/paper/2026/hash/2e0f5561c1553a97cee5fa64575358c9-Abstract-Conference.html) | ICLR 2026 | Co-first † | Poster is a format; final proceedings author order retained. |
 | [DomSim](https://doi.org/10.1109/TCAD.2025.3624173) | IEEE TCAD 2026 | Co-first † | Final issue 45(6); 2025 is the early-access year, not the issue year. |
-| [ATLAS](https://doi.org/10.1145/3770743.3812688) | DAC 2026 | Co-first † | Title and byline match the DAC publisher deposit. |
+| [ATLAS](https://doi.org/10.1145/3770743.3812688) | DAC 2026 | Co-first † | Title and byline match the publisher deposit. The [DAC presentation](https://63dac.conference-program.com/presentation/?id=RESEARCH1390&sess=sess118) reports up to 220× vs. BFIT on ITC’99, not a mean speedup. |
 | [AnalogVerifier](https://proceedings.mlr.press/v306/liu26en.html) | ICML 2026 | Co-first † | PMLR proceedings and official PDF; scope the pass-rate range to five circuits. |
 | [LibPilot](https://yf0812.github.io/_pages/paper/ICCAD2026.pdf) | ICCAD 2026 | Co-author | Author PDF; official ICCAD program p. 43. No unverified publisher link. |
 | [ChatFCM](https://numbda.cs.tsinghua.edu.cn/papers/iccad263.pdf) | ICCAD 2026 | Co-author | Tsinghua full text and ICCAD program p. 51. |
@@ -358,9 +358,9 @@ Put the most useful verified destination first: it is also the title link in bot
 | [ETPG](https://doi.org/10.1145/3658617.3697759) | ASP-DAC 2025 | First author | [ASP-DAC program 9B-2](https://www.aspdac.com/aspdac2025/archive/program/program_abst.html#9B-2) confirms Best Paper candidacy, not a win. |
 | [VIRTUAL](https://doi.org/10.1109/ICCAD66269.2025.11240833) | ICCAD 2025 | Co-first † | Shared first authorship is a role, not a prize. |
 | [DFTS](https://doi.org/10.1109/ISEDA65950.2025.11101155) | ISEDA 2025 | Co-author | Second author; IEEE document number verified against the DOI deposit. |
-| [Functional Safety / ISO 26262](https://doi.org/10.1109/ITC-ASIA62534.2024.10661312) | ITC-Asia 2024 | First author | First author; retain the paper title's original ISO-26262 spelling. |
+| [Functional Safety / ISO 26262](https://doi.org/10.1109/ITC-ASIA62534.2024.10661312) | ITC-Asia 2024 | First author | Retain the title's original ISO-26262 spelling; see [proceedings contents, p. 4](https://www.proceedings.com/content/076/076119webtoc.pdf#page=4). |
 | [Sequential Circuit Simulation](https://doi.org/10.1109/ATS64447.2024.10915319) | ATS 2024 | Co-author | Fifth author; matched IEEE, Crossref and the author's Scholar profile. |
-| [DDP-Fsim](https://doi.org/10.1145/3676536.3676701) | ICCAD 2024 | Co-author | Second author; keep Best Paper Nomination separate from authorship. |
+| [DDP-Fsim](https://doi.org/10.1145/3676536.3676701) | ICCAD 2024 | Co-author | Second author; [ICCAD program](https://confcats-event-sessions.s3.amazonaws.com/iccad24/uploads/ICCAD_2024_Program_Final.pdf#page=56) lists the paper on p. 56 and the Best Paper candidates on p. 10. |
 
 ## 9. Award Updates
 

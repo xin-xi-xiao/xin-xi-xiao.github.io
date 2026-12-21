@@ -40,6 +40,10 @@ class Page(HTMLParser):
             self.ids.append(attrs["id"])
         if tag == "section" and "id" in attrs:
             self.sections.append(attrs["id"])
+        if tag == "article" and "pub-card" in attrs.get("class", "").split():
+            topics = attrs.get("data-topics", "").split()
+            check(bool(topics) and set(topics) <= {"ai", "3d", "test"} and len(topics) == len(set(topics)),
+                  f"Missing, unknown or repeated publication topic: {attrs.get('id')}")
         if tag == "img":
             check("alt" in attrs, "Image is missing alt text")
         if tag == "a":
@@ -141,6 +145,8 @@ for detail in ["Principal Investigator", "Young Student Basic Research Program",
                "SILICA-Bench", "1,944", "Asian Test Symposium"]:
     check(detail in html and detail in cv_text, f"Missing shared detail: {detail}")
 for label, content in [("homepage", html), ("public CV", cv_text)]:
+    check(not re.search(r"\bco[- ]?(?:develop(?:s|ed|ing)?|built|build(?:s|ing)?)\b", content, re.I),
+          f"Use direct verbs for research contributions in {label}")
     funding = content.partition("Research Funding")[2].partition("Education")[0]
     check(funding and not re.search(r"\b(?:grant\s+(?:no\.?|number)|\d{3}[A-Z]\d{4,}|RMB|CNY)\b|[¥￥]|\b\d{3},?\d{3}\b", funding, re.I),
           f"Check grant identifiers and amounts in {label}")
