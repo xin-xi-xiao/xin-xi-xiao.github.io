@@ -1,5 +1,5 @@
-# jemdoc: addtitle{Mingjun Wang}
-# jemdoc: addcss{assets/main.css?v=20261226a}
+# jemdoc: addtitle{Mingjun Wang | AI for Chip Design and 3D ICs | CUHK}
+# jemdoc: addcss{assets/main.css?v=20261226b}
 
 ~~~html
 <a class="skip-link" href="#about">Skip to content</a>
@@ -17,6 +17,10 @@
       <a href="#awards">Awards</a>
       <a href="#contact">Contact</a>
     </div>
+    <button class="icon-button theme-switch" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
+      <svg aria-hidden="true" focusable="false" class="lucide lucide-moon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" /> </svg>
+      <svg aria-hidden="true" focusable="false" class="lucide lucide-sun" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /> </svg>
+    </button>
   </nav>
 </header>
 
@@ -27,8 +31,8 @@
       <p class="subtitle">Ph.D. Student in Computer Science and Engineering<br /><strong>The Chinese University of Hong Kong</strong></p>
     </div>
     <div class="hero-main">
-      <p class="hero-bio">I develop <a href="#research-ai">AI for chip design</a>, from timing predictors to LLM agents. I use routed layouts to check whether an early design change saves power, improves timing or reduces area.</p>
-      <p class="hero-bio">In <a href="#research-3d">3D IC physical design</a>, I lead an <a href="#nsfc">NSFC project</a> on when stacking dies makes a circuit faster. My earlier work in <a href="#research-test">design for test</a> focused on parallel fault simulation.</p>
+      <p class="hero-bio">I develop <a href="#research-ai">AI for chip design</a>, from timing predictors to LLM agents. I study which design choices improve power, timing and area after routing.</p>
+      <p class="hero-bio">I lead an <a href="#nsfc">NSFC project</a> on <a href="#research-3d">3D IC design</a>: when do shorter wires outweigh the delay of crossing between dies? My earlier work in <a href="#research-test">design for test</a> focused on parallel fault simulation.</p>
       <div class="link-row">
         <a class="primary-button" href="assets/cv.pdf?v=20261221e" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" class="lucide lucide-file-text" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /><path d="M14 2v4a2 2 0 0 0 2 2h4" /><path d="M10 9H8" /><path d="M16 13H8" /><path d="M16 17H8" /></svg>CV (PDF)</a>
         <a href="mailto:mjwang25@cse.cuhk.edu.hk"><svg xmlns="http://www.w3.org/2000/svg" class="lucide lucide-mail" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="16" x="2" y="4" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></svg>Email</a>
@@ -51,23 +55,48 @@
       <h2 id="selected-title">Selected Work</h2>
       <a href="#publications">All publications <svg aria-hidden="true" focusable="false" class="lucide lucide-arrow-down" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 5v14" /> <path d="m19 12-7 7-7-7" /> </svg></a>
     </div>
-    <nav class="highlights" aria-label="Selected papers by research area">
-      <a href="#pub-silica">
-        <img src="assets/silica-bench.svg" width="300" height="120" alt="" />
-        <strong>SILICA-Bench</strong><small>ICLR 2027</small>
-        <span>Evaluates LLM agents on 36 chip designs using verified results after routing.</span>
-      </a>
-      <a href="#pub-cu3d">
-        <img src="assets/cu-3d.svg" width="300" height="120" alt="" />
-        <strong>CU-3D</strong><small>ASP-DAC 2027 · Invited</small>
-        <span>All 10 layouts from this 3D IC flow passed connectivity and design-rule checks.</span>
-      </a>
-      <a href="#pub-domsim">
-        <img src="assets/domsim.svg" width="300" height="120" alt="" />
-        <strong>DomSim</strong><small>IEEE TCAD 2026</small>
-        <span>Speeds up fault simulation by 10.29× on average over a commercial simulator.</span>
-      </a>
-    </nav>
+    <div class="highlights">
+      <article>
+        <a class="work-link" href="#pub-silica">
+          <img src="assets/silica-bench.svg" width="300" height="120" alt="" />
+          <h3>SILICA-Bench</h3>
+        </a>
+        <a class="outbound" href="https://openreview.net/forum?id=ali4PgRT0U" target="_blank" rel="noopener" aria-label="ICLR 2027: SILICA-Bench on OpenReview">ICLR 2027<svg aria-hidden="true" focusable="false" class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a>
+        <p>Tests LLM agents on 36 circuits by verifying the final design each agent submits.</p>
+      </article>
+      <article>
+        <a class="work-link" href="#pub-cu3d">
+          <img src="assets/cu-3d.svg" width="300" height="120" alt="" />
+          <h3>CU-3D</h3>
+        </a>
+        <a class="outbound" href="https://arxiv.org/abs/2611.11475" target="_blank" rel="noopener" aria-label="ASP-DAC 2027 · Invited: CU-3D on arXiv">ASP-DAC 2027 · Invited<svg aria-hidden="true" focusable="false" class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a>
+        <p>All 10 layouts from this 3D IC flow passed connectivity and design-rule checks.</p>
+      </article>
+      <article>
+        <a class="work-link" href="#pub-domsim">
+          <img src="assets/domsim.svg" width="300" height="120" alt="" />
+          <h3>DomSim</h3>
+        </a>
+        <a class="outbound" href="https://www.cse.cuhk.edu.hk/~byu/papers/J179-TCAD2026-DomSim.pdf" target="_blank" rel="noopener" aria-label="IEEE TCAD 2026: DomSim author PDF">IEEE TCAD 2026<svg aria-hidden="true" focusable="false" class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a>
+        <p>Parallel fault simulation with a 10.29× average speedup over a commercial simulator.</p>
+      </article>
+    </div>
+    <div class="related-work">
+      <article>
+        <svg aria-hidden="true" focusable="false" class="lucide lucide-database" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <ellipse cx="12" cy="5" rx="9" ry="3" /> <path d="M3 5V19A9 3 0 0 0 21 19V5" /> <path d="M3 12A9 3 0 0 0 21 12" /> </svg>
+        <h3><a href="#pub-circuitnet">CircuitNet 3.0</a></h3>
+        <span>ICLR 2026</span>
+        <p>15,863 circuit instances for timing and power prediction.</p>
+        <div><a class="outbound" href="https://huggingface.co/datasets/SKLP-EDA-LAB/CircuitNet3.0" target="_blank" rel="noopener" aria-label="CircuitNet 3.0 dataset on Hugging Face">Dataset<svg aria-hidden="true" focusable="false" class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a><a class="outbound" href="https://github.com/sklp-eda-lab/iclr-circuitnet_3.0/" target="_blank" rel="noopener" aria-label="CircuitNet 3.0 code on GitHub">Code<svg aria-hidden="true" focusable="false" class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a></div>
+      </article>
+      <article>
+        <svg aria-hidden="true" focusable="false" class="lucide lucide-network" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect x="16" y="16" width="6" height="6" rx="1" /> <rect x="2" y="16" width="6" height="6" rx="1" /> <rect x="9" y="2" width="6" height="6" rx="1" /> <path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3" /> <path d="M12 12V8" /> </svg>
+        <h3><a href="#pub-rtldistil">RTLDistil</a></h3>
+        <span>ICML 2025 · Spotlight</span>
+        <p>Predicting timing from RTL by learning from layouts.</p>
+        <div><a class="outbound" href="https://proceedings.mlr.press/v267/wang25dn.html" target="_blank" rel="noopener" aria-label="RTLDistil paper at ICML 2025">Paper<svg aria-hidden="true" focusable="false" class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a></div>
+      </article>
+    </div>
   </section>
 
   <section id="news" class="section container">
@@ -92,18 +121,18 @@
     <div class="focus-grid">
       <article class="focus-card" id="research-ai">
         <h3>AI for Chip Design</h3>
-        <p>When should an LLM agent try another circuit change, and when should it spend its remaining budget verifying the design? I study continued pretraining on circuit data and post-training with feedback from electronic design automation (EDA) tools.</p>
-        <p>To predict timing before a layout exists, I train models on register-transfer level (RTL) code using timing measurements from routed circuits.</p>
+        <p>When should an LLM agent try another design change, and when should it verify the circuit it has? I study how continued pretraining on circuit data and post-training with feedback from electronic design automation (EDA) tools shape this decision.</p>
+        <p>For timing prediction, I transfer what a model learns from physical layouts to a model that sees only register-transfer level (RTL) code.</p>
         <p class="focus-links"><a href="#pub-silica">SILICA-Bench</a><a href="#pub-circuitnet">CircuitNet 3.0</a><a href="#pub-rtldistil">RTLDistil</a><a href="#pub-lpcm">LPCM</a></p>
       </article>
       <article class="focus-card" id="research-3d">
         <h3>3D IC Design Automation</h3>
-        <p>Stacking dies shortens some wires but adds delay at each crossing. I develop RTL-to-GDS flows that account for both effects when assigning logic to tiers and allocating hybrid bonds to signals, clocks and power.</p>
+        <p>In a stacked chip, signals, clocks and power all compete for a limited number of hybrid bonds. I develop RTL-to-GDS flows that assign logic to tiers, plan these connections and check timing after routing.</p>
         <p class="focus-links"><a href="#pub-cu3d">CU-3D</a><a href="#pub-spectra3d">SPECTRA-3D</a><a href="#pub-distill3d">Distill3D</a></p>
       </article>
       <article class="focus-card" id="research-test">
         <h3>Design for Test</h3>
-        <p>At ICT, CAS, I used circuit structure to skip redundant simulations and distribute work across cores. At CASTEST, I applied parallel simulation to measure fault coverage for automotive functional safety.</p>
+        <p>Many faults affect the same parts of a circuit. I use that overlap to avoid redundant simulation and distribute work across processor cores. At CASTEST, I applied these methods to fault coverage analysis for automotive chips.</p>
         <p class="focus-links"><a href="#pub-domsim">DomSim</a><a href="#pub-hightpi">HighTPI</a><a href="#pub-epics">EPICS</a><a href="#pub-etpg">ETPG</a></p>
       </article>
     </div>
@@ -276,8 +305,8 @@
           <h3>CircuitNet 3.0: A Multi-Modal Dataset with Task-Oriented Augmentation for AI-Driven Circuit Design</h3>
           <p class="authors"><strong>Mingjun Wang†</strong>, Yihan Wen†, Yuntao Lu, Fengrui Liu, Yuxiang Zhao, Boyu Han, Jianan Mu, Yibo Lin, Runsheng Wang, Bei Yu, Huawei Li.</p>
           <p class="meta">International Conference on Learning Representations, 2026.</p>
-          <p class="desc">More than 15,000 circuit instances from 8,659 validated designs, with multi-stage data for timing and power prediction.</p>
-          <div class="pub-links"><a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/2e0f5561c1553a97cee5fa64575358c9-Abstract-Conference.html" target="_blank" rel="noopener">Proceedings</a><a href="https://openreview.net/forum?id=lEDb4gQ4dB" target="_blank" rel="noopener">OpenReview</a><a href="https://github.com/sklp-eda-lab/iclr-circuitnet_3.0/" target="_blank" rel="noopener">Code</a></div>
+          <p class="desc">Augmenting 8,659 validated RTL designs produced 15,863 instances for timing and power prediction. The dataset links circuit representations across design stages.</p>
+          <div class="pub-links"><a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/2e0f5561c1553a97cee5fa64575358c9-Abstract-Conference.html" target="_blank" rel="noopener">Proceedings</a><a href="https://openreview.net/forum?id=lEDb4gQ4dB" target="_blank" rel="noopener">OpenReview</a><a href="https://github.com/sklp-eda-lab/iclr-circuitnet_3.0/" target="_blank" rel="noopener">Code</a><a href="https://huggingface.co/datasets/SKLP-EDA-LAB/CircuitNet3.0" target="_blank" rel="noopener">Dataset</a></div>
         </div>
       </article>
 
@@ -425,7 +454,7 @@
           <p class="authors"><strong>Mingjun Wang†</strong>, Yihan Wen†, Bin Sun, Jianan Mu, Juan Li, Xiaoyi Wang, Jing Justin Ye, Bei Yu, Huawei Li.</p>
           <p class="meta">International Conference on Machine Learning, 2025.</p>
           <p class="desc">Distills layout timing into an RTL predictor. On the paper’s arrival-time benchmark, mean absolute percentage error was 16.87%, compared with 23.39% for RTL-Timer.</p>
-          <div class="pub-links"><a href="https://proceedings.mlr.press/v267/wang25dn.html" target="_blank" rel="noopener">Proceedings</a><a href="https://raw.githubusercontent.com/mlresearch/v267/main/assets/wang25dn/wang25dn.pdf" target="_blank" rel="noopener">Paper (PDF)</a><a href="https://openreview.net/forum?id=pWs925fKyK" target="_blank" rel="noopener">OpenReview</a><a href="https://github.com/sklp-eda-lab/RTLDistil" target="_blank" rel="noopener">Code</a></div>
+          <div class="pub-links"><a href="https://proceedings.mlr.press/v267/wang25dn.html" target="_blank" rel="noopener">Proceedings</a><a href="https://raw.githubusercontent.com/mlresearch/v267/main/assets/wang25dn/wang25dn.pdf" target="_blank" rel="noopener">Paper (PDF)</a><a href="https://openreview.net/forum?id=pWs925fKyK" target="_blank" rel="noopener">OpenReview</a></div>
         </div>
       </article>
 
@@ -586,7 +615,7 @@
         <h3>LLM4EDA / AI4EDA and 3D IC Design Automation</h3>
         <ul>
           <li><strong>LLM agents:</strong> Developed <a href="#pub-silica">SILICA-Bench</a> to evaluate joint changes to RTL and commercial EDA flows. Ranking agents by the designs they submitted yielded a different order than ranking them by their best intermediate results.</li>
-          <li><strong>Circuit learning:</strong> Built <a href="#pub-circuitnet">CircuitNet 3.0</a> with over 15,000 instances from 8,659 validated designs. Developed <a href="#pub-rtldistil">RTLDistil</a> and <a href="#pub-distill3d">Distill3D</a> to transfer timing information from layouts to earlier design stages.</li>
+          <li><strong>Circuit learning:</strong> Built <a href="#pub-circuitnet">CircuitNet 3.0</a> with 15,863 instances from 8,659 validated designs. Developed <a href="#pub-rtldistil">RTLDistil</a> and <a href="#pub-distill3d">Distill3D</a> to transfer timing information from layouts to earlier design stages.</li>
           <li><strong>3D implementation:</strong> Developed <a href="#pub-spectra3d">SPECTRA-3D</a> for timing-aware tier partitioning and <a href="#pub-cu3d">CU-3D</a> for physical implementation, from hybrid-bond planning and clock-tree synthesis to routing, parasitic extraction and timing analysis.</li>
           <li><strong>Verification and library tuning:</strong> Implemented functional coverage generation and validation with industry partners. Studied how <a href="#pub-libpilot">LibPilot</a> uses synthesis feedback to select standard cells.</li>
         </ul>
@@ -655,7 +684,7 @@
 
   <section id="contact" class="section container contact">
     <h2>Collaboration &amp; Contact</h2>
-    <p>I welcome collaborations on LLM agents for chip design, timing closure in 3D ICs and design for test.</p>
+    <p>I welcome collaborations on LLM agents for chip design, timing closure in 3D ICs and design for test. For questions about the CircuitNet 3.0 data, please contact me by email.</p>
     <p class="emails"><a href="mailto:mjwang25@cse.cuhk.edu.hk">mjwang25@cse.cuhk.edu.hk</a> <a href="mailto:wangmingjun000613@gmail.com">wangmingjun000613@gmail.com</a></p>
     <p>Department of Computer Science and Engineering · The Chinese University of Hong Kong</p>
     <p><a href="https://scholar.google.com/citations?user=E9aUbvAAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a> · <a href="https://github.com/xin-xi-xiao" target="_blank" rel="noopener">GitHub</a> · <a href="assets/cv.pdf?v=20261221e" target="_blank" rel="noopener">CV</a></p>
@@ -666,5 +695,12 @@
   <p class="motto-footer">"Unity of Knowledge and Action — Knowledge is the beginning of action; action is the completion of knowledge."<br><span>— Wang Yangming</span></p>
   <p>Last updated: December 2026 · © Mingjun Wang · Built with jemdoc + GitHub Pages</p>
 </footer>
-<script src="assets/section-nav.js?v=20261226a" defer></script>
+<template id="paper-permalink">
+  <button class="icon-button copy-link" type="button">
+    <svg aria-hidden="true" focusable="false" class="lucide lucide-link" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" /> <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" /> </svg>
+    <svg aria-hidden="true" focusable="false" class="lucide lucide-check" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 6 9 17l-5-5" /> </svg>
+  </button>
+</template>
+<div id="copy-feedback" role="status" class="visually-hidden"></div>
+<script src="assets/section-nav.js?v=20261226b" defer></script>
 ~~~

@@ -3,6 +3,7 @@
 
 import collections
 from html.parser import HTMLParser
+import json
 from pathlib import Path
 import re
 import subprocess
@@ -29,11 +30,15 @@ class Page(HTMLParser):
         self.ids = []
         self.anchors = []
         self.sections = []
+        self.reading_profile = False
+        self.profile = {}
         self.voids = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}
         self.stack = []
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
+        if tag == "script":
+            self.reading_profile = attrs.get("type") == "application/ld+json"
         if tag not in self.voids:
             self.stack.append(tag)
         if "id" in attrs:
@@ -58,7 +63,13 @@ class Page(HTMLParser):
             if value and not url.scheme and not url.netloc and url.path:
                 check((ROOT / unquote(url.path.lstrip("/"))).is_file(), f"Missing local asset: {value}")
 
+    def handle_data(self, data):
+        if self.reading_profile:
+            self.profile = json.loads(data)
+
     def handle_endtag(self, tag):
+        if tag == "script":
+            self.reading_profile = False
         if tag in self.voids:
             return
         check(bool(self.stack) and self.stack[-1] == tag, f"Mismatched HTML closing tag: {tag}")
@@ -79,6 +90,16 @@ check(all(anchor in page.ids for anchor in page.anchors), "Broken internal ancho
 check(page.sections == ["about", "news", "research", "education", "publications", "preprints", "experience", "awards", "service", "skills", "contact"], "Unexpected section order")
 check(html == render(ROOT / "index.jemdoc"), "index.html is stale; render index.jemdoc first")
 check('<link rel="canonical" href="https://wang-mingjun.github.io/"' in html, "Incorrect canonical URL")
+person = page.profile.get("mainEntity", {})
+check(page.profile.get("@type") == "ProfilePage" and person.get("name") == "Mingjun Wang"
+      and page.profile.get("url") == person.get("url") == "https://wang-mingjun.github.io/",
+      "Profile metadata must identify the owner and canonical homepage")
+check('<meta property="og:image" content="https://wang-mingjun.github.io/assets/share.png"' in html,
+      "Share image URL differs from the canonical site")
+with (ROOT / "assets/share.png").open("rb") as image:
+    header = image.read(24)
+    check(header.startswith(b"\x89PNG\r\n\x1a\n") and int.from_bytes(header[16:20], "big") == 1200
+          and int.from_bytes(header[20:24], "big") == 630, "Expected 1200 by 630 PNG share image")
 check(not re.search(r"noindex|nofollow", html, re.I), "Unexpected indexing block")
 check((ROOT / "googleeb48c6bcf48b80a4.html").read_text().strip() == "google-site-verification: googleeb48c6bcf48b80a4.html", "Incorrect Google verification file")
 duplicate = ROOT / "googleeb48c6bcf48b80a4 (1).html"

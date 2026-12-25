@@ -2,7 +2,7 @@
 
 This is a single-page academic homepage prepared for GitHub Pages. The source is `index.jemdoc`, rendered by `tools/render_jemdoc.py` into `index.html`, with custom styling in `assets/main.css`.
 
-The introduction links to three research areas and the funded project. Selected Work leads to the corresponding papers. The full list supports topic filters, keyword search and a compact view, with preprints listed separately. See the [reference review and design decisions](design_analysis.md).
+The introduction links to three research areas and the funded project. Selected Work connects five studies to their full citations, papers and available research artifacts. The bibliography supports topic filters, keyword search, a compact view and permanent links to individual records. Preprints are listed separately. See the [reference review and design decisions](design_analysis.md).
 
 For the complete maintenance guide, including file roles, CV updates, local preview, debugging, and deployment, see [`HOMEPAGE_MAINTENANCE.md`](HOMEPAGE_MAINTENANCE.md).
 
@@ -16,6 +16,8 @@ python3 tools/render_jemdoc.py index.jemdoc
 python3 tools/check_site.py
 ```
 
+After a change to the portrait, affiliation, canonical domain, featured diagrams or research areas, run `node tools/render_share.cjs` after the HTML build. Review and commit `assets/share.png` with the page. This optional step uses the Playwright setup in the maintenance guide.
+
 Open `index.html` in a browser, or serve the folder with any static server:
 
 ```bash
@@ -26,7 +28,7 @@ python3 -m http.server 8000
 
 ```bash
 git status --short
-git add index.jemdoc index.html assets/main.css assets/cv.pdf sitemap.xml
+git add index.jemdoc index.html assets/main.css assets/section-nav.js assets/share.png assets/cv.pdf sitemap.xml
 git commit -m "feat: update academic homepage"
 git push -u origin main
 ```

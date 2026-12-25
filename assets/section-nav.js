@@ -1,4 +1,19 @@
 (() => {
+  const themeSwitch = document.querySelector('.theme-switch');
+  function applyTheme(dark) {
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    themeSwitch.setAttribute('aria-pressed', String(dark));
+    themeSwitch.dataset.tip = dark ? 'Use light mode' : 'Use dark mode';
+  }
+  applyTheme(document.documentElement.dataset.theme === 'dark');
+  themeSwitch.hidden = false;
+  themeSwitch.addEventListener('click', () => {
+    applyTheme(document.documentElement.dataset.theme !== 'dark');
+    try {
+      localStorage.setItem('theme', document.documentElement.dataset.theme);
+    } catch { /* Storage may be disabled in a private window. */ }
+  });
+
   const links = new Map(Array.from(document.querySelectorAll('.nav-links a'), a => [a.hash.slice(1), a]));
   const sections = Array.from(links.keys(), id => document.getElementById(id));
   let current;
@@ -33,6 +48,34 @@
   const status = document.querySelector('.result-count');
   const buttons = [...tools.querySelectorAll('[data-topic]')];
   const papers = [...document.querySelectorAll('#paper-list .pub-card')];
+  const permalink = document.querySelector('#paper-permalink');
+  const feedback = document.querySelector('#copy-feedback');
+  const canonical = document.querySelector('link[rel="canonical"]').href;
+
+  function addPermalink(paper, title) {
+    const button = permalink.content.querySelector('button').cloneNode(true);
+    button.dataset.tip = 'Copy paper link';
+    button.setAttribute('aria-label', 'Copy link to ' + title);
+    const url = canonical + '#' + paper.id;
+    let timer;
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(url);
+        button.classList.add('copied');
+        button.dataset.tip = feedback.textContent = 'Link copied';
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+          button.classList.remove('copied');
+          button.dataset.tip = 'Copy paper link';
+          feedback.textContent = '';
+        }, 2000);
+      } catch {
+        window.prompt('Paper link', url);
+      }
+    });
+    paper.querySelector('.pub-links').append(button);
+  }
+
   // Keep the CV's primary citation intact when the title opens a reading copy.
   for (const paper of document.querySelectorAll('.pub-card')) {
     const heading = paper.querySelector('h3');
@@ -42,6 +85,7 @@
     link.removeAttribute('data-reading');
     link.append(...heading.childNodes);
     heading.append(link);
+    addPermalink(paper, heading.textContent);
   }
   const years = [...document.querySelectorAll('.pub-year')].map(heading => ({
     heading,

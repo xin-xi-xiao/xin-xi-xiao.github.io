@@ -6,7 +6,7 @@ The first screen has two audiences. A researcher outside EDA needs to understand
 
 ### Reference review
 
-The first six comparisons used the public page text and static Chromium screenshots at a 1360 × 860 CSS-pixel viewport, with site scripts disabled on the external pages. The last two used page text and heading structure. These are observations about reading order, not measurements of visitor preference. No images, stylesheets or code from those pages ship here.
+Across two passes we reviewed 26 distinct personal pages: eight initial references and 18 additional ones. The second pass revisited Lin and Liang. We reviewed page text and static first screens in Chromium at 1360 × 860 with external scripts disabled. Tri Dao's page was available as text only. Some external pages load images, fonts or publication lists dynamically, so the observations below concern content hierarchy, not missing assets or site performance. No visual assets or code from these sites ship here. This is a qualitative comparison, not a ranking or a user study.
 
 | Reference | What a reader can find quickly | Decision for this page |
 |---|---|---|
@@ -19,17 +19,59 @@ The first six comparisons used the public page text and static Chromium screensh
 | [Yibo Lin, PKU](https://yibolin.com/) | Distinct destinations for publications, resources and honors. | Separate project funding from awards and keep each paper's resources next to its citation. |
 | [Percy Liang, Stanford](https://cs.stanford.edu/~pliang/) | Concrete research questions immediately connected to projects. | Explain how an agent chooses between exploring and verifying, and why a shorter wire may not improve 3D timing. |
 
+### Additional faculty and researcher examples
+
+| Reference | Pattern | Application or limit |
+|---|---|---|
+| [David Z. Pan](https://users.ece.utexas.edu/~dpan/) | Direct biography and CV followed by a dated archive. | Keep CV prominent but collapse older updates so that a long record does not bury research. |
+| [Zishen Wan](https://zishenwan.github.io/) | Names a cross-layer problem, then organizes research around the relationship between hardware and AI. | Show what design automation contributes to agent evaluation as well as what AI contributes to chip design. |
+| [Zhengqi Gao](https://zhengqigao.github.io/) | ML and design automation publications have recognizable thematic groupings. | Keep overlapping topics filterable without counting a cross-listed paper twice. |
+| [Tianqi Chen](https://tqchen.com/) | Named open-source systems make an abstract research statement concrete. | Give CircuitNet a direct data and code path alongside its citation. |
+| [Tri Dao](https://tridao.me/) | A very short description connects systems objectives and hardware-aware methods. | State the engineering objective before discussing training methods. |
+| [Matei Zaharia](https://people.eecs.berkeley.edu/~matei/) | Distinct interests and software links, with a much longer publication archive below. | Separate the five examples from the complete searchable bibliography. |
+| [Kaiming He](https://people.csail.mit.edu/kaiming/) | Selected publications carry different combinations of paper, code and reading links. | Do not force a Code link onto a paper without a released implementation. |
+| [Jun-Yan Zhu](https://www.cs.cmu.edu/~junyanz/) | Visual examples paired with paper-specific materials. | Connect each technical figure to its own full author record; use the venue for the external source. |
+| [Jon Barron](https://jonbarron.info/) | A short finding next to a thumbnail helps compare projects quickly. | Show a measured result or an evaluation protocol rather than repeating the paper title. |
+| [Andrej Karpathy](https://karpathy.ai/) | A plain statement of interests and a chronological account. | Keep a personal, first-person voice; reserve the career timeline for Experience. |
+
+### Additional student and early-career examples
+
+| Reference | Pattern | Application or limit |
+|---|---|---|
+| [Michael Ryan](https://michryan.com/) | Publications and open-source outputs have separate, direct links. | Visitors can access the data independently of reading the full paper. |
+| [Perry Dong](https://pd-perry.github.io/) | Research examples begin soon after a short introduction and contact row. | Avoid another biography between the profile and selected work. |
+| [Wenji Fang](https://fangwenji.github.io/) | Figures, dated venues and a distinct preprint group make a long list scannable. | Use diagrams selectively; keep the rest of the list lighter and text-searchable. |
+| [Jianwei Jia](https://jianweijia.github.io/) | A chip gallery separates physical artifacts from bibliographic records. | Use technical schematics, not simulated die photographs that could imply fabricated devices. |
+| [Siying Yu](https://sy2u.github.io/) | Compact introduction and venue-led publication entries. | Preserve exact bylines and conference status with compact view enabled. |
+| [Jiaxiang Yu](https://jiaxiang-yu.github.io/) | Selected systems papers offer multiple resource types together. | Direct reading, code and data links have explicit labels and distinct targets. |
+| [Hyunji Alex Nam](https://nam630.github.io/) | Topics connect to example publications and a separate full-list route. | Preserve the short research-area paths and the All publications reset. |
+| [Qian Huang](https://q-hwang.github.io/) | Paper summaries explain contributions; preprints are distinct. | Keep one-line takeaways near the top and precise comparisons in the formal entries. |
+
+### What to share
+
+The strongest common thread is whether a decision made early in chip design still helps after routing. That frames a concrete question for both ML and EDA readers. The chip examples are evidence for that question, not interchangeable claims: a benchmark, a design flow, a simulation method, a dataset and a predictor.
+
+| Reader | Entry point | Evidence |
+|---|---|---|
+| ML researcher | [SILICA-Bench](https://wang-mingjun.github.io/#pub-silica) | The submitted circuit, not a retrospectively chosen best attempt, is evaluated. |
+| Physical designer | [CU-3D](https://wang-mingjun.github.io/#pub-cu3d) and [funding](https://wang-mingjun.github.io/#nsfc) | Separate the ten routed layouts from the next question about setup and hold constraints. |
+| Reproducibility or dataset user | [CircuitNet 3.0](https://wang-mingjun.github.io/#pub-circuitnet) | The [data release](https://huggingface.co/datasets/SKLP-EDA-LAB/CircuitNet3.0) distinguishes 8,659 source designs from 15,863 instances. The [code repository](https://github.com/sklp-eda-lab/iclr-circuitnet_3.0/) is a companion, not a complete mirror of layout files. |
+| Timing researcher | [RTLDistil](https://wang-mingjun.github.io/#pub-rtldistil) | Use [PMLR](https://proceedings.mlr.press/v267/wang25dn.html). At review time the [GitHub repository](https://github.com/sklp-eda-lab/RTLDistil) contained a license and a heading, so it is not advertised as code. Recheck before relinking. |
+| Test engineer | [DomSim](https://wang-mingjun.github.io/#pub-domsim) | The speedup is an average against the commercial simulator in that study, not a general claim about every circuit. |
+
+For a general introduction, share the canonical homepage. The title identifies the researcher, domain and university. The [Open Graph](https://ogp.me/) preview uses the same portrait and diagrams; the [profile metadata](https://developers.google.com/search/docs/appearance/structured-data/profile-page) identifies the person and institution. Neither controls how a third party actually displays a search result. Use a paper's link button for a specific discussion; URL fragments locate the record, not a separate social preview.
+
 ### Page decisions
 
 - **About:** The opening now serves as the biography. It starts with timing prediction and LLM agents, moves to the funded 3D question and ends with earlier test work. The current degree and institution are next to the name. The original portrait and institution marks stay together on mobile.
 - **Selected Work:** SILICA-Bench, CU-3D and DomSim represent evaluation, physical implementation and test. The diagrams illustrate mechanisms, not measured data. Brief captions distinguish study size (36 designs), checks passed (10 routed layouts) and an average speedup (10.29× against the stated baseline).
 - **Research:** The area rows describe methods and link to supporting work. Funding retains the official title, PI role, institution and dates. Experience records what was built. Education and awards remain separate records.
 - **Publications:** Topic counts reflect the query. Searching by author, venue or title never merges preprints into the accepted set. Paper links still work when a filter would otherwise hide the target. The CV exporter reads only the original publication records.
-- **Type and color:** A serif name, locally served Source Sans 3 and a common heading rule replace repeated labels. Blue, teal and copper connect topics to their examples. Text and link destinations identify each area even without color.
+- **Type and color:** Source Serif 4 headings and Source Sans 3 text are served locally. Blue, teal and copper connect topics to their examples. The dark palette preserves those distinctions. Text and link destinations identify each area even without color.
 
 ### Checks
 
-At 1360 × 860, the old News heading began at approximately 922 px. The new Selected Work and News headings begin at approximately 407 and 699 px respectively. This is a comparison with commit `adadaba` on the same browser, not a fixed layout contract. On phones, the three figures scale to fit rather than crop. Check the 320, 375, 768, 896 and 1440 px layouts after any copy change. Verify the CV export, keyboard navigation, search, compact view, empty years and in-page links separately.
+At 1360 × 860, News began around 922 px in `adadaba` and 699 px in `32efb0b`. The revised Selected Work starts around 410 px; the two extra studies move News to 782 px. This spends about 83 px on a dataset and an ICML Spotlight while keeping all five examples visible. These measurements are not a fixed layout contract. On phones the figures scale to fit rather than crop. Check the 320, 375, 768, 896 and 1440 px layouts in both themes after any copy change. Verify the CV export, keyboard navigation, search, compact view, empty years and in-page links separately.
 
 The notes below describe earlier revisions, not the current record counts or CSS.
 

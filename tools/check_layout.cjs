@@ -48,7 +48,21 @@ const path = require('node:path');
             .filter(el => el.scrollWidth > el.clientWidth + 1).map(el => el.textContent.slice(0, 100)),
         };
       });
-      const accessibility = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
+      const scan = () => new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
+      const accessibility = await scan();
+      const theme = page.locator('.theme-switch');
+      await theme.click();
+      await page.mouse.move(0, 0);
+      if (await theme.getAttribute('aria-pressed') !== 'true') failures.push('Dark mode failed');
+      await page.screenshot({ path: path.join(output, `dark-${width}.png`) });
+      const dark = await scan();
+      await theme.click();
+      const resources = await page.locator('.selected article').evaluateAll(items => items.filter(item => {
+        const record = document.querySelector(item.querySelector('a[href^="#pub-"]').hash);
+        const links = [...record.querySelectorAll('.pub-links a')].map(a => a.href);
+        return [...item.querySelectorAll('.outbound')].some(a => !links.includes(a.href));
+      }).map(item => item.textContent));
+      if (resources.length) failures.push('Selected resource missing from publication: ' + resources.join(', '));
       const archive = page.locator('#news summary');
       await archive.click();
       if (await page.locator('#news time:visible').count() !== 8) failures.push('Missing earlier news');
@@ -66,8 +80,8 @@ const path = require('node:path');
         await page.locator(`#${id}:target`).waitFor({ timeout: 3000 });
         await page.goBack();
       }
-      for (const id of ['pub-silica', 'pub-cu3d', 'pub-domsim']) {
-        await page.locator(`.highlights a[href="#${id}"]`).click();
+      for (const id of ['pub-silica', 'pub-cu3d', 'pub-domsim', 'pub-circuitnet', 'pub-rtldistil']) {
+        await page.locator(`.selected a[href="#${id}"]`).click();
         await page.locator(`#${id}:target`).waitFor({ timeout: 3000 });
         await page.goBack();
       }
@@ -78,6 +92,14 @@ const path = require('node:path');
       const navBottom = await page.locator('.topbar').evaluate(el => el.getBoundingClientRect().bottom);
       await page.screenshot({ path: path.join(output, `publications-${width}.png`) });
       await page.emulateMedia({ reducedMotion: 'reduce' });
+      // Exercise canonical links from a non-canonical origin without modifying the user's clipboard.
+      await page.evaluate(() => {
+        Object.defineProperty(navigator, 'clipboard', { value: { writeText: async text => { window.copied = text; } } });
+      });
+      const copy = page.locator('#pub-cu3d .copy-link');
+      await copy.click();
+      if (await page.evaluate(() => window.copied) !== 'https://wang-mingjun.github.io/#pub-cu3d' ||
+          await page.locator('.copy-link').count() !== 27) failures.push('Incorrect paper permalink');
       await page.locator('.nav-links a[href="#research"]').click();
       await page.screenshot({ path: path.join(output, `research-${width}.png`) });
       const compact = page.locator('#compact-papers');
@@ -144,7 +166,9 @@ const path = require('node:path');
       await page.locator('#skills').scrollIntoViewIfNeeded();
       await page.screenshot({ path: path.join(output, `skills-${width}.png`) });
       const report = { width, layout, failures, anchorClear: anchorTop >= navBottom - 1,
-        violations: accessibility.violations.map(v => ({ id: v.id, impact: v.impact, nodes: v.nodes.map(n => n.target) })) };
+        violations: [accessibility, dark].flatMap((result, i) => result.violations.map(v => ({
+          mode: i ? 'dark' : 'light', id: v.id, impact: v.impact, nodes: v.nodes.map(n => n.target)
+        }))) };
       reports.push(report);
       await context.close();
     }
