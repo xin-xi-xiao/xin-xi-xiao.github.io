@@ -28,8 +28,10 @@
   update();
 
   // Leave every paper visible without JavaScript, including deep links.
-  const filters = document.querySelector('.pub-filters');
-  const buttons = [...filters.querySelectorAll('button')];
+  const tools = document.querySelector('.pub-tools');
+  const search = tools.querySelector('#paper-search');
+  const status = document.querySelector('.result-count');
+  const buttons = [...tools.querySelectorAll('[data-topic]')];
   const papers = [...document.querySelectorAll('#paper-list .pub-card')];
   // Keep the CV's primary citation intact when the title opens a reading copy.
   for (const paper of document.querySelectorAll('.pub-card')) {
@@ -47,30 +49,61 @@
     papers: papers.filter(p => p.querySelector('.venue').textContent.endsWith(heading.textContent))
   }));
 
-  function matches(paper, topic) {
-    return topic === 'all' || paper.dataset.topics.split(' ').includes(topic);
+  // Match "cu3d" and "CU-3D" alike, without including the resource link labels.
+  function normalize(value) {
+    return value.toLowerCase().normalize('NFKD').replace(/[^\p{L}\p{N}]+/gu, '');
   }
 
-  function select(topic) {
-    for (const button of buttons) button.setAttribute('aria-pressed', button.dataset.topic === topic);
-    for (const paper of papers) paper.hidden = !matches(paper, topic);
+  const index = papers.map(paper => ({
+    paper,
+    topics: ['all', ...paper.dataset.topics.split(' ')],
+    fields: [paper.id.slice(4), ...Array.from(paper.querySelectorAll('h3, .venue, .authors, .meta, .desc'),
+      el => el.textContent)].map(normalize)
+  }));
+  let topic = 'all';
+  function filterPapers() {
+    const words = search.value.split(/\s+/).map(normalize).filter(Boolean);
+    const counts = new Map(buttons.map(button => [button.dataset.topic, 0]));
+    for (const { paper, topics, fields } of index) {
+      const found = words.every(word => fields.some(field => field.includes(word)));
+      if (found) for (const key of topics) counts.set(key, counts.get(key) + 1);
+      paper.hidden = !found || !topics.includes(topic);
+    }
+    for (const button of buttons) {
+      const key = button.dataset.topic;
+      button.setAttribute('aria-pressed', key === topic);
+      button.querySelector('span').textContent = counts.get(key);
+    }
     for (const year of years) {
       year.heading.hidden = year.link.hidden = year.papers.every(paper => paper.hidden);
     }
+    const count = counts.get(topic);
+    status.textContent = !count ? 'No matching publications.' :
+      words.length ? count + (count === 1 ? ' publication' : ' publications') : '';
     schedule();
   }
 
   for (const button of buttons) {
-    const count = document.createElement('span');
-    count.textContent = papers.filter(p => matches(p, button.dataset.topic)).length;
-    button.append(' ', count);
-    button.addEventListener('click', () => select(button.dataset.topic));
+    button.append(' ', document.createElement('span'));
+    button.addEventListener('click', () => {
+      topic = button.dataset.topic;
+      filterPapers();
+    });
   }
+  search.addEventListener('input', filterPapers);
+
+  function resetFilters() {
+    search.value = '';
+    topic = 'all';
+    filterPapers();
+  }
+
+  document.querySelector('.selected a[href="#publications"]').addEventListener('click', resetFilters);
 
   function revealTarget(hash) {
     const target = document.getElementById(hash.slice(1));
     if (!target?.hidden || !target.matches('.pub-card, .pub-year')) return;
-    select('all');
+    resetFilters();
     target.scrollIntoView();
   }
 
@@ -79,5 +112,7 @@
     if (link && !event.ctrlKey && !event.metaKey && !event.shiftKey) revealTarget(link.hash);
   });
   window.addEventListener('hashchange', () => revealTarget(location.hash));
-  filters.hidden = false;
+  filterPapers();
+  tools.hidden = false;
+  revealTarget(location.hash);
 })();

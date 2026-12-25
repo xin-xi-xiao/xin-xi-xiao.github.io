@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 120" width="300" height="120">
+  <title>SILICA-Bench: RTL changes, layout and verification feedback</title>
+  <defs>
+    <pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse">
+      <path d="M10 0H0V10" fill="none" stroke="#dce6fa"/>
+    </pattern>
+    <path id="pins" d="M130 29v9m8-9v9m8-9v9m8-9v9m8-9v9m8-9v9" stroke="#5477c9" stroke-width="3"/>
+    <pattern id="cells" width="4" height="5" patternUnits="userSpaceOnUse">
+      <path d="M0 0h3v4H0z" fill="#789bee"/>
+    </pattern>
+  </defs>
+  <path fill="#eff4ff" d="M0 0h300v120H0z"/>
+  <path fill="url(#grid)" d="M0 0h300v120H0z"/>
+  <g fill="none" stroke="#2c54b5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M83 60h25m-5-5 5 5-5 5m88-5h24m-5-5 5 5-5 5"/>
+    <path d="M242 87v6q0 10-10 10H66q-10 0-10-10v-5" stroke-dasharray="4 4"/>
+    <path d="m51 92 5-6 5 6"/>
+    <rect x="35" y="31" width="42" height="50" rx="4" fill="#fff"/>
+    <path d="M35 42h42"/>
+    <path d="M41 36.5h1m4 0h1m4 0h1" stroke-width="2.5"/>
+    <path d="M43 50h12m4 0h8m-18 6h8m-8 6h17m-23 8h10" stroke-width="3"/>
+    <path d="M60 56h9m-12 14h6" stroke="#13a89a" stroke-width="3"/>
+    <path d="M56 31V24q0-7 7-7h173q6 0 6 7v6" stroke="#87a4e3" stroke-dasharray="2 4"/>
+  </g>
+  <g transform="translate(0 -2)">
+    <use href="#pins"/><use href="#pins" transform="rotate(90 150 60)"/>
+    <use href="#pins" transform="rotate(180 150 60)"/><use href="#pins" transform="rotate(270 150 60)"/>
+    <rect x="125" y="35" width="50" height="50" rx="3" fill="#213d85"/>
+    <rect x="129" y="39" width="42" height="42" fill="#e9f1ff"/>
+    <path fill="url(#cells)" d="M130 40h40v40h-40z"/>
+    <path d="M132 42h20v20h-20zM145 66h22v12h-22z" fill="#3964c5" stroke="#fff" stroke-width="1.5"/>
+    <path d="M156 42h11v12h-11zM132 66h9v12h-9z" fill="#17a499" stroke="#fff"/>
+  </g>
+  <g stroke-linejoin="round">
+    <rect x="221" y="36" width="44" height="41" rx="4" stroke="#2c54b5" stroke-width="1.6" fill="#fff"/>
+    <path d="M228 53h6v-9h9v9h8v-9h7m-30 23h6v-9h9v9h8v-9h7" fill="none" stroke="#365fb9" stroke-width="2"/>
+    <circle cx="261" cy="76" r="11.5" fill="#09857c" stroke="white" stroke-width="2"/>
+    <path d="m256 76 3.5 3.5 6.5-7" fill="none" stroke="white" stroke-width="2.4" stroke-linecap="round"/>
+  </g>
+</svg>

@@ -2,7 +2,7 @@
 
 This is a single-page academic homepage prepared for GitHub Pages. The source is `index.jemdoc`, rendered by `tools/render_jemdoc.py` into `index.html`, with custom styling in `assets/main.css`.
 
-The page combines Bei Yu-style academic information structure with Yao Lai-style modern publication cards, compact typography, school-logo education rows, and a responsive layout.
+The introduction links to three research areas and the funded project. Selected Work leads to the corresponding papers. The full list supports topic filters, keyword search and a compact view, with preprints listed separately. See the [reference review and design decisions](design_analysis.md).
 
 For the complete maintenance guide, including file roles, CV updates, local preview, debugging, and deployment, see [`HOMEPAGE_MAINTENANCE.md`](HOMEPAGE_MAINTENANCE.md).
 
@@ -61,7 +61,7 @@ Google's verification endpoint is `googleeb48c6bcf48b80a4.html`. The downloaded 
 
 Bing's XML verification endpoint is `https://wang-mingjun.github.io/BingSiteAuth.xml`. Keep `BingSiteAuth.xml` at the repository root with its original verification value, including after verification succeeds. The existing mirror workflow publishes it to both sites; no HTML meta tag or DNS change is needed for this method.
 
-Optional browser checks use `tools/check_layout.cjs` with Playwright and `@axe-core/playwright`; see the maintenance guide for installation and invocation. They cover 320, 375, 768, 896, and 1440 px layouts, image loading, research shortcuts, paper title destinations, anchor visibility, uniform publication borders, and automated accessibility checks.
+Optional browser checks use `tools/check_layout.cjs` with Playwright and `@axe-core/playwright`; see the maintenance guide for installation. Run `node tools/check_layout.cjs` for a local, browser-only test without a server, or pass an output directory and a preview URL. The tests cover 320, 375, 768, 896 and 1440 px layouts, asset loading, news, search, filters, research shortcuts, paper links, anchor visibility, publication borders and automated accessibility checks.
 
 The compact `WM` chip/AI mark has two roles: the complete mark appears beside the navigation name, while a circular variant is published at the stable root path `favicon.png` for browser tabs and Google Search results. The normalized square master is `assets/brand-mark-512.png`; smaller files in `assets/` are purpose-sized for browser and device displays.
 

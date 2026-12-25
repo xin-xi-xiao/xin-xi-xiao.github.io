@@ -3,22 +3,34 @@ const { chromium } = require('playwright');
 const { default: AxeBuilder } = require('@axe-core/playwright');
 const fs = require('node:fs');
 const path = require('node:path');
-const { pathToFileURL } = require('node:url');
 
 (async () => {
   const output = process.argv[2] || '/tmp/mingjun-homepage-qa';
-  const url = process.argv[3] || pathToFileURL(path.resolve(__dirname, '../index.html')).href;
+  const url = process.argv[3] || 'https://homepage.test/';
   fs.mkdirSync(output, { recursive: true });
   const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
   const reports = [];
   try {
     for (const width of [320, 375, 768, 896, 1440]) {
       const context = await browser.newContext({ viewport: { width, height: 960 } });
+      // Give axe a same-origin stylesheet without exposing the working tree over HTTP.
+      if (!process.argv[3]) {
+        await context.route('https://homepage.test/**', route => {
+          const { pathname } = new URL(route.request().url());
+          const file = pathname === '/' ? 'index.html' : pathname.slice(1);
+          if (!/^(index\.html|favicon\.png|assets\/[\w.-]+)$/.test(file)) return route.abort();
+          return route.fulfill({ path: path.resolve(__dirname, '..', file) });
+        });
+      }
       const page = await context.newPage();
       const failures = [];
       page.on('pageerror', error => failures.push(error.message));
       page.on('requestfailed', request => failures.push(request.url()));
+      page.on('response', response => {
+        if (response.status() >= 400) failures.push(response.status() + ' ' + response.url());
+      });
       await page.goto(url, { waitUntil: 'networkidle' });
+      await page.evaluate(() => document.fonts.ready);
       await page.locator('.affiliation-logos').screenshot({ path: path.join(output, `logos-${width}.png`) });
       await page.screenshot({ path: path.join(output, `home-${width}.png`) });
       const layout = await page.evaluate(() => {
@@ -37,6 +49,10 @@ const { pathToFileURL } = require('node:url');
         };
       });
       const accessibility = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
+      const archive = page.locator('#news summary');
+      await archive.click();
+      if (await page.locator('#news time:visible').count() !== 8) failures.push('Missing earlier news');
+      await archive.click();
       const wrongLinks = await page.locator('.pub-card').evaluateAll(cards => cards.filter(card => {
         const heading = card.querySelector('h3 a');
         const sources = card.querySelectorAll('.pub-links a[data-reading]');
@@ -45,7 +61,7 @@ const { pathToFileURL } = require('node:url');
           heading.target !== '_blank' || !heading.relList.contains('noopener');
       }).map(card => card.id));
       if (wrongLinks.length) failures.push('Incorrect paper title links: ' + wrongLinks.join(', '));
-      for (const id of ['research-ai', 'research-3d', 'nsfc']) {
+      for (const id of ['research-ai', 'research-3d', 'research-test', 'nsfc']) {
         await page.locator(`.hero-main a[href="#${id}"]`).click();
         await page.locator(`#${id}:target`).waitFor({ timeout: 3000 });
         await page.goBack();
@@ -62,7 +78,8 @@ const { pathToFileURL } = require('node:url');
       const navBottom = await page.locator('.topbar').evaluate(el => el.getBoundingClientRect().bottom);
       await page.screenshot({ path: path.join(output, `publications-${width}.png`) });
       await page.emulateMedia({ reducedMotion: 'reduce' });
-      await page.locator('#research').screenshot({ path: path.join(output, `research-${width}.png`) });
+      await page.locator('.nav-links a[href="#research"]').click();
+      await page.screenshot({ path: path.join(output, `research-${width}.png`) });
       const compact = page.locator('#compact-papers');
       await compact.check();
       if (await page.locator('#paper-list .pub-card .desc:visible').count() ||
@@ -84,11 +101,28 @@ const { pathToFileURL } = require('node:url');
           failures.push('Empty year visible');
         }
       }
+      const search = page.locator('#paper-search');
+      await search.fill('cu3d');
+      if (await page.locator('#paper-list .pub-card:visible').count() ||
+          await page.locator('.result-count').textContent() !== 'No matching publications.' ||
+          !await page.locator('#pub-graph-world-models').isVisible()) failures.push('Topic and search did not intersect');
+      await page.locator('button[data-topic="3d"]').click();
+      if (!await page.locator('#pub-cu3d').isVisible() || await page.locator('.pub-year:visible').count() !== 1) {
+        failures.push('Punctuation-insensitive search or year visibility failed');
+      }
+      await page.locator('button[data-topic="all"]').click();
+      await search.fill('xiaoyi ICLR 2027');
+      if (!await page.locator('#pub-silica').isVisible() || await page.locator('#paper-list .pub-card:visible').count() !== 1) {
+        failures.push('Multi-term search failed');
+      }
       await page.locator('#research a[href="#pub-domsim"]').focus();
       await page.keyboard.press('Enter');
       await page.locator('#pub-domsim:target').waitFor({ timeout: 3000 });
-      if (await page.locator('#paper-list .pub-card:visible').count() !== 26) failures.push('Direct link did not restore papers');
+      if (await search.inputValue() || await page.locator('#paper-list .pub-card:visible').count() !== 26) failures.push('Direct link did not restore papers');
       if (!await page.locator('#pub-domsim .desc').isVisible()) failures.push('Targeted paper is collapsed');
+      await search.fill('domsim');
+      await page.locator('.selected a[href="#publications"]').click();
+      if (await search.inputValue() || await page.locator('#paper-list .pub-card:visible').count() !== 26) failures.push('All publications shortcut failed');
       await compact.uncheck();
       if (await page.locator('#paper-list .pub-card .desc:visible').count() !== 26) failures.push('Full view not restored');
       await page.locator('.pub-index a[href="#papers-2025"]').focus();

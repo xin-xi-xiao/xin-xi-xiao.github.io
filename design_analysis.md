@@ -1,5 +1,38 @@
 # Design Analysis
 
+## December 26, 2026: From question to evidence
+
+The first screen has two audiences. A researcher outside EDA needs to understand the problem and the outcome. A specialist needs an exact paper, author list or implementation detail. Keep the short paths to both, without duplicating publication records or turning the introduction into a second CV.
+
+### Reference review
+
+The first six comparisons used the public page text and static Chromium screenshots at a 1360 × 860 CSS-pixel viewport, with site scripts disabled on the external pages. The last two used page text and heading structure. These are observations about reading order, not measurements of visitor preference. No images, stylesheets or code from those pages ship here.
+
+| Reference | What a reader can find quickly | Decision for this page |
+|---|---|---|
+| [Bei Yu, CUHK](https://www.cse.cuhk.edu.hk/~byu/) | Compact credentials, a linked academic biography and named research destinations. | Keep clear navigation and complete bibliographic detail. Move career history out of the opening paragraphs. |
+| [Yao Lai](https://laiyao1.me/) | Portrait and contacts separate from the narrative. A distinct chip-themed visual and a path from selected to full publications. | Retain a small portrait column. Use the space below the introduction for three subject-specific diagrams linked to the full papers. |
+| [Song Han, MIT](https://hanlab.mit.edu/songhan) | The biography ties research areas to concrete systems. | Lead with a problem and name the system that addresses it. A large portrait banner would push all three examples below the fold. |
+| [Zhijian Liu, UC San Diego](https://zhijianliu.com/) | Compact contact row, a short research statement and selected publications. | Put one CV action next to email and scholarly profiles, not another block of keywords. |
+| [Shang Yang, MIT](https://ys-2020.github.io/) | Brief doctoral introduction, dated news, visual publication entries and a separate preprint list. | Keep three recent updates visible. Preserve the older five under a native disclosure. Do not count preprints as accepted papers. |
+| [Yanfang Liu, CUHK](https://yf0812.github.io/) | Short research interests precede an easily scanned paper list. | Link each area to relevant papers, then support filtering for papers spanning more than one area. |
+| [Yibo Lin, PKU](https://yibolin.com/) | Distinct destinations for publications, resources and honors. | Separate project funding from awards and keep each paper's resources next to its citation. |
+| [Percy Liang, Stanford](https://cs.stanford.edu/~pliang/) | Concrete research questions immediately connected to projects. | Explain how an agent chooses between exploring and verifying, and why a shorter wire may not improve 3D timing. |
+
+### Page decisions
+
+- **About:** The opening now serves as the biography. It starts with timing prediction and LLM agents, moves to the funded 3D question and ends with earlier test work. The current degree and institution are next to the name. The original portrait and institution marks stay together on mobile.
+- **Selected Work:** SILICA-Bench, CU-3D and DomSim represent evaluation, physical implementation and test. The diagrams illustrate mechanisms, not measured data. Brief captions distinguish study size (36 designs), checks passed (10 routed layouts) and an average speedup (10.29× against the stated baseline).
+- **Research:** The area rows describe methods and link to supporting work. Funding retains the official title, PI role, institution and dates. Experience records what was built. Education and awards remain separate records.
+- **Publications:** Topic counts reflect the query. Searching by author, venue or title never merges preprints into the accepted set. Paper links still work when a filter would otherwise hide the target. The CV exporter reads only the original publication records.
+- **Type and color:** A serif name, locally served Source Sans 3 and a common heading rule replace repeated labels. Blue, teal and copper connect topics to their examples. Text and link destinations identify each area even without color.
+
+### Checks
+
+At 1360 × 860, the old News heading began at approximately 922 px. The new Selected Work and News headings begin at approximately 407 and 699 px respectively. This is a comparison with commit `adadaba` on the same browser, not a fixed layout contract. On phones, the three figures scale to fit rather than crop. Check the 320, 375, 768, 896 and 1440 px layouts after any copy change. Verify the CV export, keyboard navigation, search, compact view, empty years and in-page links separately.
+
+The notes below describe earlier revisions, not the current record counts or CSS.
+
 ## November 2026 Refinement
 
 - Two equally weighted research cards establish LLM4EDA / AI4EDA and 3D IC design automation. Fault simulation remains visible in a compact supporting row, the biography, experience, and publication record.
