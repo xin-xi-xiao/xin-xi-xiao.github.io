@@ -48,12 +48,64 @@
   const status = document.querySelector('.result-count');
   const buttons = [...tools.querySelectorAll('[data-topic]')];
   const papers = [...document.querySelectorAll('#paper-list .pub-card')];
-  const permalink = document.querySelector('#paper-permalink');
+  const actions = document.querySelector('#paper-permalink');
   const feedback = document.querySelector('#copy-feedback');
   const canonical = document.querySelector('link[rel="canonical"]').href;
+  const dialog = document.querySelector('.citation');
+  const entry = dialog.querySelector('pre');
+  const download = dialog.querySelector('a');
+  const copy = dialog.querySelector('.cite-actions button');
 
-  function addPermalink(paper, title) {
-    const button = permalink.content.querySelector('button').cloneNode(true);
+  // Read the marked-up citation, not the translated display labels or the reading copy.
+  function showCitation(paper) {
+    const authors = paper.querySelector('.authors').textContent.trim().replace(/[†‡]/g, '').replace(/\.$/, '').split(', ');
+    const year = paper.querySelector('.venue').textContent.slice(-4);
+    const key = authors[0].split(' ').pop() + year + paper.id.slice(4).replaceAll('-', '');
+    const fields = {
+      title: '{' + paper.querySelector('h3').textContent + '}',
+      author: authors.join(' and '),
+      year
+    };
+    for (const part of paper.querySelectorAll('[data-bib]')) {
+      fields[part.dataset.bib] = part.textContent.replaceAll('–', '--');
+    }
+    const kind = fields.journal ? 'article' : fields.eprint ? 'misc' : 'inproceedings';
+    if (fields.eprint) fields.archivePrefix = 'arXiv';
+    if (paper.querySelector('.status-badge')) fields.note = 'Accepted';
+    const url = new URL(paper.querySelector('.pub-links a').href);
+    if (url.hostname === 'doi.org') fields.doi = url.pathname.slice(1);
+    else fields.url = url.href;
+    const lines = Object.entries(fields).map(([name, value]) => {
+      const text = name === 'url' ? value : value.replace(/[&%#_$]/g, '\\$&');
+      return '  ' + name + ' = {' + text + '}';
+    });
+    entry.textContent = '@' + kind + '{' + key + ',\n' + lines.join(',\n') + '\n}';
+    download.href = 'data:application/x-bibtex;charset=utf-8,' + encodeURIComponent(entry.textContent);
+    download.download = key + '.bib';
+    copy.querySelector('span').textContent = 'Copy BibTeX';
+    dialog.showModal();
+    entry.scrollTop = 0;
+  }
+
+  copy.addEventListener('click', async () => {
+    const text = entry.textContent;
+    try {
+      await navigator.clipboard.writeText(text);
+      if (text === entry.textContent) copy.querySelector('span').textContent = 'Copied';
+    } catch {
+      window.prompt('BibTeX', text);
+    }
+  });
+
+  function addPaperActions(paper, title) {
+    const group = document.createElement('span');
+    group.className = 'paper-actions';
+    group.append(actions.content.cloneNode(true));
+    const cite = group.querySelector('.cite-paper');
+    cite.hidden = !dialog.showModal;
+    cite.setAttribute('aria-label', 'Cite ' + title);
+    cite.addEventListener('click', () => showCitation(paper));
+    const button = group.querySelector('.copy-link');
     button.dataset.tip = 'Copy paper link';
     button.setAttribute('aria-label', 'Copy link to ' + title);
     const url = canonical + '#' + paper.id;
@@ -73,7 +125,7 @@
         window.prompt('Paper link', url);
       }
     });
-    paper.querySelector('.pub-links').append(button);
+    paper.querySelector('.pub-links').append(group);
   }
 
   // Keep the CV's primary citation intact when the title opens a reading copy.
@@ -85,7 +137,7 @@
     link.removeAttribute('data-reading');
     link.append(...heading.childNodes);
     heading.append(link);
-    addPermalink(paper, heading.textContent);
+    addPaperActions(paper, heading.textContent);
   }
   const years = [...document.querySelectorAll('.pub-year')].map(heading => ({
     heading,
@@ -98,12 +150,25 @@
     return value.toLowerCase().normalize('NFKD').replace(/[^\p{L}\p{N}]+/gu, '');
   }
 
+  // Also find works published under a spelling variant of the profile name.
+  const owner = document.querySelector('#name').textContent;
   const index = papers.map(paper => ({
     paper,
     topics: ['all', ...paper.dataset.topics.split(' ')],
-    fields: [paper.id.slice(4), ...Array.from(paper.querySelectorAll('h3, .venue, .authors, .meta, .desc'),
+    fields: [owner, paper.id.slice(4), ...Array.from(paper.querySelectorAll('h3, .pub-tags span, .authors, .meta, .desc'),
       el => el.textContent)].map(normalize)
   }));
+  const clear = document.querySelector('.clear-filters');
+  const areas = new Map();
+  for (const link of document.querySelectorAll('.topic-link')) {
+    const key = link.hash.slice('#papers-'.length);
+    areas.set(link.hash, key);
+    const count = index.filter(item => item.topics.includes(key)).length;
+    const label = count + (count === 1 ? ' paper' : ' papers');
+    link.querySelector('span').textContent = label;
+    link.setAttribute('aria-label', label + ' on ' + link.closest('.focus-title').querySelector('h3').textContent);
+    link.hidden = false;
+  }
   let topic = 'all';
   function filterPapers() {
     const words = search.value.split(/\s+/).map(normalize).filter(Boolean);
@@ -122,6 +187,7 @@
       year.heading.hidden = year.link.hidden = year.papers.every(paper => paper.hidden);
     }
     const count = counts.get(topic);
+    clear.hidden = count !== 0;
     status.textContent = !count ? 'No matching publications.' :
       words.length ? count + (count === 1 ? ' publication' : ' publications') : '';
     schedule();
@@ -132,19 +198,31 @@
     button.addEventListener('click', () => {
       topic = button.dataset.topic;
       filterPapers();
+      // A shared topic URL should still describe the list after switching tabs.
+      if (areas.has(location.hash) || location.hash === '#publications') {
+        history.replaceState(null, '', topic === 'all' ? '#publications' : '#papers-' + topic);
+      }
     });
   }
   search.addEventListener('input', filterPapers);
 
-  function resetFilters() {
+  function resetFilters(area = 'all') {
     search.value = '';
-    topic = 'all';
+    topic = area;
     filterPapers();
   }
 
-  document.querySelector('.selected a[href="#publications"]').addEventListener('click', resetFilters);
+  clear.addEventListener('click', () => {
+    resetFilters();
+    if (areas.has(location.hash)) history.replaceState(null, '', '#publications');
+    search.focus();
+  });
 
   function revealTarget(hash) {
+    if (areas.has(hash) || hash === '#publications') {
+      resetFilters(areas.get(hash));
+      return;
+    }
     const target = document.getElementById(hash.slice(1));
     if (!target?.hidden || !target.matches('.pub-card, .pub-year')) return;
     resetFilters();
@@ -152,7 +230,7 @@
   }
 
   document.addEventListener('click', event => {
-    const link = event.target.closest('a[href^="#pub-"], a[href^="#papers-"]');
+    const link = event.target.closest('a[href^="#pub-"], a[href^="#papers-"], a[href="#publications"]');
     if (link && !event.ctrlKey && !event.metaKey && !event.shiftKey) revealTarget(link.hash);
   });
   window.addEventListener('hashchange', () => revealTarget(location.hash));

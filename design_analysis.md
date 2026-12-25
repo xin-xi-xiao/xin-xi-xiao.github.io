@@ -1,5 +1,52 @@
 # Design Analysis
 
+## December 26, 2026: From a project to a citable result
+
+The third pass adds 21 distinct pages to the earlier 26. We compared the page text against static Chromium views at 1360 × 860, with site scripts disabled. This permits layout comparisons, not judgments about interactive behavior. Dynamically loaded elements may be absent; in particular the Mirhoseini page is represented by its text and navigation. Profiles span faculty, students and practitioners. Inclusion here is not a ranking.
+
+### How to introduce the work
+
+**One-sentence introduction:** I develop AI for chip design and test whether changes proposed by LLM agents improve power, timing and area after routing.
+
+For an introductory email, use that sentence and the [homepage](https://wang-mingjun.github.io/). For a technical discussion, use a single link and a question specific to that reader:
+
+| Audience | Question to lead with | Next step |
+|---|---|---|
+| Agent evaluation | Does the agent deliver the best circuit it found? | [SILICA-Bench](https://wang-mingjun.github.io/#pub-silica) distinguishes the final choice from earlier attempts. Link to [AI for chip design](https://wang-mingjun.github.io/#papers-ai) for the models and data behind that line of work. |
+| Chip design and implementation | When do shorter wires justify a connection between dies? | Show the [3D IC papers](https://wang-mingjun.github.io/#papers-3d), then the [funded research question](https://wang-mingjun.github.io/#nsfc). Passing layout checks and closing timing are different claims. |
+| Test and engineering | How much simulation work can be shared across faults? | Use [design for test](https://wang-mingjun.github.io/#papers-test). Retain separate baselines for DomSim and EPICS. |
+| Potential dataset users | What can I train or compare? | Send the [CircuitNet data](https://huggingface.co/datasets/SKLP-EDA-LAB/CircuitNet3.0) directly. Source designs and augmented circuit instances are distinct counts. |
+
+Do not turn first authorship or the number of papers into a headline. The first screen shows what was measured, the research section explains why, and the publication list preserves the evidence. Topic totals overlap; a shared paper is one bibliographic record. Use the canonical link for sharing and the source DOI or proceedings for citation.
+
+### New comparisons
+
+| Reference | Observable choice | Decision here |
+|---|---|---|
+| [Azalia Mirhoseini](https://www.azaliamirhoseini.com/) | Separate research, highlights and publications. | Let a reader find a result before the full bibliography. Preserve a readable static version. |
+| [Yakun Sophia Shao](https://people.eecs.berkeley.edu/~ysshao/) | A compact identity block links directly to academic profiles and the CV. | Keep the contact row adjacent to the introduction and distinguish current affiliation from prior institutions. |
+| [Chelsea Finn](https://ai.stanford.edu/~cbfinn/) | A research interest is stated in terms of what an agent should learn to do. | Express agent evaluation as a decision between further exploration and verification. |
+| [Dawn Song](https://dawnsong.io/) | Selected research threads and a broader archive have distinct destinations. | Link every research area to its filtered bibliography, even if the work spans two areas. |
+| [Zhihao Jia](https://www.cs.cmu.edu/~zhihaoj2/) | Short project descriptions connect systems to concrete objectives. | Explain what the circuit simulator avoids recomputing before presenting the speedup. |
+| [Zhiru Zhang](https://www.csl.cornell.edu/~zhiruz/) | Software releases are separate from publications. | Keep Dataset and Code independent from the paper and its citation. |
+| [Christopher Ré](https://cs.stanford.edu/~chrismre/) | Projects have a short explanation and a small set of relevant links. | Retain direct paper access and keep related links local rather than adding another top-level section. |
+| [Omar Khattab](https://omarkhattab.com/) | The introduction relates research questions to named systems. | Connect the question of post-route performance to a concrete benchmark and flow. |
+| [Shunyu Yao](https://ysymyth.github.io/) | Selected projects have compact descriptions and distinct publication resources, including BibTeX. | Put one finding per illustration and add inspectable citations to all records. |
+| [Chip Huyen](https://huyenchip.com/) | A first-person account starts with a clear applied goal. | Give one precise engineering objective instead of a list of research acronyms. |
+| [John Yang](https://john-b-yang.github.io/) | A compact personal introduction links named benchmarks immediately. | Make SILICA-Bench the first example; explain the importance of the submitted design. |
+| [Aaron J. Li](https://aaron-jx-li.github.io/) | Selected publications use a narrow visual column and a consistent reading column. | Align venues separately from the reading column on wide screens. Retain full titles, bylines and resource links. |
+| [Aneesh Pappu](https://aneeshpappu.com/) | Topic-specific groups serve different audiences. | Use shareable topics instead of duplicated sections for cross-listed research. |
+| [Youngjin Luke Kim](https://youngjin-luke-kim.github.io/) | The 2.5D/3D focus is visible before detailed publication entries. | Name the inter-die timing tradeoff next to the current project. |
+| [Yucheng Jiang](https://cs.stanford.edu/~yuchengj/) | A topic introduces several related systems. | Link predictors and agents through feedback from physical implementation. |
+| [Jiadong Zhu](https://jdzhu19.github.io/) | Education, research interests and recent news are visually distinct. | Preserve that distinction without squeezing long institutional names into narrow side-by-side columns. |
+| [Yichuan Wang](https://yichuan-w.github.io/) | Long-form material is reachable through an index. | Keep year jumps and searchable metadata instead of an always-visible side menu. |
+| [Jing Mai](https://magic3007.github.io/) | Focused research interests precede a year-based EDA archive. | Keep the chronological bibliography independent of the narrative order. |
+| [Niansong Zhang](https://www.zzzdavid.tech/) | Dated updates surface the venue and link the work in a single row. | Keep news short, with the details in the publication, not repeated twice. |
+| [Yuxiang Zhao](https://endeavourzyx.github.io/) | AI4EDA as a specialty is explicit beside academic identity. | Use the expanded English term up front and technical terms in research and experience. |
+| [Xiaohan Gao](https://gaoxiaohan.com/) | Biography distinguishes current work from previous research appointments. | Keep the current PI question above the test and industrial history. |
+
+At 1360 × 860 the revised Selected Work begins at 410 px and News at 804 px. The additional space goes to an observed finding for each of three projects. On mobile the venue column becomes a row above the citation. The copy-link and citation controls stay together even on a 320 px screen.
+
 ## December 26, 2026: From question to evidence
 
 The first screen has two audiences. A researcher outside EDA needs to understand the problem and the outcome. A specialist needs an exact paper, author list or implementation detail. Keep the short paths to both, without duplicating publication records or turning the introduction into a second CV.

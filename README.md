@@ -2,7 +2,7 @@
 
 This is a single-page academic homepage prepared for GitHub Pages. The source is `index.jemdoc`, rendered by `tools/render_jemdoc.py` into `index.html`, with custom styling in `assets/main.css`.
 
-The introduction links to three research areas and the funded project. Selected Work connects five studies to their full citations, papers and available research artifacts. The bibliography supports topic filters, keyword search, a compact view and permanent links to individual records. Preprints are listed separately. See the [reference review and design decisions](design_analysis.md).
+The introduction links to three research areas and the funded project. Selected Work connects five studies to their full citations, papers and available research artifacts. Share the [AI](https://wang-mingjun.github.io/#papers-ai), [3D IC](https://wang-mingjun.github.io/#papers-3d) or [test](https://wang-mingjun.github.io/#papers-test) bibliography directly. Each paper offers a permanent link and a BibTeX preview with copy and download. Preprints are listed separately. See the [reference review and design decisions](design_analysis.md).
 
 For the complete maintenance guide, including file roles, CV updates, local preview, debugging, and deployment, see [`HOMEPAGE_MAINTENANCE.md`](HOMEPAGE_MAINTENANCE.md).
 

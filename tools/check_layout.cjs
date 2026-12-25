@@ -100,8 +100,65 @@ const path = require('node:path');
       await copy.click();
       if (await page.evaluate(() => window.copied) !== 'https://wang-mingjun.github.io/#pub-cu3d' ||
           await page.locator('.copy-link').count() !== 27) failures.push('Incorrect paper permalink');
+      const citations = await page.locator('.pub-card').evaluateAll(cards => cards.map(card => {
+        const cite = card.querySelector('.cite-paper');
+        const sameRow = cite.getBoundingClientRect().top === card.querySelector('.copy-link').getBoundingClientRect().top;
+        cite.click();
+        const dialog = document.querySelector('dialog[open]');
+        const bib = dialog.querySelector('pre').textContent;
+        const file = dialog.querySelector('a');
+        const authors = card.querySelector('.authors').textContent.replace(/[†‡]/g, '').slice(0, -1).split(', ').join(' and ');
+        const title = card.querySelector('h3').textContent;
+        const type = card.querySelector('.journal') ? 'article' : card.querySelector('.preprint') ? 'misc' : 'inproceedings';
+        const doi = card.querySelector('a[href^="https://doi.org/"]');
+        const valid = sameRow && bib.startsWith('@' + type + '{') && bib.includes('author = {' + authors + '}') &&
+          bib.includes('title = {{' + title + '}}') && !/[†‡]/.test(bib) &&
+          bib.includes('year = {' + card.querySelector('.venue').textContent.slice(-4) + '}') &&
+          (!doi || bib.includes('doi = {' + doi.pathname.slice(1) + '}')) &&
+          (type !== 'inproceedings' || bib.includes('booktitle = {')) &&
+          (type !== 'article' || bib.includes('journal = {')) &&
+          (type !== 'misc' || bib.includes('eprint = {2604.27895}')) &&
+          (card.id !== 'pub-domsim' || ['volume = {45}', 'number = {6}', 'pages = {2725--2738}'].every(s => bib.includes(s))) &&
+          (card.id !== 'pub-lpcm' || bib.includes('eid = {153401}')) &&
+          decodeURIComponent(file.href.split(',')[1]) === bib;
+        dialog.close();
+        return { id: card.id, valid, filename: file.download };
+      }));
+      if (new Set(citations.map(c => c.filename)).size !== 27) failures.push('Duplicate citation keys');
+      for (const c of citations) if (!c.valid) failures.push('Citation mismatch: ' + c.id);
+      const citeButton = page.locator('#pub-lpcm .cite-paper');
+      await citeButton.focus();
+      await page.keyboard.press('Enter');
+      const dialog = page.getByRole('dialog');
+      await page.screenshot({ path: path.join(output, `citation-${width}.png`) });
+      if (await dialog.evaluate(d => d.scrollWidth > d.clientWidth || d.querySelector('pre').scrollWidth > d.querySelector('pre').clientWidth)) {
+        failures.push('Citation overflow');
+      }
+      await dialog.locator('.cite-actions button').click();
+      if (await page.evaluate(() => window.copied) !== await dialog.locator('pre').textContent()) failures.push('Incorrect clipboard citation');
+      if (width === 1440) {
+        const downloading = page.waitForEvent('download');
+        await dialog.locator('a').click();
+        const bib = await downloading;
+        if (await bib.failure() || fs.readFileSync(await bib.path(), 'utf8') !== await dialog.locator('pre').textContent()) {
+          failures.push('Incorrect downloaded citation');
+        }
+      }
+      await page.keyboard.press('Escape');
+      if (await dialog.isVisible() || !await citeButton.evaluate(b => document.activeElement === b)) failures.push('Incorrect citation focus');
       await page.locator('.nav-links a[href="#research"]').click();
       await page.screenshot({ path: path.join(output, `research-${width}.png`) });
+      for (const [area, size] of [['ai', 15], ['3d', 4], ['test', 10]]) {
+        const areaLink = page.locator('#research-' + area + ' .topic-link');
+        await areaLink.click();
+        if (area === '3d') await page.reload();
+        const top = await page.locator('#publications').evaluate(el => el.getBoundingClientRect().top);
+        if (top < navBottom - 1 || top > navBottom + 40 || await page.locator('#paper-list .pub-card:visible').count() !== size ||
+            !page.url().endsWith('#papers-' + area) || !await areaLink.getByText(size + ' papers').count()) {
+          failures.push('Subject link failed: ' + area);
+        }
+      }
+      await page.locator('.nav-links a[href="#publications"]').click();
       const compact = page.locator('#compact-papers');
       await compact.check();
       if (await page.locator('#paper-list .pub-card .desc:visible').count() ||
@@ -128,11 +185,18 @@ const path = require('node:path');
       if (await page.locator('#paper-list .pub-card:visible').count() ||
           await page.locator('.result-count').textContent() !== 'No matching publications.' ||
           !await page.locator('#pub-graph-world-models').isVisible()) failures.push('Topic and search did not intersect');
+      await page.locator('.clear-filters').click();
+      if (await search.inputValue() || await page.locator('#paper-list .pub-card:visible').count() !== 26) failures.push('Clear failed');
+      await search.fill('cu3d');
       await page.locator('button[data-topic="3d"]').click();
       if (!await page.locator('#pub-cu3d').isVisible() || await page.locator('.pub-year:visible').count() !== 1) {
         failures.push('Punctuation-insensitive search or year visibility failed');
       }
       await page.locator('button[data-topic="all"]').click();
+      for (const [query, expected] of [['Mingjun Wang', 26], ['HighTPI Minjun', 1], ['Journal', 3], ['Spotlight', 1], ['co-first', 10]]) {
+        await search.fill(query);
+        if (await page.locator('#paper-list .pub-card:visible').count() !== expected) failures.push('Search mismatch: ' + query);
+      }
       await search.fill('xiaoyi ICLR 2027');
       if (!await page.locator('#pub-silica').isVisible() || await page.locator('#paper-list .pub-card:visible').count() !== 1) {
         failures.push('Multi-term search failed');
