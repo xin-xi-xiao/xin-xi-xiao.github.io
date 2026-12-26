@@ -87,6 +87,9 @@ def export(source, output):
             # Use the credited spelling from the byline, including publication-specific variants.
             owner = tex(record["owner"].rstrip("†‡"))
             authors = tex(record["authors"]).replace(owner, r"\textbf{" + owner.replace(" ", "~") + "}", 1)
+            # Avoid leaving only the final surname on a separate line.
+            byline, separator, last = authors.rpartition(", ")
+            authors = byline + separator + last.replace(" ", "~")
             meta = record["meta"].removeprefix("Conference paper · ").removeprefix("Journal article · ")
             abbreviations = {
                 "Asia and South Pacific Design Automation Conference": "ASP-DAC",
@@ -94,6 +97,7 @@ def export(source, output):
                 "International Conference on Learning Representations": "ICLR",
                 "International Conference on Machine Learning": "ICML",
                 "International Conference on Computer Design": "ICCD",
+                "Design, Automation and Test in Europe Conference": "DATE",
                 "International Symposium of Electronics Design Automation": "ISEDA",
                 "Asian Test Symposium": "ATS",
                 "VLSI Test Symposium": "VTS",

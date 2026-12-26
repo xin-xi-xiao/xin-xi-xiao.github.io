@@ -137,13 +137,14 @@ check(hightpi["link"] == "https://doi.org/10.1109/VTS65138.2025.11022820"
 lpcm = next(p for p in publications.records if p["title"] == "Large processor chip model")
 check(lpcm["link"] == "https://doi.org/10.1007/s11432-025-4739-1"
       and len(lpcm["authors"].split(", ")) == 43 and lpcm["authors"].split(", ")[28] == "Mingjun Wang"
-      and lpcm["format"] == "Position Paper" and "69(5): 153401" in lpcm["meta"]
+      and lpcm["format"] == "Position Paper" and "69(5) · Article 153401" in lpcm["meta"]
       and "https://arxiv.org/abs/2506.02929" in html, "Incorrect LPCM journal or preprint record")
 check([p["link"] for p in publications.records if p["type"] == "Preprint"] ==
       ["https://arxiv.org/abs/2604.27895"], "Check the separate preprint list")
 check(any(p["title"].startswith("MigSizer:") for p in publications.records), "Confirmed accepted MigSizer paper is missing")
 survey = next(p for p in publications.records if p["title"].startswith("LLM-Assisted Circuit Verification:"))
 check(survey["format"] == "Invited Paper", "ASP-DAC 2026 survey invitation is missing")
+events = {}
 for p in publications.records:
     authors = p["authors"]
     expected = "Minjun Wang" if p is hightpi else "Mingjun Wang"
@@ -159,6 +160,16 @@ for p in publications.records:
     kind = ("Journal" if p["meta"].startswith(("IEEE Transactions", "Science China Information Sciences"))
             else "Preprint" if p["meta"].startswith("arXiv:") else "Conference")
     check(p["type"] == kind, f"Venue/type mismatch: {p['title']}")
+    if kind == "Conference":
+        event = p["meta"].removesuffix(" Published as Minjun Wang.")
+        parts = event.split(" · ")
+        check(len(parts) == 3 and ", " in parts[1] and
+              re.fullmatch(r"\d{1,2}–\d{1,2} [A-Z][a-z]{2} " + p["venue"][-4:] + r"\.", parts[2]),
+              f"Check conference name, city, country and dates: {p['title']}")
+        check(events.setdefault(p["venue"], event) == event, f"Inconsistent metadata: {p['venue']}")
+    if kind == "Journal":
+        check(re.search(r" · \d+\(\d+\) · (?:pp\. \d+–\d+|Article \d+) · " + p["venue"][-4:] + r"\.", p["meta"]),
+              f"Check journal volume, issue, pages or article number: {p['title']}")
     check(p["format"] in {"", "Poster", "Invited Paper", "Position Paper"} and p["honors"] in {"", "Spotlight", "Best Paper Nomination"},
           f"Misclassified distinction: {p['title']}")
 hoist = next(p for p in publications.records if p["title"].startswith("HOIST:"))

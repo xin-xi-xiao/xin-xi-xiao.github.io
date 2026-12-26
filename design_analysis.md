@@ -1,5 +1,35 @@
 # Design Analysis
 
+## December 26, 2026: Making results easy to evaluate
+
+### Positioning
+
+Lead with one question: **Which design changes still help after routing?** It connects AI for chip design to 3D implementation without reducing either field to a keyword. The third strand, design for test, explains the earlier engineering work on simulation. The investigator role belongs next to the research question; the exact project title belongs in Funding.
+
+For a short introduction: *I build models and agents for chip design, then verify what they deliver on routed circuits. I also study when stacking a design across dies improves timing.*
+
+Use the first paragraph and one relevant project in a personal introduction. For a general audience send the homepage; for a specialist send the specific paper link or the matching topic. Never lead with a sum of the three topic counts, since they overlap.
+
+### New references
+
+This round reviewed 19 additional references including faculty, students, practitioners and two technical blogs. The comparison uses public page text and static browser captures. Dynamic imagery may be missing; Deming Chen and Joseph Zuckerman are text-only comparisons. These are design choices, not rankings.
+
+| Examples | What a reader sees | Decision for this site |
+|---|---|---|
+| [Krste Asanović](https://people.eecs.berkeley.edu/~krste/), [Andrew B. Kahng](https://vlsicad.ucsd.edu/~abk/) | Named chip projects alongside short context, or compact indexes into a large technical record. | Make the three schematics useful entry points; keep the full bibliography in a separate scannable index. |
+| [Evangeline F. Y. Young](https://www.cse.cuhk.edu.hk/~fyyoung/), [Deming Chen](https://dchen.ece.illinois.edu/), [Hao Zhuang](https://cseweb.ucsd.edu/~hazhuang/) | Distinct paths for publications, research, software and updates. | Keep the grant separate from news. Put code, datasets and presentation files with the work they support. |
+| [Adrian Sampson](https://www.cs.cornell.edu/~asampson/), [Arvind Satyanarayan](https://arvindsatya.com/) | A short, first-person research position before the details. | Start with a design decision and how it can be tested. Give the background in Education rather than repeating dates in the introduction. |
+| [Chris Olah](https://colah.github.io/), [Lilian Weng](https://lilianweng.github.io/), [Jason Wei](https://www.jasonwei.net/) | Thematic illustrated entries, article previews, or very short dated lists. | Keep the preview to a finding. Let an interested reader open the comparison, then go straight to the source. |
+| [Sean Wu](https://seannwu.github.io/), [Zixian Ma](https://zixianma.github.io/), [Yanjun Zhao](https://yanjun-zhao.github.io/) | Current identity, specific research goals and compact routes to recent work. | Distinguish the goal of the research from measured results. Lead with current AI and 3D work. |
+| [Pin-Han Chen](https://pinhan-chen.github.io/), [Che-Ming Chang](https://jerry1249756.github.io/), [Haoyi Zhang](https://zhywhite.github.io/) | Portraits, technical summaries and direct profile links, with different amounts of visual emphasis. | Retain the compact rectangular portrait, small affiliation marks and direct CV link. Give the extra space to results, not counters. |
+| [Joseph Zuckerman](https://www.cs.columbia.edu/~jzuck/), [Suhail Basalama](https://suhailb.github.io/), [Quan Liu](https://iamliuquan.github.io/) | Hardware and agent research identities, career context and quick contact options. | Use a restrained light/dark palette and consistent topic colors. Do not turn the academic record into a sales pitch. |
+
+### Reading the results
+
+- [SILICA-Bench](https://openreview.net/forum?id=ali4PgRT0U): show the study design (36 × 6 × 3 × 3) as **scheduled** runs. Retrospective best candidates and submitted designs answer different questions.
+- [CU-3D, Table 2](https://arxiv.org/pdf/2611.11475v2#page=7): distinguish ten routed designs from five paired comparisons. The plotted values are 3D minus 2D worst setup slack, converted from ns to ps. The worst endpoint and aggregate deficit can move in opposite directions.
+- [DomSim, Table III and discussion](https://www.cse.cuhk.edu.hk/~byu/papers/J179-TCAD2026-DomSim.pdf#page=10): label all four baselines and distinguish the geometric mean across circuits from the large-circuit subset. Never present 10.29× as a speedup over every simulator.
+
 ## December 26, 2026: From a project to a citable result
 
 The third pass adds 21 distinct pages to the earlier 26. We compared the page text against static Chromium views at 1360 × 860, with site scripts disabled. This permits layout comparisons, not judgments about interactive behavior. Dynamically loaded elements may be absent; in particular the Mirhoseini page is represented by its text and navigation. Profiles span faculty, students and practitioners. Inclusion here is not a ranking.

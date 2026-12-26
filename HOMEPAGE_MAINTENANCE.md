@@ -14,6 +14,26 @@ The introduction is `#about`. Selected Work features three illustrated entries i
 
 The research shortcuts `#papers-ai`, `#papers-3d` and `#papers-test` open the corresponding topic. The counts next to the research headings describe the entire collection. The counts on the publication tabs recalculate for the search query. Searches include the short ID, title, tags, byline, profile name, citation and summary. Preserve the published byline even if the spelling differs (HighTPI). Preprints remain separate. **All publications** clears the topic and search. Compact view keeps bylines and sources visible, expands a paper reached by its fragment, and does not affect printed output.
 
+### Selected Work and publication checks (26 December 2026)
+
+The title in a featured project links to the bibliographic record and the conference or journal name links to the source. With JavaScript, the diagram opens a short study in the native `#study` dialog. For a project linked to `#pub-example`, add a matching `<template id="study-example">` in `index.jemdoc`. Include a question in an h2, the comparison group, a result and a source link. Without the template or modal support, the image remains part of the title link. In `.study-bars`, start each dd with the positive numeric value followed by its unit. Bar lengths are relative to the maximum in that study only. Check the original paper before changing a value.
+
+Conference metadata uses **full name · city, country · day range month year**. Add a state abbreviation for US venues. Mark the conference name with `data-bib="booktitle"`, the location with `data-bib="venue"` and the date with `class="event-date"`. Use full event dates, including workshop days. Keep the year in the badge. Journal records use **title · volume(issue) · pp. start–end or Article identifier · year**. Do not use an online-first year as the issue year. Use the published spelling of a name, even when it differs from the profile.
+
+Check the following sources again for new editions or changes:
+
+| Series | References |
+|---|---|
+| ICLR / ICML | [ICLR 2027, San Francisco](https://iclr.cc/Conferences/2027), [ICLR 2026, Rio de Janeiro](https://iclr.cc/Conferences/2026), [ICML 2026, Seoul](https://icml.cc/Conferences/2026), [ICML 2025, Vancouver](https://icml.cc/Conferences/2025) |
+| ASP-DAC / DATE | [Tokyo 2027](https://www.aspdac.com/aspdac2027/), [Hong Kong 2026](https://www.aspdac.com/aspdac2026/), [Tokyo 2025](https://www.aspdac.com/aspdac2025/), [DATE, Dresden](https://www.date-conference.com/) |
+| ICCAD / ICCD | [San Jose](https://iccad.com/2026), [Munich](https://2025.iccad.com/), [Newark, NJ](https://dblp.org/db/conf/iccad/iccad2024.html), [ICCD, Hong Kong](https://easychair.org/cfp/iccd2026). Use the actual ICCAD 2024 hotel location in New Jersey, not the publisher's city field. |
+| DAC / ISEDA | [DAC 2026, Long Beach](https://doi.org/10.1145/3770743.3812688), [DAC 2025, San Francisco](https://doi.org/10.1109/DAC63849.2025.11132437), [ISEDA, Hong Kong](https://www.eda2.com/iseda2025/) |
+| Test | [VTS, Tempe](https://www.proceedings.com/content/080/080652webtoc.pdf), [ITC-Asia, Changsha](https://www.proceedings.com/content/076/076119webtoc.pdf), [ATS, Ahmedabad](https://doi.org/10.1109/ATS64447.2024.10915319) |
+
+All 14 existing DOIs were checked against Crossref records. A DOI can be valid even when the publisher responds with a browser challenge. Do not treat HTTP 200 by itself as proof of the right content. Compare the title, authors and publication identifiers; check the PDF's opening page or the actual program page. Keep an author-hosted full text link where verified. Poster, Slides, Code and Dataset links should take readers to the specific resource, not a generic lab page. Recheck attachments against [the CUHK bibliography](https://www.cse.cuhk.edu.hk/~byu/publications.html). The new links include the ICLR proceedings PDF and CircuitNet poster, an author PDF for AnalogVerifier in place of an unreliable raw download, the ICML presentations, and slide decks for the verification survey, VIRTUAL, RTLDistil and MOSS.
+
+The CV profile uses the public topic fragments directly; preserve them when reorganizing the filters. After changing a venue or primary link, regenerate `cv_publications.tex` and compile **both** editions. Check the last page and verify no grant numbers or private appendices appear in `assets/cv.pdf`.
+
 ### Citation exports
 
 Each record supplies its own BibTeX preview. In `index.jemdoc`, wrap the exact conference name in `<span data-bib="booktitle">…</span>` inside `.meta`, excluding city and dates. For journals, mark `journal`, `volume`, `number` and either `pages` or the article identifier `eid`. For a preprint mark the arXiv number as `eprint`. Follow the existing SILICA-Bench, DomSim, LPCM and Graph World Models entries. Include the year at the end of `.venue` and keep each byline comma-separated with a final period. A DOI should be the first public link when available.

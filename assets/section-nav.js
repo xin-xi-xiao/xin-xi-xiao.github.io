@@ -42,6 +42,43 @@
   window.addEventListener('pageshow', schedule);
   update();
 
+  // Without modal support the illustration remains part of the publication link.
+  const study = document.getElementById('study');
+  if (study?.showModal) {
+    const body = study.querySelector('.study-body');
+    const details = study.querySelector('.study-links a');
+    details.addEventListener('click', () => study.close());
+    study.addEventListener('click', event => {
+      if (event.target !== study) return;
+      const b = study.getBoundingClientRect();
+      if (event.clientX < b.left || event.clientX > b.right ||
+          event.clientY < b.top || event.clientY > b.bottom) study.close();
+    });
+    for (const link of document.querySelectorAll('.highlights .work-link')) {
+      const note = document.getElementById(link.hash.replace('#pub-', 'study-'));
+      if (!note) continue;
+      const trigger = document.getElementById('study-trigger').content.firstElementChild.cloneNode(true);
+      const name = link.querySelector('h3').textContent;
+      trigger.setAttribute('aria-label', 'View findings for ' + name);
+      trigger.prepend(link.querySelector('img'));
+      link.before(trigger);
+      trigger.addEventListener('click', () => {
+        study.style.setProperty('--accent', getComputedStyle(trigger).getPropertyValue('--accent'));
+        study.querySelector('.study-label').textContent = name + ' · ' + link.parentElement.querySelector('.outbound').textContent;
+        body.replaceChildren(note.content.cloneNode(true));
+        body.querySelector('h2').id = 'study-title';
+        const bars = [...body.querySelectorAll('.study-bars dd')];
+        if (bars.length) {
+          const max = Math.max(...bars.map(bar => parseFloat(bar.textContent)));
+          for (const bar of bars) bar.style.setProperty('--size', 100 * parseFloat(bar.textContent) / max + '%');
+        }
+        details.href = link.hash;
+        study.showModal();
+        study.scrollTop = 0;
+      });
+    }
+  }
+
   // Leave every paper visible without JavaScript, including deep links.
   const tools = document.querySelector('.pub-tools');
   const search = tools.querySelector('#paper-search');

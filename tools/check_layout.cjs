@@ -56,7 +56,33 @@ const path = require('node:path');
       if (await theme.getAttribute('aria-pressed') !== 'true') failures.push('Dark mode failed');
       await page.screenshot({ path: path.join(output, `dark-${width}.png`) });
       const dark = await scan();
+      const study = page.locator('#study');
+      const triggers = page.locator('.study-trigger');
+      if (await triggers.count() !== 3) throw new Error('Expected three research brief triggers');
+      for (const [i, id] of ['silica', 'cu3d', 'domsim'].entries()) {
+        const trigger = triggers.nth(i);
+        await trigger.focus();
+        await page.keyboard.press('Enter');
+        await study.waitFor();
+        if (await study.locator('.study-links a').getAttribute('href') !== '#pub-' + id ||
+            await study.evaluate(d => d.scrollWidth > d.clientWidth || !d.querySelector('#study-title'))) {
+          failures.push('Broken study: ' + id);
+        }
+        if (i === 1) {
+          const result = await new AxeBuilder({ page }).include('#study').withTags(['wcag2a', 'wcag2aa']).analyze();
+          failures.push(...result.violations.map(v => 'Study accessibility: ' + v.id));
+        }
+        await study.screenshot({ path: path.join(output, `study-${id}-${width}.png`) });
+        await page.keyboard.press('Escape');
+        if (!await trigger.evaluate(el => el === document.activeElement)) failures.push('Study lost focus');
+      }
       await theme.click();
+      await triggers.nth(1).click();
+      await study.screenshot({ path: path.join(output, `timing-${width}.png`) });
+      await study.locator('.study-links a').click();
+      await page.locator('#pub-cu3d:target').waitFor({ timeout: 3000 });
+      if (await study.isVisible()) failures.push('Study obscures publication');
+      await page.goBack();
       const resources = await page.locator('.selected article').evaluateAll(items => items.filter(item => {
         const record = document.querySelector(item.querySelector('a[href^="#pub-"]').hash);
         const links = [...record.querySelectorAll('.pub-links a')].map(a => a.href);
@@ -115,7 +141,8 @@ const path = require('node:path');
           bib.includes('title = {{' + title + '}}') && !/[†‡]/.test(bib) &&
           bib.includes('year = {' + card.querySelector('.venue').textContent.slice(-4) + '}') &&
           (!doi || bib.includes('doi = {' + doi.pathname.slice(1) + '}')) &&
-          (type !== 'inproceedings' || bib.includes('booktitle = {')) &&
+          (type !== 'inproceedings' || (bib.includes('booktitle = {') &&
+            bib.includes('venue = {' + card.querySelector('[data-bib="venue"]').textContent + '}'))) &&
           (type !== 'article' || bib.includes('journal = {')) &&
           (type !== 'misc' || bib.includes('eprint = {2604.27895}')) &&
           (card.id !== 'pub-domsim' || ['volume = {45}', 'number = {6}', 'pages = {2725--2738}'].every(s => bib.includes(s))) &&
